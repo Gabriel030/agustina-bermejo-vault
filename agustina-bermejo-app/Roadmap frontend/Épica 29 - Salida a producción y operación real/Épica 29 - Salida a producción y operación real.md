@@ -239,3 +239,16 @@ El agente de D6 frenó en Definition of Ready con seis preguntas de modelo. Se t
 - **Fechas de la solicitud histórica:** `requestedAt` = `decidedAt` = `graduationDate` al mediodía; sin `decidedBy`.
 - **Regla 7 (sin cursadas posteriores al egreso):** error de fila si la consulta es barata; si no, diferida.
 - **PREGUNTA ABIERTA DE PRODUCTO (diferida):** ¿el egreso importado habilita el certificado de egreso a pedido (spec P8)? Hoy ningún código emite certificados con número de registro y el certificado exige PDF y snapshot. Se decide antes de importar datos reales.
+
+## Estado 18-nov
+
+Todos los datos de esta sección son «según el coordinador 18-nov, sin verificar contra GitHub».
+
+PRs mergeados desde el release 23 (según el coordinador 18-nov, sin verificar contra GitHub): #952 #957 #960 #966 #969 #970 #971 #973 #977 #983 #984 #987 #988 #990 #993 #1000 #1001.
+- Comunicación masiva Fase 2: mergeada, #948 y #967 (según el coordinador 18-nov, sin verificar contra GitHub).
+- Confirmar/cancelar: #979 abierto.
+- Retención: #989 abierto.
+- Ciclo de vida: #994 abierto.
+- WhatsApp: #998 y #1002 abiertos; apagado por defecto, con interruptor del Director.
+- Todos los ítems de esta lista son «según el coordinador 18-nov, sin verificar contra GitHub».
+- Release 24: pendiente tras la cadena de PRs (según el coordinador 18-nov, sin verificar contra GitHub).

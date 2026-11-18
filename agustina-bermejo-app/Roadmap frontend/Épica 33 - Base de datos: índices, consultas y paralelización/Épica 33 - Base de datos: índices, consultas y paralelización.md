@@ -52,3 +52,11 @@ Que la base de datos responda rápido con el volumen real: **mejorar el indexado
 3. Las consultas independientes de las pantallas más pesadas se ejecutan en paralelo, con la consistencia verificada.
 4. Existe un informe de índices (usados, sin uso, faltantes) y una política de purga de las tablas que crecen sin límite.
 5. Las mejoras quedan medidas en el informe periódico para detectar regresiones.
+
+## Estado 18-nov
+
+Todos los datos de esta sección son «según el coordinador 18-nov, sin verificar contra GitHub».
+
+PRs mergeados desde el release 23 (según el coordinador 18-nov, sin verificar contra GitHub): #952 #957 #960 #966 #969 #970 #971 #973 #977 #983 #984 #987 #988 #990 #993 #1000 #1001.
+- De esta épica (según el coordinador 18-nov, sin verificar contra GitHub): #990 mergeado; 33.5 y 33.6 en revisión en #978.
+- Release 24: pendiente tras la cadena de PRs (según el coordinador 18-nov, sin verificar contra GitHub).
