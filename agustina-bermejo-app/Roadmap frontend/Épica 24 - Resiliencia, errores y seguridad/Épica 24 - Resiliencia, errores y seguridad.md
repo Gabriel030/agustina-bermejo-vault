@@ -214,3 +214,11 @@ Todavía no hay notas separadas: esta nota tiene datos reales solo para la líne
 ## Relaciones
 
 [[Épica 17 - Observabilidad]] · [[Épica 18 - Arquitectura backend]] · [[Épica 19 - Venta multi-instituto]] · [[Deuda técnica y gaps de QA]] (sección 59).
+
+## Estado 18-nov
+
+Todos los datos de esta sección son «según el coordinador 18-nov, sin verificar contra GitHub».
+
+PRs mergeados desde el release 23 (según el coordinador 18-nov, sin verificar contra GitHub): #952 #957 #960 #966 #969 #970 #971 #973 #977 #983 #984 #987 #988 #990 #993 #1000 #1001.
+- De esta épica (según el coordinador 18-nov, sin verificar contra GitHub): #952 #957 #984 #970.
+- Release 24: pendiente tras la cadena de PRs (según el coordinador 18-nov, sin verificar contra GitHub).
