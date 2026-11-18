@@ -1,0 +1,130 @@
+<title>Aceptación de términos y privacidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+<style>
+/* Layout: barra de revisión arriba; debajo un marco que simula 390 px o escritorio con las 4 vistas legales (Dirección B, plana). */
+:root{--bg1:oklch(97.3% .003 265);--surface:oklch(100% 0 0);--table-head:oklch(96% .005 258);--border:oklch(92.1% .009 265);--ink:oklch(23.3% .024 274);--ink-soft:oklch(44.8% .034 270);--ink-faint:oklch(51.5% .033 270);--accent:oklch(50.2% .092 226);--accent-soft:oklch(94.8% .018 218);--on-accent:oklch(100% 0 0);--warning:oklch(56.5% .126 65);--warning-bg:oklch(95.8% .038 85);--warning-ink:oklch(45.4% .1 68);--danger:oklch(54.3% .174 30);--danger-bg:oklch(93.9% .025 27);--danger-ink:oklch(49% .16 30);--success-bg:oklch(95.2% .022 160);--success-ink:oklch(40.8% .082 160);--neutral-bg:oklch(94.2% .007 261);--overlay:oklch(23.3% .024 274/.45);--font-d:'Sora',system-ui,sans-serif;--font-b:'Manrope',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--table-head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--ink-soft:oklch(78.7% .023 272);--ink-faint:oklch(67.1% .029 272);--accent:oklch(76.9% .104 218);--accent-soft:oklch(30% .037 222);--on-accent:oklch(19.2% .015 272);--warning:oklch(79.4% .134 81);--warning-bg:oklch(29.1% .041 85);--warning-ink:oklch(79.4% .134 81);--danger:oklch(74% .126 28);--danger-bg:oklch(27% .046 27);--danger-ink:oklch(74% .126 28);--success-bg:oklch(28.3% .045 154);--success-ink:oklch(76.1% .135 157);--neutral-bg:oklch(28.6% .023 271);--overlay:oklch(0% 0 0/.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--table-head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--ink-soft:oklch(78.7% .023 272);--ink-faint:oklch(67.1% .029 272);--accent:oklch(76.9% .104 218);--accent-soft:oklch(30% .037 222);--on-accent:oklch(19.2% .015 272);--warning:oklch(79.4% .134 81);--warning-bg:oklch(29.1% .041 85);--warning-ink:oklch(79.4% .134 81);--danger:oklch(74% .126 28);--danger-bg:oklch(27% .046 27);--danger-ink:oklch(74% .126 28);--success-bg:oklch(28.3% .045 154);--success-ink:oklch(76.1% .135 157);--neutral-bg:oklch(28.6% .023 271);--overlay:oklch(0% 0 0/.6);color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg1);color:var(--ink);font:400 15px/1.55 var(--font-b);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 auto 16px;max-width:1100px;padding:10px 12px;border:1px dashed var(--border);border-radius:8px;font-size:13px;color:var(--ink-soft)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{font:600 13px var(--font-b);padding:8px 12px;background:var(--surface);color:var(--ink-soft);border:0;border-right:1px solid var(--border);cursor:pointer;min-height:36px}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.frame{margin:0 auto;max-width:1100px;background:var(--bg1);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:max-width .25s}
+.frame.m{max-width:390px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.brand{font:700 15px var(--font-d)}.brand small{display:block;font:500 12px var(--font-b);color:var(--ink-faint)}
+.page{padding:24px 20px 32px;display:grid;gap:16px;justify-items:center}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;width:100%;max-width:440px}
+.card.wide{max-width:760px}
+h1{font:700 22px/1.25 var(--font-d);margin:0 0 4px;text-wrap:balance}h2{font:700 16px var(--font-d);margin:24px 0 6px}
+p{margin:0 0 10px}.soft{color:var(--ink-soft)}
+.field{display:grid;gap:4px;margin-bottom:12px}label{font-weight:600;font-size:13px}
+input[type=text],input[type=date],input[type=password],input[type=email]{font:inherit;padding:10px 12px;min-height:44px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;min-height:44px}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--accent);flex:none}
+.ctext{font-weight:600;font-size:14px}.links{font-size:13px;margin-top:2px}.guard{border:1px solid var(--border);border-radius:8px;margin:0 0 12px;padding:12px}.guard legend{font-weight:700;font-size:13px;padding:0 6px}.check.err{border-color:var(--danger);background:var(--danger-bg)}
+a{color:var(--accent);font-weight:600}
+.btn{font:700 15px var(--font-b);width:100%;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:not-allowed}.btn.o{background:var(--surface);color:var(--accent)}
+.err-msg{color:var(--danger-ink);font-size:13px;margin:0 0 10px}
+.draft{display:flex;gap:10px;background:var(--warning-bg);color:var(--warning-ink);border:1px solid var(--warning);border-radius:8px;padding:12px 14px;font-weight:600;font-size:13px;width:100%;max-width:760px}
+.fill{background:var(--accent-soft);color:var(--accent);padding:0 6px;border-radius:4px;font-weight:700;white-space:nowrap}
+.doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;width:100%;max-width:760px}
+.frame.m .doc{grid-template-columns:1fr}
+.toc{position:sticky;top:8px;align-self:start;font-size:13px;display:grid;gap:2px}
+.toc a{padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--ink-soft)}.toc a:hover{background:var(--accent-soft);color:var(--accent)}
+.frame.m .toc{position:static}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pill{padding:2px 10px;border-radius:999px;background:var(--neutral-bg);font-size:12px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}th{background:var(--table-head);text-align:left;padding:8px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.04em}td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.tw{overflow-x:auto}
+.banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--accent-soft);border-bottom:1px solid var(--accent)}.banner .acts{display:flex;gap:8px;flex-wrap:wrap}.banner .btn{width:auto;min-width:120px}.notice{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.notice .acts{display:flex;gap:8px;flex-wrap:wrap;width:100%}.notice .acts .btn{width:auto;flex:1 1 140px}
+.shell{display:flex;min-height:300px;width:100%}
+.ghost{height:10px;border-radius:4px;background:var(--neutral-bg);margin:10px 0}
+.hide{display:none}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg1);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;z-index:5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="tools" role="group" aria-label="Herramientas de revisión">
+<span>Pantalla</span>
+<div class="seg" id="screens"><button data-s="reg" aria-pressed="true">Registro</button><button data-s="terms" aria-pressed="false">Términos</button><button data-s="priv" aria-pressed="false">Privacidad</button><button data-s="notice" aria-pressed="false">Aviso</button></div>
+<span>Ancho</span>
+<div class="seg" id="widths"><button data-w="d" aria-pressed="true">Escritorio</button><button data-w="m" aria-pressed="false">390 px</button></div>
+<span>Tema</span>
+<div class="seg" id="themes"><button data-t="light" aria-pressed="false">Claro</button><button data-t="dark" aria-pressed="false">Oscuro</button></div>
+</div>
+
+<div class="frame" id="frame">
+<div class="top"><div class="brand">Instituto <span class="fill">[Nombre del instituto]</span><small>Gestión académica</small></div><a href="#" data-go="reg">Ingresar</a></div>
+
+<main class="page" id="v-reg">
+<section class="card" aria-labelledby="rt">
+<h1 id="rt">Crear cuenta</h1><p class="soft">Completá tus datos para registrarte como alumno.</p>
+<form id="regform" novalidate>
+<div class="field"><label for="n">Nombre</label><input id="n" type="text" value="Valentina"></div>
+<div class="field"><label for="a">Apellido</label><input id="a" type="text" value="Suárez"></div>
+<div class="field"><label for="e">Email</label><input id="e" type="email" value="valentina.suarez@example.com"></div>
+<div class="field"><label for="p">Contraseña</label><input id="p" type="password" value="Test1234"></div>
+<div class="field"><label for="p2">Repetir contraseña</label><input id="p2" type="password" value="Test1234"></div>
+<div class="field"><label for="bd">Fecha de nacimiento</label><input id="bd" type="date" value="2010-05-14"></div>
+<fieldset class="guard" id="guard"><legend>Responsable (obligatorio para menores de 18)</legend>
+<div class="field"><label for="gn">Nombre del responsable</label><input id="gn" type="text" value="Marcela Suárez"></div>
+<div class="field"><label for="ge">Correo del responsable</label><input id="ge" type="email" value="marcela.suarez@example.com"></div>
+<p class="soft" style="font-size:13px">La aceptación de los documentos la confirma tu responsable desde el correo que le enviamos.</p></fieldset>
+<div class="check" id="chk"><input type="checkbox" id="acc" aria-describedby="accerr" aria-invalid="false"><div><label for="acc" class="ctext">Acepto los términos y condiciones y la política de privacidad.</label>
+<div class="links"><a href="#" data-go="terms" target="_blank" rel="noopener">Términos y condiciones</a> · <a href="#" data-go="priv" target="_blank" rel="noopener">Política de privacidad</a> <span class="soft">(se abren en una pestaña nueva; tu formulario se conserva)</span><br><span class="soft">Versión 1 de noviembre de 2026</span></div></div></div>
+<p class="err-msg" id="accerr" role="alert"></p>
+<div class="check"><input type="checkbox" id="news"><label for="news" class="ctext" style="font-weight:500">Quiero recibir novedades del instituto por correo (opcional).</label></div>
+<button class="btn" type="submit" id="sub">Crear cuenta</button>
+</form><p class="soft" style="margin:12px 0 0;text-align:center">¿Ya tenés cuenta? <a href="#" data-go="reg">Ingresar</a></p></section>
+</main>
+
+<main class="page hide" id="v-terms">
+<div class="draft" role="note"><span aria-hidden="true">!</span><span>BORRADOR: debe revisarlo un abogado antes de publicarse.</span></div>
+<div class="doc"><nav class="toc" aria-label="Contenido"><a href="#t1">1. Quiénes somos</a><a href="#t2">2. Uso del sistema</a><a href="#t3">3. Cuentas y menores</a><a href="#t4">4. Pagos</a><a href="#t5">5. Cambios y contacto</a></nav>
+<article class="card wide"><div class="meta"><span class="pill">Versión 2026-11-01</span><span class="pill">Vigente desde el 1 de noviembre de 2026</span></div>
+<h1>Términos y condiciones</h1>
+<h2 id="t1">1. Quiénes somos</h2><p>Este sistema es operado por <span class="fill">[Razón social]</span>, CUIT <span class="fill">[CUIT]</span>, con domicilio en <span class="fill">[Domicilio]</span> (el «Instituto»).</p>
+<h2 id="t2">2. Uso del sistema</h2><p>Te damos acceso para consultar tu trayectoria académica, inscribirte a materias y mesas, y ver y pagar tus cuotas. Te comprometés a usarlo solo con tus datos y a no compartir tu contraseña.</p>
+<h2 id="t3">3. Cuentas y menores de edad</h2><p>Si sos menor de 18 años, tu madre, padre o tutor tiene que conocer y aceptar estos términos y figurar como responsable en tu ficha.</p>
+<h2 id="t4">4. Pagos</h2><p>Los pagos en línea los procesa Mercado Pago. El Instituto no almacena los datos de tu tarjeta.</p>
+<h2 id="t5">5. Cambios y contacto</h2><p>Si cambiamos estos términos, te vamos a pedir que aceptes la nueva versión la próxima vez que ingreses. Consultas: <span class="fill">[Correo de contacto]</span>.</p>
+<a href="#" data-go="reg">← Volver</a></article></div></main>
+
+<main class="page hide" id="v-priv">
+<div class="draft" role="note"><span aria-hidden="true">!</span><span>BORRADOR: debe revisarlo un abogado antes de publicarse.</span></div>
+<div class="doc"><nav class="toc" aria-label="Contenido"><a href="#p1">1. Responsable</a><a href="#p2">2. Qué datos</a><a href="#p3">3. Para qué y base legal</a><a href="#p4">4. Terceros</a><a href="#p5">5. Conservación</a><a href="#p6">6. Tus derechos</a><a href="#p7">7. Menores</a></nav>
+<article class="card wide"><div class="meta"><span class="pill">Versión 2026-11-01</span><span class="pill">Ley 25.326</span></div>
+<h1>Política de privacidad</h1>
+<h2 id="p1">1. Responsable de los datos</h2><p><span class="fill">[Razón social]</span>, CUIT <span class="fill">[CUIT]</span>, <span class="fill">[Domicilio]</span>. Contacto: <span class="fill">[Correo del responsable]</span>.</p>
+<h2 id="p2">2. Qué datos recogemos</h2><p>Nombre, DNI, fecha de nacimiento, domicilio, correo y teléfono; datos del tutor si sos menor; asistencia, notas e inscripciones; cuotas y pagos.</p>
+<h2 id="p3">3. Para qué los usamos y con qué base</h2><p>Para gestionar tu cursada y la facturación (ejecución de la relación con el Instituto), cumplir obligaciones legales y avisarte novedades (tu consentimiento).</p>
+<h2 id="p4">4. Con quién los compartimos</h2><div class="tw"><table><thead><tr><th>Tercero</th><th>Para qué</th><th>Qué recibe</th></tr></thead><tbody><tr><td>Mercado Pago</td><td>Cobrar cuotas</td><td>Nombre, correo, importe</td></tr><tr><td>Brevo</td><td>Enviar correos</td><td>Nombre, correo</td></tr><tr><td>Google</td><td>Ingresar con tu cuenta de Google</td><td>Correo, identificador</td></tr></tbody></table></div>
+<h2 id="p5">5. Cuánto tiempo los conservamos</h2><p>Mientras seas alumno y después durante los plazos legales. El registro de tu aceptación de estos documentos se conserva como prueba.</p>
+<h2 id="p6">6. Tus derechos</h2><p>Podés pedir acceso, rectificación y supresión de tus datos (Ley 25.326), escribiendo a <span class="fill">[Correo del responsable]</span>. La Agencia de Acceso a la Información Pública atiende denuncias por incumplimientos.</p>
+<h2 id="p7">7. Menores de edad</h2><p>Tratamos los datos de menores con la autorización de su responsable.</p>
+<a href="#" data-go="reg">← Volver</a></article></div></main>
+
+<div class="hide" id="v-notice"><section class="banner" role="region" aria-live="polite" aria-labelledby="nt"><div><strong id="nt">Aceptá los términos actualizados</strong><p class="soft" style="margin:2px 0 0;font-size:14px">Actualizamos los <a href="#" data-go="terms">Términos y condiciones</a> y la <a href="#" data-go="priv">Política de privacidad</a> (1 de noviembre de 2026). <a href="#" data-go="terms">Ver qué cambió</a>. Tenés tiempo hasta el 30 de noviembre; después te vamos a pedir que aceptes para seguir usando el sistema.</p></div>
+<div class="acts"><button class="btn" id="accnotice">Aceptar</button><button class="btn o" id="later">Más tarde</button></div></section>
+<main class="page"><div class="card wide"><h1 style="font-size:18px">Inicio</h1><div class="ghost" style="width:40%"></div><div class="ghost"></div><div class="ghost" style="width:70%"></div><p class="soft" style="font-size:13px">El banner también queda disponible en Mi perfil, sección «Mis aceptaciones».</p></div></main></div>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script>
+var frame=document.getElementById('frame');
+function show(s){['reg','terms','priv','notice'].forEach(function(k){document.getElementById('v-'+k).classList.toggle('hide',k!==s)});document.querySelectorAll('#screens button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s)});window.scrollTo(0,0)}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.remove('hide');setTimeout(function(){e.classList.add('hide')},2200)}
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();show(a.dataset.go)})});
+document.getElementById('screens').addEventListener('click',function(e){if(e.target.dataset.s)show(e.target.dataset.s)});
+document.getElementById('widths').addEventListener('click',function(e){var w=e.target.dataset.w;if(!w)return;frame.classList.toggle('m',w==='m');document.querySelectorAll('#widths button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===w)})});
+document.getElementById('themes').addEventListener('click',function(e){var t=e.target.dataset.t;if(!t)return;document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('#themes button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)})});
+document.getElementById('regform').addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('acc').checked;document.getElementById('accerr').textContent=ok?'':'Tenés que aceptar los términos y la política de privacidad.';document.getElementById('acc').setAttribute('aria-invalid',!ok);document.getElementById('chk').classList.toggle('err',!ok);if(ok)toast('Cuenta creada. Aceptación registrada.');else document.getElementById('acc').focus()});
+document.getElementById('acc').addEventListener('change',function(){if(this.checked){document.getElementById('accerr').textContent='';document.getElementById('chk').classList.remove('err')}});
+document.getElementById('accnotice').addEventListener('click',function(){toast('Gracias. Registramos tu aceptación.');this.closest('.banner').style.display='none'});
+document.getElementById('later').addEventListener('click',function(){toast('Te lo vamos a recordar en el próximo ingreso.')});
+</script>

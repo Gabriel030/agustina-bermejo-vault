@@ -1,0 +1,877 @@
+<title>Docente · Nuevo aviso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+
+<style>
+/* ===================================================================
+   Tokens copiados literalmente de frontend/src/theme/tokens.css.
+   No se recalculan ni se "mejoran": el modo oscuro sale solo.
+   =================================================================== */
+:root {
+  color-scheme: light;
+  --bg1: oklch(88% 0.02 240);
+  --bg2: oklch(83% 0.035 255);
+  --bg3: oklch(85% 0.035 200);
+  --surface: oklch(96% 0.006 240 / 0.7);
+  --border: oklch(80% 0.02 240 / 0.65);
+  --ink: oklch(22% 0.035 260);
+  --ink-soft: oklch(40% 0.03 260);
+  --ink-faint: oklch(55% 0.025 260);
+  --accent: oklch(46% 0.16 225);
+  --accent-2: oklch(48% 0.15 292);
+  --accent-soft: oklch(87% 0.05 225);
+  --success: oklch(58% 0.13 155);
+  --success-bg: oklch(88% 0.06 155);
+  --warning: oklch(66% 0.15 78);
+  --warning-bg: oklch(89% 0.07 78);
+  --danger: oklch(56% 0.17 25);
+  --danger-bg: oklch(88% 0.07 25);
+  --neutral-bg: oklch(87% 0.014 260);
+  --neutral-ink: oklch(40% 0.01 260);
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg1: oklch(20% 0.025 260);
+    --bg2: oklch(16% 0.03 270);
+    --bg3: oklch(18% 0.03 245);
+    --surface: oklch(26% 0.02 260 / 0.55);
+    --border: oklch(38% 0.02 260 / 0.55);
+    --ink: oklch(95% 0.01 260);
+    --ink-soft: oklch(80% 0.015 260);
+    --ink-faint: oklch(60% 0.02 260);
+    --accent: oklch(74% 0.13 225);
+    --accent-2: oklch(76% 0.12 292);
+    --accent-soft: oklch(30% 0.06 225);
+    --success: oklch(70% 0.14 155);
+    --success-bg: oklch(28% 0.06 155);
+    --warning: oklch(76% 0.15 78);
+    --warning-bg: oklch(30% 0.07 78);
+    --danger: oklch(70% 0.17 25);
+    --danger-bg: oklch(30% 0.08 25);
+    --neutral-bg: oklch(30% 0.012 260);
+    --neutral-ink: oklch(78% 0.01 260);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg1: oklch(20% 0.025 260);
+  --bg2: oklch(16% 0.03 270);
+  --bg3: oklch(18% 0.03 245);
+  --surface: oklch(26% 0.02 260 / 0.55);
+  --border: oklch(38% 0.02 260 / 0.55);
+  --ink: oklch(95% 0.01 260);
+  --ink-soft: oklch(80% 0.015 260);
+  --ink-faint: oklch(60% 0.02 260);
+  --accent: oklch(74% 0.13 225);
+  --accent-2: oklch(76% 0.12 292);
+  --accent-soft: oklch(30% 0.06 225);
+  --success: oklch(70% 0.14 155);
+  --success-bg: oklch(28% 0.06 155);
+  --warning: oklch(76% 0.15 78);
+  --warning-bg: oklch(30% 0.07 78);
+  --danger: oklch(70% 0.17 25);
+  --danger-bg: oklch(30% 0.08 25);
+  --neutral-bg: oklch(30% 0.012 260);
+  --neutral-ink: oklch(78% 0.01 260);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button { color: inherit; font: inherit; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+  background-color: var(--bg1);
+  background-image:
+    radial-gradient(60% 55% at 12% 8%, var(--bg2) 0%, transparent 60%),
+    radial-gradient(55% 50% at 88% 92%, var(--bg3) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Andamiaje del mockup (NO es producto) --- */
+.andamio {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 10px 16px; background: color-mix(in oklch, var(--neutral-bg) 70%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.andamio-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); margin-right: 4px; }
+.andamio button {
+  border: 1px solid var(--border); background: transparent; color: var(--ink-soft);
+  border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: all .2s var(--spring);
+}
+.andamio button:hover { border-color: var(--accent); color: var(--ink); }
+.andamio button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: oklch(99% 0 0); }
+.andamio .sep { flex: 1 1 auto; }
+
+.pantalla { padding: 0 16px 56px; }
+.contenedor { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; padding-block: 24px; }
+
+/* --- Migas --- */
+.migas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-faint); }
+.migas a { color: var(--ink-faint); text-decoration: none; }
+.migas a:hover { color: var(--ink); text-decoration: underline; }
+.migas .actual { color: var(--ink); font-weight: 700; }
+
+h1 { font-family: var(--font-heading); font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.015em; }
+h2.seccion { font-family: var(--font-heading); font-size: 15px; font-weight: 700; margin: 0; }
+
+/* --- GlassCard --- */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 2px oklch(0% 0 0 / .04), 0 12px 32px oklch(0% 0 0 / .07);
+  padding: 20px;
+}
+
+/* --- Stepper (réplica de components/Stepper.jsx) --- */
+.stepper { display: flex; align-items: flex-start; }
+.stepper .paso { display: flex; align-items: center; }
+.stepper .paso:not(:last-child) { flex: 1; }
+.stepper .bola-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: default; }
+.stepper .bola-wrap.navegable { cursor: pointer; }
+.stepper .bola {
+  display: flex; align-items: center; justify-content: center;
+  height: 32px; width: 32px; flex-shrink: 0; border-radius: 999px;
+  font-size: 13px; font-weight: 700; transition: all .3s var(--spring);
+  background: var(--neutral-bg); color: var(--ink-faint);
+}
+.stepper .bola.activo { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: oklch(99% 0 0); animation: pulse-ring 1.8s ease-in-out infinite; }
+.stepper .bola.hecho { background: var(--success); color: oklch(99% 0 0); }
+.stepper .et { font-size: 11px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.stepper .et.futuro { color: var(--ink-faint); }
+.stepper .linea { margin: 0 8px; height: 2px; flex: 1; transform: translateY(-11px); border-radius: 999px; background: var(--neutral-bg); overflow: hidden; }
+.stepper .linea i { display: block; height: 100%; width: 0; background: var(--success); transition: width .5s var(--spring); }
+.stepper .linea.llena i { width: 100%; }
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--accent) 0%, transparent); }
+}
+@keyframes pop-in { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- Campos --- */
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo > label, .et-campo { font-size: 13px; font-weight: 600; color: var(--ink); }
+.ayuda { font-size: 11.5px; color: var(--ink-faint); line-height: 1.5; }
+input[type='text'], input[type='number'], input[type='datetime-local'], input[type='date'], select, textarea {
+  width: 100%; font-family: inherit; font-size: 13.5px; color: var(--ink);
+  background: color-mix(in oklch, var(--surface) 70%, oklch(100% 0 0 / .35));
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 9px 11px; transition: border-color .2s, box-shadow .2s;
+}
+:root[data-theme='dark'] input, :root[data-theme='dark'] select, :root[data-theme='dark'] textarea { background: oklch(100% 0 0 / .06); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 22%, transparent); }
+input[readonly] { cursor: default; background: var(--neutral-bg); color: var(--ink-soft); }
+textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
+
+.fila-contador { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.contador { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-faint); }
+.contador.cerca { color: var(--warning); font-weight: 700; }
+
+/* --- Chips (patrón Button gradient/outline de DocenteTomarAsistencia) --- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--border); background: transparent; color: var(--ink-soft);
+  border-radius: var(--radius-sm); padding: 7px 13px; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all .2s var(--spring);
+}
+.chip:hover { border-color: var(--accent); color: var(--ink); transform: translateY(-1px); }
+.chip[aria-pressed='true'], .chip[aria-checked='true'] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent; color: oklch(99% 0 0);
+}
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --- Pills --- */
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 800; width: fit-content; }
+.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-neutral { background: var(--neutral-bg); color: var(--ink-faint); }
+.pill-warning { background: var(--warning-bg); color: var(--warning); }
+.pill-danger { background: var(--danger-bg); color: var(--danger); }
+.pill-success { background: var(--success-bg); color: var(--success); }
+
+/* --- Botones --- */
+.btn { border-radius: var(--radius-sm); padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; transition: all .2s var(--spring); }
+.btn-gradient { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: oklch(99% 0 0); box-shadow: 0 4px 14px color-mix(in oklch, var(--accent) 30%, transparent); }
+.btn-gradient:hover { transform: translateY(-2px); }
+.btn-gradient:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+.btn-outline:hover { border-color: var(--accent); }
+.btn-link { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+.btn-link:hover { text-decoration: underline; }
+
+/* --- Línea "Para:" persistente --- */
+.para {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 14px; border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--accent-soft) 55%, transparent);
+  border: 1px solid color-mix(in oklch, var(--accent) 22%, transparent);
+  font-size: 12.5px;
+}
+.para .et { font-weight: 800; color: var(--ink-faint); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.para .quien { font-weight: 700; color: var(--ink); }
+
+/* --- Nota lateral sin relleno (patrón nota-fila de la 5.4) --- */
+.nota { display: flex; gap: 10px; align-items: flex-start; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent-2); font-size: 12.5px; line-height: 1.55; color: var(--ink-soft); }
+.nota.warn { border-left-color: var(--warning); }
+.nota b { color: var(--ink); font-weight: 800; }
+
+/* --- Línea colapsada de envío --- */
+.colapsada {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 11px 14px; border-radius: var(--radius-md);
+  border: 1px dashed var(--border); font-size: 12.5px; color: var(--ink-soft);
+}
+.colapsada .valor { font-weight: 700; color: var(--ink); }
+
+/* --- Tira de consecuencias (reemplaza el paso Resumen) --- */
+.consecuencias { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: var(--radius-md); background: color-mix(in oklch, var(--neutral-bg) 55%, transparent); }
+.consecuencias div { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.consecuencias b { color: var(--ink); font-weight: 800; }
+.consecuencias .ico { flex-shrink: 0; width: 16px; text-align: center; }
+
+/* --- Conteo en vivo --- */
+.conteo-caja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border-radius: var(--radius-md); background: color-mix(in oklch, var(--accent-soft) 45%, transparent); }
+.conteo-num { font-family: var(--font-heading); font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; transition: opacity .2s; }
+.conteo-num.recalculando { opacity: .4; }
+.conteo-txt { font-size: 12.5px; color: var(--ink-soft); }
+
+/* --- Pie de acciones --- */
+.pie { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; align-items: center; }
+.pie .izq { margin-right: auto; }
+
+.sep-h { height: 1px; background: var(--border); border: 0; margin: 2px 0; }
+
+/* --- Roster (Dialog de consulta, uso legítimo del modal) --- */
+.overlay { position: fixed; inset: 0; background: oklch(0% 0 0 / .38); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal { width: 100%; max-width: 520px; border-radius: var(--radius-lg); padding: 18px; background-color: var(--bg1); background-image: linear-gradient(var(--surface), var(--surface)); border: 1px solid var(--border); box-shadow: 0 24px 60px oklch(0% 0 0 / .28); }
+.modal h3 { font-family: var(--font-heading); font-size: 16px; margin: 0 0 4px; }
+.roster-wrap { max-height: 300px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: 12px; }
+table.roster { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.roster th { position: sticky; top: 0; background: var(--bg1); text-align: left; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); padding: 7px 9px; border-bottom: 1px solid var(--border); }
+table.roster td { padding: 7px 9px; border-bottom: 1px solid color-mix(in oklch, var(--border) 55%, transparent); color: var(--ink-soft); }
+table.roster td.leg { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+table.roster td.mal { color: var(--danger); font-weight: 800; }
+table.roster td.falta { color: var(--warning); font-weight: 800; }
+
+@media (max-width: 520px) {
+  .stepper .et { font-size: 10px; }
+  .contenedor { padding-block: 16px; gap: 16px; }
+  .card { padding: 15px; border-radius: var(--radius-lg); }
+  h1 { font-size: 20px; }
+  .pie { flex-direction: column-reverse; align-items: stretch; }
+  .pie .btn { width: 100%; }
+  .pie .izq { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="andamio">
+  <span class="andamio-label">Mockup</span>
+  <button type="button" data-vista="p1" aria-pressed="true">Paso 1 · Destinatarios</button>
+  <button type="button" data-vista="p2" aria-pressed="false">Paso 2 · Mensaje</button>
+  <button type="button" data-vista="edicion" aria-pressed="false">Edición (página plana)</button>
+  <button type="button" data-vista="curso" aria-pressed="false">Curso suelto</button>
+  <span class="sep"></span>
+  <button type="button" id="tema" aria-pressed="false">Modo oscuro</button>
+</div>
+
+<div class="pantalla">
+
+  <!-- ============ PASO 1 · DESTINATARIOS ============ -->
+  <div class="contenedor" data-pantalla="p1">
+    <nav class="migas">
+      <a href="#">Mis comisiones</a><span>›</span>
+      <a href="#">Análisis Matemático I · C1</a><span>›</span>
+      <a href="#">Avisos</a><span>›</span>
+      <span class="actual">Nuevo aviso</span>
+    </nav>
+
+    <h1>Nuevo aviso</h1>
+
+    <div class="card">
+      <div class="stepper">
+        <div class="paso">
+          <button class="bola-wrap" type="button"><span class="bola activo">1</span><span class="et">Destinatarios</span></button>
+          <div class="linea"><i></i></div>
+        </div>
+        <div class="paso">
+          <button class="bola-wrap" type="button"><span class="bola">2</span><span class="et futuro">Mensaje</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="campo">
+        <label for="segmento">¿A quiénes les llega?</label>
+        <select id="segmento">
+          <optgroup label="Toda la comisión">
+            <option value="ALL" selected>Toda la comisión</option>
+          </optgroup>
+          <optgroup label="Estado de cursada">
+            <option value="MUST_TAKE_FINAL">Tienen que rendir el final</option>
+            <option value="PROMOTED">Promocionaron</option>
+            <option value="PASSED">Ya aprobaron la materia</option>
+            <option value="FAILED_COURSE">Desaprobaron la cursada</option>
+          </optgroup>
+          <optgroup label="Parciales">
+            <option value="EXAM_FAILED">Desaprobaron parciales…</option>
+            <option value="EXAM_PASSED">Aprobaron parciales…</option>
+            <option value="EXAM_MISSING">Sin nota en parciales…</option>
+          </optgroup>
+          <optgroup label="Trabajos prácticos">
+            <option value="TP_FAILED">Desaprobaron TPs…</option>
+            <option value="TP_MISSING">No entregaron TPs…</option>
+            <option value="TP_PASSED">Aprobaron TPs…</option>
+          </optgroup>
+          <optgroup label="Final">
+            <option value="FINAL_PASSED">Aprobaron el final…</option>
+            <option value="FINAL_FAILED">Desaprobaron el final…</option>
+          </optgroup>
+          <optgroup label="Asistencia">
+            <option value="ABSENCES">Con N o más inasistencias…</option>
+          </optgroup>
+        </select>
+        <span class="ayuda">Los 14 segmentos y sus etiquetas vienen del backend, agrupados por dimensión para no tirar una lista de 14 ítems sueltos.</span>
+      </div>
+
+      <!-- Parámetros: Strategy — instancias, umbral, o nada -->
+      <div id="params-instancias" hidden>
+        <hr class="sep-h">
+        <div class="campo" style="margin-top:14px;">
+          <span class="et-campo" id="et-inst">¿En cuáles?</span>
+          <div class="chips" role="group" aria-labelledby="et-inst" id="chips-inst"></div>
+        </div>
+        <div class="campo" style="margin-top:14px;">
+          <span class="et-campo" id="et-cuant">¿Tiene que cumplirse en…?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="et-cuant">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-cuant="ANY">alguno de ellos</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-cuant="ALL">todos ellos</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="params-umbral" hidden>
+        <hr class="sep-h">
+        <div class="campo" style="margin-top:14px;">
+          <span class="et-campo">¿Desde cuántas inasistencias?</span>
+          <div style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:var(--ink-soft);">
+            <span>Alumnos con</span>
+            <input type="number" id="umbral" value="3" min="1" max="40" style="width:76px; text-align:center;">
+            <span>o más inasistencias</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="conteo-caja">
+        <div>
+          <div class="conteo-num" id="conteo">23</div>
+          <div class="conteo-txt" id="conteo-txt">de 23 alumnos de la comisión</div>
+        </div>
+        <button type="button" class="btn btn-outline" id="ver-roster">Ver quiénes son</button>
+      </div>
+
+      <div class="nota" id="frase-armada" hidden>
+        <span>Se le envía a quienes <b id="frase-txt">—</b></span>
+      </div>
+
+      <div class="nota warn" id="sin-corregir" hidden>
+        <span><b>Hay parciales sin corregir.</b> Los alumnos sin nota cargada no entran en este grupo, así que el conteo puede crecer cuando termines de corregir.</span>
+      </div>
+
+      <div class="nota" id="nadie" hidden style="border-left-color: var(--danger);">
+        <span><b>Ningún alumno cumple esta condición hoy.</b> Si lo mandás igual, no lo recibe nadie — por eso no se puede publicar.</span>
+      </div>
+    </div>
+
+    <div class="pie">
+      <button type="button" class="btn btn-outline izq">Cancelar</button>
+      <button type="button" class="btn btn-gradient" id="btn-siguiente">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- ============ PASO 2 · MENSAJE ============ -->
+  <div class="contenedor" data-pantalla="p2" hidden>
+    <nav class="migas">
+      <a href="#">Mis comisiones</a><span>›</span>
+      <a href="#">Análisis Matemático I · C1</a><span>›</span>
+      <a href="#">Avisos</a><span>›</span>
+      <span class="actual">Nuevo aviso</span>
+    </nav>
+
+    <h1>Nuevo aviso</h1>
+
+    <div class="card">
+      <div class="stepper">
+        <div class="paso">
+          <button class="bola-wrap navegable" type="button"><span class="bola hecho">✓</span><span class="et">Destinatarios</span></button>
+          <div class="linea llena"><i></i></div>
+        </div>
+        <div class="paso">
+          <button class="bola-wrap" type="button"><span class="bola activo">2</span><span class="et">Mensaje</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lo único que mantiene vivo el argumento de "destinatarios primero" -->
+    <div class="para">
+      <span class="et">Para</span>
+      <span class="quien">Desaprobaron alguno de: 1° parcial, 2° parcial</span>
+      <span class="pill pill-accent">8 alumnos</span>
+      <button type="button" class="btn-link" id="ver-roster-2">Ver quiénes son</button>
+      <span style="color:var(--ink-faint)">·</span>
+      <button type="button" class="btn-link" data-ir="p1">Cambiar</button>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;">
+        <div class="campo" style="flex:1 1 220px;">
+          <label for="categoria">Categoría</label>
+          <select id="categoria">
+            <option>Evaluación</option>
+            <option selected>Recordatorio</option>
+            <option>Material</option>
+            <option>Cronograma</option>
+            <option>Administrativo</option>
+          </select>
+        </div>
+        <div class="chips" role="group" aria-label="Marcar como urgente">
+          <button type="button" class="chip" aria-pressed="false" id="chip-urgente">Marcar como urgente</button>
+        </div>
+      </div>
+
+      <div class="campo">
+        <div class="fila-contador">
+          <label for="titulo">Título</label>
+          <span class="contador" id="c-titulo">0/100</span>
+        </div>
+        <input type="text" id="titulo" maxlength="100" placeholder="Ej: Recuperatorio del 2° parcial">
+      </div>
+
+      <div class="campo">
+        <div class="fila-contador">
+          <label for="mensaje">Mensaje</label>
+          <span class="contador" id="c-mensaje">0/1000</span>
+        </div>
+        <textarea id="mensaje" maxlength="1000" placeholder="Escribí el aviso…"></textarea>
+      </div>
+
+      <!-- El microcopy de mayor impacto de la feature -->
+      <div class="nota" id="hint-privacidad">
+        <span>Solo lo ven los <b>8 alumnos</b> del grupo que elegiste. No hace falta aclarar a quién le hablás — escribile directo.</span>
+      </div>
+
+      <hr class="sep-h">
+
+      <!-- Envío y caducidad, colapsados: se aceptan por default en la mayoría de los avisos -->
+      <div class="colapsada" id="envio-colapsado">
+        <span>Se envía <span class="valor">ahora</span></span>
+        <span style="color:var(--ink-faint)">·</span>
+        <span>Se muestra <span class="valor">siempre</span></span>
+        <button type="button" class="btn-link" id="btn-cambiar-envio" style="margin-left:auto;">Cambiar</button>
+      </div>
+
+      <div id="envio-expandido" hidden style="display:flex; flex-direction:column; gap:16px;">
+        <div class="campo">
+          <span class="et-campo" id="et-cuando">¿Cuándo se envía?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="et-cuando">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-cuando="ahora">Ahora</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-cuando="programar">Programar…</button>
+          </div>
+          <div id="fecha-envio" hidden style="display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:10px;">
+            <input type="datetime-local" id="cuando" value="2026-10-02T18:00" style="max-width:240px;">
+            <span class="pill pill-neutral">UTC−3</span>
+          </div>
+          <span class="ayuda" id="hint-fecha" hidden>Sale el jueves 2 de octubre a las 18:00, hora de Argentina.</span>
+        </div>
+
+        <div class="campo">
+          <span class="et-campo" id="et-hasta">¿Hasta cuándo se muestra?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="et-hasta">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-hasta="siempre">Siempre</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-hasta="1s">1 semana</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-hasta="1m">1 mes</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-hasta="otra">Otra fecha…</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reemplaza al paso "Resumen": solo lo que NO está a la vista -->
+      <div class="consecuencias">
+        <div><span class="ico">👁</span><span>Lo ven <b>8 de los 23</b> alumnos de la comisión.</span></div>
+        <div id="cons-corregir"><span class="ico">⚠</span><span>Hay parciales sin corregir: quien todavía no tiene nota <b>no entra</b> en el grupo.</span></div>
+        <div id="cons-fecha" hidden><span class="ico">🕑</span><span>Sale el <b>jueves 2 de octubre a las 18:00</b>, hora de Argentina.</span></div>
+      </div>
+    </div>
+
+    <div class="pie">
+      <button type="button" class="btn btn-outline izq" data-ir="p1">Atrás</button>
+      <button type="button" class="btn btn-outline">Cancelar</button>
+      <button type="button" class="btn btn-gradient" id="btn-publicar" disabled>Publicar aviso</button>
+    </div>
+  </div>
+
+  <!-- ============ EDICIÓN · PÁGINA PLANA ============ -->
+  <div class="contenedor" data-pantalla="edicion" hidden>
+    <nav class="migas">
+      <a href="#">Mis comisiones</a><span>›</span>
+      <a href="#">Análisis Matemático I · C1</a><span>›</span>
+      <a href="#">Avisos</a><span>›</span>
+      <span class="actual">Editar aviso</span>
+    </nav>
+
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+      <h1>Editar aviso</h1>
+      <span class="pill pill-success">Enviado el 23/09/2026</span>
+    </div>
+
+    <div class="nota">
+      <span>Sin <b>Stepper</b>: en edición el docente llega con un objetivo puntual («corregir una palabra», «mover la fecha»), no con una decisión por tomar. Mismo patrón que <b>CursoEditarDatos</b> frente a <b>CursoWizard</b> en el repo.</span>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+      <h2 class="seccion">Destinatarios</h2>
+      <div class="campo">
+        <input type="text" readonly value="Desaprobaron alguno de: 1° parcial, 2° parcial — 8 alumnos">
+        <span class="ayuda">Un aviso ya enviado no cambia de destinatarios: la lista quedó congelada en el momento del envío.</span>
+      </div>
+      <button type="button" class="btn-link" id="ver-roster-3" style="align-self:flex-start;">Ver quiénes lo recibieron</button>
+
+      <hr class="sep-h">
+
+      <h2 class="seccion">Mensaje</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;">
+        <div class="campo" style="flex:1 1 220px;">
+          <label for="cat-e">Categoría</label>
+          <select id="cat-e"><option selected>Evaluación</option><option>Recordatorio</option></select>
+        </div>
+        <div class="chips" role="group" aria-label="Marcar como urgente">
+          <button type="button" class="chip" aria-pressed="true">Marcar como urgente</button>
+        </div>
+      </div>
+      <div class="campo">
+        <div class="fila-contador"><label for="tit-e">Título</label><span class="contador">29/100</span></div>
+        <input type="text" id="tit-e" value="Se adelanta el segundo parcial">
+      </div>
+      <div class="campo">
+        <div class="fila-contador"><label for="msj-e">Mensaje</label><span class="contador">88/1000</span></div>
+        <textarea id="msj-e">El segundo parcial pasa del 14 al 7 de octubre. Entra todo el práctico de integrales.</textarea>
+      </div>
+
+      <hr class="sep-h">
+
+      <h2 class="seccion">Visibilidad</h2>
+      <div class="colapsada">
+        <span>Se envió el <span class="valor">23/09/2026 a las 10:04</span></span>
+        <span style="color:var(--ink-faint)">·</span>
+        <span>Se muestra hasta el <span class="valor">07/10/2026</span></span>
+        <button type="button" class="btn-link" style="margin-left:auto;">Cambiar vencimiento</button>
+      </div>
+
+      <div class="consecuencias">
+        <div><span class="ico">🔔</span><span>Al guardar, <b>los mismos 8 alumnos</b> vuelven a recibir la notificación.</span></div>
+      </div>
+    </div>
+
+    <div class="pie">
+      <button type="button" class="btn btn-outline izq">Cancelar</button>
+      <button type="button" class="btn btn-gradient">Guardar y volver a notificar</button>
+    </div>
+  </div>
+
+  <!-- ============ CURSO SUELTO ============ -->
+  <div class="contenedor" data-pantalla="curso" hidden>
+    <nav class="migas">
+      <a href="#">Mis comisiones</a><span>›</span>
+      <a href="#">Illustrator desde cero · Turno noche</a><span>›</span>
+      <a href="#">Avisos</a><span>›</span>
+      <span class="actual">Nuevo aviso</span>
+    </nav>
+
+    <h1>Nuevo aviso</h1>
+
+    <div class="nota">
+      <span><b>Sin paso de destinatarios y sin Stepper.</b> Un curso suelto no tiene esquema de evaluación, así que no hay notas sobre las que segmentar: el aviso le llega a todo el curso y un paso con un campo de solo lectura sería el mismo ruido que una barra de pestañas de una sola opción.</span>
+    </div>
+
+    <div class="para">
+      <span class="et">Para</span>
+      <span class="quien">Todo el curso</span>
+      <span class="pill pill-neutral">18 alumnos</span>
+    </div>
+
+    <div class="card" style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;">
+        <div class="campo" style="flex:1 1 220px;">
+          <label for="cat-c">Categoría</label>
+          <select id="cat-c"><option selected>Cronograma</option><option>Recordatorio</option></select>
+        </div>
+        <div class="chips" role="group" aria-label="Marcar como urgente">
+          <button type="button" class="chip" aria-pressed="false">Marcar como urgente</button>
+        </div>
+      </div>
+      <div class="campo">
+        <div class="fila-contador"><label for="tit-c">Título</label><span class="contador">0/100</span></div>
+        <input type="text" id="tit-c" placeholder="Ej: La clase del martes se pasa al jueves">
+      </div>
+      <div class="campo">
+        <div class="fila-contador"><label for="msj-c">Mensaje</label><span class="contador">0/1000</span></div>
+        <textarea id="msj-c" placeholder="Escribí el aviso…"></textarea>
+      </div>
+
+      <hr class="sep-h">
+
+      <div class="colapsada">
+        <span>Se envía <span class="valor">ahora</span></span>
+        <span style="color:var(--ink-faint)">·</span>
+        <span>Se muestra <span class="valor">siempre</span></span>
+        <button type="button" class="btn-link" style="margin-left:auto;">Cambiar</button>
+      </div>
+
+      <div class="consecuencias">
+        <div><span class="ico">👁</span><span>Lo ven <b>los 18 alumnos</b> del curso.</span></div>
+      </div>
+    </div>
+
+    <div class="pie">
+      <button type="button" class="btn btn-outline izq">Cancelar</button>
+      <button type="button" class="btn btn-gradient" disabled>Publicar aviso</button>
+    </div>
+  </div>
+</div>
+
+<!-- Roster: Dialog de consulta de 1 paso — uso legítimo del modal -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roster-tit">
+    <h3 id="roster-tit">Desaprobaron alguno de: 1° parcial, 2° parcial</h3>
+    <p style="margin:0; font-size:12.5px; color:var(--ink-soft);">8 de los 23 alumnos de la comisión.</p>
+    <div class="nota warn" style="margin-top:12px;">
+      <span>Mostramos las notas, no solo los nombres: si falta corregir, el filtro deja gente afuera en silencio.</span>
+    </div>
+    <div class="roster-wrap">
+      <table class="roster">
+        <thead><tr><th>Legajo</th><th>Alumno</th><th>1° parcial</th><th>2° parcial</th></tr></thead>
+        <tbody>
+          <tr><td class="leg">A-1042</td><td>Valentina Suárez</td><td class="mal">3</td><td>6</td></tr>
+          <tr><td class="leg">A-1043</td><td>Tomás Ferreyra</td><td>7</td><td class="mal">2</td></tr>
+          <tr><td class="leg">A-1051</td><td>Camila Ocampo</td><td class="mal">4</td><td class="mal">3</td></tr>
+          <tr><td class="leg">A-1058</td><td>Joaquín Benítez</td><td class="mal">1</td><td class="falta">sin nota</td></tr>
+          <tr><td class="leg">A-1063</td><td>Martina Ríos</td><td>8</td><td class="mal">3</td></tr>
+          <tr><td class="leg">A-1070</td><td>Bruno Alcaraz</td><td class="mal">3</td><td class="mal">3</td></tr>
+          <tr><td class="leg">A-1077</td><td>Lucía Paz</td><td class="mal">2</td><td>7</td></tr>
+          <tr><td class="leg">A-1082</td><td>Ignacio Vera</td><td>6</td><td class="mal">4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pie" style="margin-top:14px;">
+      <button type="button" class="btn btn-outline" id="cerrar-roster">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  // --- Andamiaje: cambiar de pantalla ---
+  function mostrar(vista) {
+    $$('[data-pantalla]').forEach((p) => { p.hidden = p.dataset.pantalla !== vista; });
+    $$('.andamio [data-vista]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === vista)));
+    window.scrollTo({ top: 0 });
+  }
+  $$('.andamio [data-vista]').forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.vista)));
+  $$('[data-ir]').forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.ir)));
+  $('#btn-siguiente').addEventListener('click', () => mostrar('p2'));
+
+  // --- Tema ---
+  const tema = $('#tema');
+  tema.addEventListener('click', () => {
+    const oscuro = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', oscuro ? 'light' : 'dark');
+    tema.setAttribute('aria-pressed', String(!oscuro));
+    tema.textContent = oscuro ? 'Modo oscuro' : 'Modo claro';
+  });
+
+  // --- Segmento: Strategy de parámetros ---
+  const CONFIG = {
+    ALL:              { params: 'ninguno', total: 23, cuenta: 23, verbo: null },
+    MUST_TAKE_FINAL:  { params: 'ninguno', total: 23, cuenta: 11, verbo: 'tienen que rendir el final' },
+    PROMOTED:         { params: 'ninguno', total: 23, cuenta: 6,  verbo: 'promocionaron' },
+    PASSED:           { params: 'ninguno', total: 23, cuenta: 6,  verbo: 'ya aprobaron la materia' },
+    FAILED_COURSE:    { params: 'ninguno', total: 23, cuenta: 0,  verbo: 'desaprobaron la cursada' },
+    EXAM_FAILED:      { params: 'instancias', n: 2, etiqueta: (i) => i + '° parcial', total: 23, verbo: 'desaprobaron' },
+    EXAM_PASSED:      { params: 'instancias', n: 2, etiqueta: (i) => i + '° parcial', total: 23, verbo: 'aprobaron' },
+    EXAM_MISSING:     { params: 'instancias', n: 2, etiqueta: (i) => i + '° parcial', total: 23, verbo: 'no tienen nota en' },
+    TP_FAILED:        { params: 'instancias', n: 3, etiqueta: (i) => 'TP' + i, total: 23, verbo: 'desaprobaron' },
+    TP_MISSING:       { params: 'instancias', n: 3, etiqueta: (i) => 'TP' + i, total: 23, verbo: 'no entregaron' },
+    TP_PASSED:        { params: 'instancias', n: 3, etiqueta: (i) => 'TP' + i, total: 23, verbo: 'aprobaron' },
+    FINAL_PASSED:     { params: 'instancias', n: 2, etiqueta: (i) => i + '° llamado', total: 23, verbo: 'aprobaron el final en' },
+    FINAL_FAILED:     { params: 'instancias', n: 2, etiqueta: (i) => i + '° llamado', total: 23, verbo: 'desaprobaron el final en' },
+    ABSENCES:         { params: 'umbral', total: 23, verbo: null },
+  };
+
+  let instancias = new Set([1]);
+  let cuantificador = 'ANY';
+
+  function enumerar(lista) {
+    if (lista.length === 0) return '—';
+    if (lista.length === 1) return lista[0];
+    return lista.slice(0, -1).join(', ') + ' y ' + lista[lista.length - 1];
+  }
+
+  function pintarChipsInstancias(cfg) {
+    const cont = $('#chips-inst');
+    cont.innerHTML = '';
+    for (let i = 1; i <= cfg.n; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('aria-pressed', String(instancias.has(i)));
+      b.textContent = cfg.etiqueta(i);
+      b.addEventListener('click', () => {
+        if (instancias.has(i)) instancias.delete(i); else instancias.add(i);
+        b.setAttribute('aria-pressed', String(instancias.has(i)));
+        recalcular();
+      });
+      cont.appendChild(b);
+    }
+  }
+
+  $$('[data-cuant]').forEach((b) => b.addEventListener('click', () => {
+    cuantificador = b.dataset.cuant;
+    $$('[data-cuant]').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
+    recalcular();
+  }));
+
+  $('#umbral').addEventListener('input', recalcular);
+
+  let temporizador = null;
+  function recalcular() {
+    const num = $('#conteo');
+    // Mientras recalcula: el número anterior atenuado, nunca un spinner.
+    num.classList.add('recalculando');
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => { num.classList.remove('recalculando'); aplicar(); }, 320);
+  }
+
+  function aplicar() {
+    const key = $('#segmento').value;
+    const cfg = CONFIG[key];
+    let cuenta;
+    const seleccion = [...instancias].sort();
+
+    if (cfg.params === 'instancias') {
+      if (seleccion.length === 0) cuenta = 0;
+      else cuenta = cuantificador === 'ALL' ? Math.max(0, 9 - seleccion.length * 2) : Math.min(cfg.total, seleccion.length * 5 + 3);
+    } else if (cfg.params === 'umbral') {
+      const u = Number($('#umbral').value || 3);
+      cuenta = Math.max(0, 14 - u * 2);
+    } else {
+      cuenta = cfg.cuenta;
+    }
+
+    $('#conteo').textContent = cuenta;
+    $('#conteo-txt').textContent = cuenta === 1
+      ? 'de 23 alumnos de la comisión — es uno solo'
+      : 'de ' + cfg.total + ' alumnos de la comisión';
+
+    // Frase armada en castellano
+    const frase = $('#frase-armada');
+    if (cfg.params === 'instancias') {
+      frase.hidden = false;
+      const nombres = seleccion.map(cfg.etiqueta);
+      $('#frase-txt').textContent = cfg.verbo + ' ' + (cuantificador === 'ALL' ? 'todos' : 'alguno') + ' de: ' + enumerar(nombres);
+    } else if (cfg.verbo) {
+      frase.hidden = false;
+      $('#frase-txt').textContent = cfg.verbo;
+    } else if (cfg.params === 'umbral') {
+      frase.hidden = false;
+      $('#frase-txt').textContent = 'tienen ' + ($('#umbral').value || 3) + ' o más inasistencias';
+    } else {
+      frase.hidden = true;
+    }
+
+    $('#sin-corregir').hidden = !(cfg.params === 'instancias' && key.startsWith('EXAM'));
+    $('#nadie').hidden = cuenta !== 0;
+    $('#btn-siguiente').disabled = cuenta === 0;
+    $('#ver-roster').disabled = cuenta === 0;
+  }
+
+  $('#segmento').addEventListener('change', () => {
+    const cfg = CONFIG[$('#segmento').value];
+    $('#params-instancias').hidden = cfg.params !== 'instancias';
+    $('#params-umbral').hidden = cfg.params !== 'umbral';
+    if (cfg.params === 'instancias') { instancias = new Set([1]); pintarChipsInstancias(cfg); }
+    recalcular();
+  });
+
+  // --- Paso 2 ---
+  function contador(input, salida, max) {
+    const el = $(input), out = $(salida);
+    el.addEventListener('input', () => {
+      out.textContent = el.value.length + '/' + max;
+      out.classList.toggle('cerca', el.value.length >= max * 0.9);
+      $('#btn-publicar').disabled = !($('#titulo').value.trim() && $('#mensaje').value.trim());
+    });
+  }
+  contador('#titulo', '#c-titulo', 100);
+  contador('#mensaje', '#c-mensaje', 1000);
+
+  $('#chip-urgente').addEventListener('click', (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') === 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(!on));
+  });
+
+  $('#btn-cambiar-envio').addEventListener('click', () => {
+    $('#envio-colapsado').hidden = true;
+    $('#envio-expandido').hidden = false;
+  });
+
+  $$('[data-cuando]').forEach((b) => b.addEventListener('click', () => {
+    $$('[data-cuando]').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
+    const programar = b.dataset.cuando === 'programar';
+    $('#fecha-envio').hidden = !programar;
+    $('#hint-fecha').hidden = !programar;
+    $('#cons-fecha').hidden = !programar;
+    $('#btn-publicar').textContent = programar ? 'Programar envío' : 'Publicar aviso';
+    // El hint de privacidad cambia: en un programado el grupo se resuelve al enviar.
+    $('#hint-privacidad').innerHTML = programar
+      ? '<span>Cuando salga, solo lo van a ver los alumnos que cumplan esa condición — hoy serían <b>8</b>. No hace falta aclarar a quién le hablás, escribile directo.</span>'
+      : '<span>Solo lo ven los <b>8 alumnos</b> del grupo que elegiste. No hace falta aclarar a quién le hablás — escribile directo.</span>';
+  }));
+
+  $$('[data-hasta]').forEach((b) => b.addEventListener('click', () => {
+    $$('[data-hasta]').forEach((o) => o.setAttribute('aria-checked', String(o === b)));
+  }));
+
+  // --- Roster ---
+  function abrirRoster() { $('#overlay').hidden = false; }
+  ['#ver-roster', '#ver-roster-2', '#ver-roster-3'].forEach((s) => $(s).addEventListener('click', abrirRoster));
+  $('#cerrar-roster').addEventListener('click', () => { $('#overlay').hidden = true; });
+  $('#overlay').addEventListener('click', (e) => { if (e.target === $('#overlay')) $('#overlay').hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#overlay').hidden = true; });
+
+  aplicar();
+})();
+</script>

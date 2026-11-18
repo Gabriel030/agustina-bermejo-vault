@@ -1,0 +1,457 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Manrope', system-ui, sans-serif; }
+    .liquid-root {
+      --bg1: oklch(96% 0.015 240); --bg2: oklch(92% 0.03 255); --bg3: oklch(94% 0.03 200);
+      --surface: oklch(99% 0.004 240 / 0.62); --border: oklch(92% 0.015 240 / 0.7);
+      --ink: oklch(26% 0.035 260); --ink-soft: oklch(46% 0.025 260); --ink-faint: oklch(62% 0.02 260);
+      --accent: oklch(62% 0.135 225); --accent-2: oklch(64% 0.13 292); --accent-soft: oklch(93% 0.045 225);
+      --success: oklch(64% 0.12 155); --success-bg: oklch(94% 0.05 155);
+      --warning: oklch(72% 0.14 78); --warning-bg: oklch(95% 0.06 78);
+      --danger: oklch(62% 0.16 25); --danger-bg: oklch(94% 0.06 25);
+      --neutral-bg: oklch(93% 0.008 260); --neutral-ink: oklch(45% 0.008 260);
+    }
+    a { color: var(--accent); }
+    .card { background: var(--surface); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 1px 2px oklch(30% 0.03 260 / 0.04), 0 12px 32px -12px oklch(30% 0.05 260 / 0.18); }
+    .navitem { transition: background 0.35s cubic-bezier(0.22,1,0.36,1), color 0.35s cubic-bezier(0.22,1,0.36,1), transform 0.35s cubic-bezier(0.22,1,0.36,1); }
+    .navitem:hover { transform: translateX(3px); }
+    .bell { transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), background 0.25s ease; cursor:pointer; }
+    .bell:hover { transform: scale(1.06); background: oklch(99% 0.004 240 / 0.9) !important; }
+    .btn { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); cursor:pointer; }
+    .btn:hover { transform: translateY(-2px) scale(1.02); }
+    .badge { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field label { font-size:12px; font-weight:600; color:var(--ink-soft); }
+    .input { background:oklch(99% 0.004 240 / 0.7); border:1px solid var(--border); border-radius:11px; padding:10px 13px; font-size:13.5px; color:var(--ink); font-family:'Manrope',sans-serif; }
+    .chipsel { padding:9px 18px; border-radius:11px; font-size:13px; font-weight:700; cursor:pointer; border:1px solid var(--border); }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:#eef1f6;">
+<div style="width:720px; height:490px; overflow:hidden;">
+  <div style="transform: scale(0.5); transform-origin: top left; width:1440px; height:980px;">
+<div class="liquid-root" style="position:relative; width:1440px; height:980px; overflow:hidden; font-family:'Manrope',sans-serif; color:var(--ink);">
+  <div style="position:absolute; inset:0; background: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3)); z-index:0;"></div>
+  <div style="position:absolute; top:-160px; right:-120px; width:560px; height:560px; border-radius:50%; background: radial-gradient(circle, oklch(70% 0.12 290 / 0.35), transparent 70%); filter: blur(10px); z-index:0;"></div>
+  <div style="position:absolute; bottom:-200px; left:220px; width:640px; height:640px; border-radius:50%; background: radial-gradient(circle, oklch(75% 0.1 200 / 0.3), transparent 70%); filter: blur(10px); z-index:0;"></div>
+
+  <div style="position:relative; z-index:1; display:flex; height:100%; padding:20px; gap:20px;">
+
+    <div class="card" style="width:232px; flex-shrink:0; display:flex; flex-direction:column; padding:24px 18px;">
+      <div style="display:flex; align-items:center; gap:10px; padding:0 8px 24px;">
+        <div style="width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:flex; align-items:center; justify-content:center; color:white; font-family:'Sora',sans-serif; font-weight:700; font-size:15px;">AB</div>
+        <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:15px; letter-spacing:-0.01em;">Agustina Bermejo</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+          Inicio
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; background:linear-gradient(135deg, var(--accent-soft), oklch(93% 0.03 290 / 0.5)); color:var(--accent); font-weight:600; font-size:14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5"/><path d="M4 5.5v15A2.5 2.5 0 0 0 6.5 23H20"/></svg>
+          Mis comisiones
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18"/><path d="M9 13.2l1.7 1.7L14.5 11"/></svg>
+          Tomar asistencia
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+          Cargar notas
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 3h3v3H5V6h3z"/><path d="M6 9v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/><path d="M9 13h6M9 16.5h6"/></svg>
+          Mesas de examen
+        </div>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-faint); font-weight:500; font-size:14px; cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Cerrar sesión
+      </div>
+    </div>
+
+    <div style="flex:1; display:flex; flex-direction:column; gap:16px; min-width:0; overflow-y:auto;">
+
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; color:var(--ink-faint); font-size:12.5px; font-weight:600; margin-bottom:6px; cursor:pointer;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            Mis comisiones
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; letter-spacing:-0.015em;">Programación II &middot; Comisión A</div>
+            <span class="badge" style="background:var(--neutral-bg); color:var(--neutral-ink);">Borrador</span>
+          </div>
+          <div style="color:var(--warning); font-size:13px; font-weight:600; margin-top:4px;">Podés seguir editando hasta el 1 de marzo de 2026</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+            <span style="font-size:11.5px; color:var(--ink-faint); font-weight:600;">Instructores:</span>
+            <span style="display:inline-flex; align-items:center; gap:5px; background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:100px;">Marina Fernández <span style="opacity:0.75; font-weight:600;">· Titular</span></span>
+            <span style="display:inline-flex; align-items:center; gap:5px; background:oklch(99% 0.004 240 / 0.6); color:var(--ink-soft); font-size:11.5px; font-weight:700; padding:4px 11px; border-radius:100px;">Tomás Aguirre <span style="opacity:0.75; font-weight:600;">· Adjunto</span></span>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="bell" style="position:relative; width:42px; height:42px; border-radius:14px; background:oklch(99% 0.004 240 / 0.6); border:1px solid var(--border); display:flex; align-items:center; justify-content:center;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 0-5 5v3.4c0 .6-.2 1.2-.6 1.7L5 15.4V17h14v-1.6l-1.4-2.3a2.7 2.7 0 0 1-.6-1.7V8a5 5 0 0 0-5-5z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:flex; align-items:center; justify-content:center; color:white; font-family:'Sora',sans-serif; font-weight:700; font-size:14px; flex-shrink:0;">MF</div>
+            <div>
+              <div style="font-weight:700; font-size:13.5px;">Prof. Marina Fernández</div>
+              <div style="color:var(--ink-faint); font-size:11.5px;">Docente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px 22px; display:flex; align-items:center; gap:28px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+          <div>
+            <div style="color:var(--ink-faint); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;">Apertura del cuatrimestre</div>
+            <div style="font-weight:700; font-size:14px;">3 de marzo, 2026</div>
+          </div>
+        </div>
+        <div style="width:1px; height:30px; background:var(--border);"></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-faint);"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>
+          <div>
+            <div style="color:var(--ink-faint); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;">Cierre del cuatrimestre</div>
+            <div style="font-weight:700; font-size:14px;">10 de julio, 2026</div>
+          </div>
+        </div>
+        <div style="width:1px; height:30px; background:var(--border);"></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--warning);"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5"/><path d="M4 5.5v15A2.5 2.5 0 0 0 6.5 23H20"/></svg>
+          <div>
+            <div style="color:var(--warning); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.02em;">Apertura de inscripción a la comisión</div>
+            <div style="font-weight:700; font-size:14px;">22 de febrero, 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:22px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-faint);"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:15px;">Esquema institucional vigente</div>
+          <span style="color:var(--ink-faint); font-size:12px; font-weight:600;">&middot; Reglamento 2026</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:16px;">
+          <div>
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;">Mínimo para quedar regular</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:20px; margin-top:4px;">4.0</div>
+          </div>
+          <div>
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;">Mínimo para aprobar</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:20px; margin-top:4px;">6.0</div>
+          </div>
+          <div>
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;">Promoción sin final</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:20px; margin-top:4px; color:var(--success);">Sí, desde 8.0</div>
+          </div>
+          <div>
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.02em;">Parciales esperados</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:20px; margin-top:4px;">2</div>
+          </div>
+        </div>
+        <div style="margin-top:14px; font-size:12px; color:var(--ink-faint);">Estos valores los define Dirección y no se pueden editar desde acá.</div>
+      </div>
+
+      <div class="card" style="flex:1; padding:22px; display:flex; flex-direction:column; gap:22px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:15px;">Configuración de esta comisión</div>
+        </div>
+
+        <div class="field">
+          <label>Cantidad de trabajos prácticos</label>
+          <div style="display:flex; gap:10px;">
+            <div class="chipsel" style="background:oklch(99% 0.004 240 / 0.6); color:var(--ink-faint);">1</div>
+            <div class="chipsel" style="background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; border-color:transparent;">2</div>
+            <div class="chipsel" style="background:oklch(99% 0.004 240 / 0.6); color:var(--ink-faint);">3</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px;">
+          <div class="field">
+            <label>Fecha de entrega &mdash; TP 1</label>
+            <div class="input">15 de abril, 2026</div>
+          </div>
+          <div class="field">
+            <label>Fecha de entrega &mdash; TP 2</label>
+            <div class="input">10 de junio, 2026</div>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--border);"></div>
+
+        <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px;">
+          <div class="field">
+            <label>Fecha 1er parcial</label>
+            <div class="input">6 de mayo, 2026</div>
+          </div>
+          <div class="field">
+            <label>Fecha 2do parcial</label>
+            <div class="input">24 de junio, 2026</div>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--border);"></div>
+
+        <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:16px;">
+          <div class="field">
+            <label>1er llamado a final</label>
+            <div class="input">29 de junio, 2026</div>
+          </div>
+          <div class="field">
+            <label>2do llamado a final</label>
+            <div class="input">8 de julio, 2026</div>
+          </div>
+        </div>
+
+        <div style="height:1px; background:var(--border);"></div>
+
+        <div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+            <div style="font-size:12px; font-weight:600; color:var(--ink-soft);">Vista de calendario</div>
+            <div style="display:flex; gap:12px; font-size:10.5px; color:var(--ink-faint); font-weight:600;">
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--success); display:inline-block;"></span>Apertura/cierre</span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--warning); display:inline-block;"></span>TP</span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block;"></span>Parcial</span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; border-radius:50%; background:var(--accent-2); display:inline-block;"></span>Llamado a final</span>
+              <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; border-radius:2px; background:oklch(90% 0.01 260); display:inline-block;"></span>Feriado (no seleccionable)</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap:10px;">
+
+            <div style="background:oklch(99% 0.004 240 / 0.5); border:1px solid var(--border); border-radius:14px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; text-align:center; margin-bottom:7px;">Marzo</div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px; font-size:7.5px; color:var(--ink-faint); font-weight:700; text-align:center; margin-bottom:3px;">
+                <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px;">
+                <div></div><div></div><div></div><div></div><div></div><div></div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--success); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">1</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--success); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">2</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--success); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">3</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">4</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">5</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">6</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">7</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">8</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">9</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">10</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">11</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">12</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">13</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">14</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">15</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">16</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">17</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">18</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">19</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">20</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">21</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">22</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">23</div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">24</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">25</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">26</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">27</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">28</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">29</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">30</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">31</div>
+              </div>
+              <div style="text-align:center; font-size:9px; color:var(--ink-faint); margin-top:6px;">Apertura 3/3</div>
+            </div>
+
+            <div style="background:oklch(99% 0.004 240 / 0.5); border:1px solid var(--border); border-radius:14px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; text-align:center; margin-bottom:7px;">Abril</div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px; font-size:7.5px; color:var(--ink-faint); font-weight:700; text-align:center; margin-bottom:3px;">
+                <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px;">
+                <div></div><div></div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">1</div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">2</div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">3</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">4</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">5</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">6</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">7</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">8</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">9</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">10</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">11</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">12</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">13</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">14</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--warning); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">15</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">16</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">17</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">18</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">19</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">20</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">21</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">22</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">23</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">24</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">25</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">26</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">27</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">28</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">29</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">30</div>
+              </div>
+              <div style="text-align:center; font-size:9px; color:var(--ink-faint); margin-top:6px;">TP1 entrega 15/4</div>
+            </div>
+
+            <div style="background:oklch(99% 0.004 240 / 0.5); border:1px solid var(--border); border-radius:14px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; text-align:center; margin-bottom:7px;">Mayo</div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px; font-size:7.5px; color:var(--ink-faint); font-weight:700; text-align:center; margin-bottom:3px;">
+                <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px;">
+                <div></div><div></div><div></div><div></div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">1</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">2</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">3</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">4</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">5</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--accent); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">6</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">7</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">8</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">9</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">10</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">11</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">12</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">13</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">14</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">15</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">16</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">17</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">18</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">19</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">20</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">21</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">22</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">23</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">24</div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">25</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">26</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">27</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">28</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">29</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">30</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">31</div>
+              </div>
+              <div style="text-align:center; font-size:9px; color:var(--ink-faint); margin-top:6px;">Parcial 1 &middot; 6/5</div>
+            </div>
+
+            <div style="background:oklch(99% 0.004 240 / 0.5); border:1px solid var(--border); border-radius:14px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; text-align:center; margin-bottom:7px;">Junio</div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px; font-size:7.5px; color:var(--ink-faint); font-weight:700; text-align:center; margin-bottom:3px;">
+                <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px;">
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">1</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">2</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">3</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">4</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">5</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">6</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">7</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">8</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">9</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--warning); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">10</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">11</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">12</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">13</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">14</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">15</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">16</div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">17</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">18</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">19</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">20</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">21</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">22</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">23</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--accent); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">24</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">25</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">26</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">27</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">28</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--accent-2); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">29</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">30</div>
+              </div>
+              <div style="text-align:center; font-size:9px; color:var(--ink-faint); margin-top:6px;">TP2 10/6 &middot; Parcial 2 24/6 &middot; Llamado 1 29/6</div>
+            </div>
+
+            <div style="background:oklch(99% 0.004 240 / 0.5); border:1px solid var(--border); border-radius:14px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; text-align:center; margin-bottom:7px;">Julio</div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px; font-size:7.5px; color:var(--ink-faint); font-weight:700; text-align:center; margin-bottom:3px;">
+                <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:3px;">
+                <div></div><div></div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">1</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">2</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">3</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">4</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">5</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">6</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">7</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--accent-2); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">8</div>
+                <div style="aspect-ratio:1; border-radius:4px; background:oklch(90% 0.01 260); font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint); text-decoration:line-through;">9</div>
+                <div style="aspect-ratio:1; border-radius:50%; background:var(--success); color:white; font-size:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">10</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">11</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">12</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">13</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">14</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">15</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">16</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">17</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">18</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">19</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">20</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">21</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">22</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">23</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">24</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">25</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">26</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">27</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">28</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">29</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">30</div>
+                <div style="aspect-ratio:1; font-size:8px; display:flex; align-items:center; justify-content:center; color:var(--ink-faint);">31</div>
+              </div>
+              <div style="text-align:center; font-size:9px; color:var(--ink-faint); margin-top:6px;">Llamado 2 8/7 &middot; Cierre 10/7</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div style="flex:1;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px;">
+          <div style="font-size:12.5px; color:var(--ink-faint);">Guardado como borrador &middot; hace 3 minutos</div>
+          <div style="display:flex; gap:12px;">
+            <div class="btn card" style="padding:12px 20px; border-radius:14px; font-weight:700; font-size:13.5px;">Guardar borrador</div>
+            <div class="btn" style="background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; font-weight:700; font-size:13.5px; padding:13px 24px; border-radius:14px;">Enviar a aprobación</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+</body>
+</html>

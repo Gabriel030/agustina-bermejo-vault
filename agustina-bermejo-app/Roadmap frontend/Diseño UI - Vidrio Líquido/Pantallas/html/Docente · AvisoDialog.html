@@ -1,0 +1,1041 @@
+<title>AvisoDialog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg1: oklch(88% 0.02 240);
+  --bg2: oklch(83% 0.035 255);
+  --bg3: oklch(85% 0.035 200);
+  --surface: oklch(96% 0.006 240 / 0.7);
+  --border: oklch(80% 0.02 240 / 0.65);
+  --ink: oklch(22% 0.035 260);
+  --ink-soft: oklch(40% 0.03 260);
+  --ink-faint: oklch(55% 0.025 260);
+  --accent: oklch(46% 0.16 225);
+  --accent-2: oklch(48% 0.15 292);
+  --accent-soft: oklch(87% 0.05 225);
+  --success: oklch(58% 0.13 155);
+  --success-bg: oklch(88% 0.06 155);
+  --warning: oklch(66% 0.15 78);
+  --warning-bg: oklch(89% 0.07 78);
+  --danger: oklch(56% 0.17 25);
+  --danger-bg: oklch(88% 0.07 25);
+  --neutral-bg: oklch(87% 0.014 260);
+  --neutral-ink: oklch(40% 0.01 260);
+  --shimmer-hi: oklch(99% 0.01 240 / 0.9);
+  --dialog-bg: oklch(97% 0.004 240);
+  --dialog-footer: oklch(93% 0.007 240);
+  --grad: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg1: oklch(20% 0.025 260);
+    --bg2: oklch(16% 0.03 270);
+    --bg3: oklch(18% 0.03 245);
+    --surface: oklch(26% 0.02 260 / 0.55);
+    --border: oklch(38% 0.02 260 / 0.55);
+    --ink: oklch(95% 0.01 260);
+    --ink-soft: oklch(80% 0.015 260);
+    --ink-faint: oklch(60% 0.02 260);
+    --accent: oklch(74% 0.13 225);
+    --accent-2: oklch(76% 0.12 292);
+    --accent-soft: oklch(30% 0.06 225);
+    --success: oklch(70% 0.14 155);
+    --success-bg: oklch(28% 0.06 155);
+    --warning: oklch(76% 0.15 78);
+    --warning-bg: oklch(30% 0.07 78);
+    --danger: oklch(70% 0.17 25);
+    --danger-bg: oklch(30% 0.08 25);
+    --neutral-bg: oklch(30% 0.012 260);
+    --neutral-ink: oklch(78% 0.01 260);
+    --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+    --dialog-bg: oklch(22% 0.022 260);
+    --dialog-footer: oklch(17% 0.02 260);
+  }
+}
+:root[data-theme="dark"] {
+  --bg1: oklch(20% 0.025 260);
+  --bg2: oklch(16% 0.03 270);
+  --bg3: oklch(18% 0.03 245);
+  --surface: oklch(26% 0.02 260 / 0.55);
+  --border: oklch(38% 0.02 260 / 0.55);
+  --ink: oklch(95% 0.01 260);
+  --ink-soft: oklch(80% 0.015 260);
+  --ink-faint: oklch(60% 0.02 260);
+  --accent: oklch(74% 0.13 225);
+  --accent-2: oklch(76% 0.12 292);
+  --accent-soft: oklch(30% 0.06 225);
+  --success: oklch(70% 0.14 155);
+  --success-bg: oklch(28% 0.06 155);
+  --warning: oklch(76% 0.15 78);
+  --warning-bg: oklch(30% 0.07 78);
+  --danger: oklch(70% 0.17 25);
+  --danger-bg: oklch(30% 0.08 25);
+  --neutral-bg: oklch(30% 0.012 260);
+  --neutral-ink: oklch(78% 0.01 260);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --dialog-bg: oklch(22% 0.022 260);
+  --dialog-footer: oklch(17% 0.02 260);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, var(--bg3) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100%;
+}
+
+/* ── DEMO BAR ── */
+.demo-bar {
+  position: fixed;
+  top: env(safe-area-inset-top,0px); left: 0; right: 0;
+  z-index: 90;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.demo-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.demo-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mode-btn {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-soft);
+  transition: all .15s;
+  white-space: nowrap;
+}
+.mode-btn.active {
+  background: var(--grad);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 8px oklch(46% 0.16 225 / 0.35);
+}
+.theme-btn {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ── APP SHELL (blurred backdrop) ── */
+.app-wrap {
+  display: flex;
+  padding-top: 37px;
+  min-height: 100%;
+}
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid var(--border);
+  position: fixed; top: 37px; bottom: 0; left: 0;
+  display: flex; flex-direction: column;
+  padding-top: 20px;
+  overflow: hidden;
+}
+.sb-logo { padding: 0 18px 16px; border-bottom: 1px solid var(--border); }
+.sb-logo-name { font-family:'Sora',sans-serif; font-size:14px; font-weight:800; background: var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.sb-logo-sub { font-size:11px; color:var(--ink-faint); margin-top:2px; }
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 18px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer; text-decoration: none;
+  position: relative; transition: all .15s;
+}
+.nav-item:hover { color: var(--ink); background: var(--accent-soft); }
+.nav-item.active { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+.nav-item.active::before {
+  content:''; position:absolute; left:0; top:5px; bottom:5px;
+  width:3px; border-radius:0 2px 2px 0;
+  background: var(--grad);
+}
+.sb-spacer { flex:1; }
+.sb-foot { padding:12px 18px; border-top:1px solid var(--border); font-size:12px; color:var(--ink-faint); }
+.main-bg {
+  flex:1; margin-left:220px; padding: 28px 28px;
+  pointer-events: none; user-select: none;
+  filter: blur(1.5px); opacity: .6;
+}
+.pg-title { font-family:'Sora',sans-serif; font-size:20px; font-weight:800; color:var(--ink); margin-bottom:4px; }
+.pg-sub { font-size:12.5px; color:var(--ink-soft); margin-bottom:20px; }
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 12px oklch(0% 0 0 / .05);
+}
+.skel { height:11px; border-radius:6px; background:var(--neutral-bg); margin-bottom:9px; }
+
+/* ── DIALOG OVERLAY ── */
+.overlay {
+  position: fixed; inset: 0; top: 37px;
+  background: oklch(0% 0 0 / .4);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.dialog {
+  background: var(--dialog-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%; max-width: 540px;
+  max-height: 85dvh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 8px 48px oklch(0% 0 0 / .22), 0 2px 8px oklch(0% 0 0 / .08);
+  overflow: hidden;
+}
+
+/* ── DIALOG HEADER ── */
+.dlg-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.dlg-header-row {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 10px;
+}
+.dlg-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 16.5px; font-weight: 700;
+  color: var(--ink); text-wrap: balance; margin: 0;
+}
+.dlg-desc {
+  font-size: 12.5px; color: var(--ink-soft);
+  line-height: 1.5; margin-top: 4px;
+}
+.dlg-desc.warn-desc {
+  color: var(--warning);
+  display: flex; align-items: flex-start; gap: 5px;
+}
+.close-btn {
+  width: 26px; height: 26px;
+  border-radius: 6px; border: 1px solid var(--border);
+  background: transparent; color: var(--ink-faint);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; flex-shrink: 0;
+  transition: all .15s; padding: 0; line-height: 1;
+}
+.close-btn:hover { color: var(--ink); background: var(--neutral-bg); }
+
+/* ── DIALOG BODY ── */
+.dlg-body {
+  flex: 1; overflow-y: auto;
+  padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+/* ── FORM ELEMENTS ── */
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--ink-faint);
+}
+.req { color: var(--danger); }
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--dialog-bg);
+  color: var(--ink);
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px oklch(46% 0.16 225 / .12);
+}
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px; cursor: pointer;
+}
+.form-textarea { resize: none; min-height: 78px; line-height: 1.55; }
+.char-counter { font-size: 10.5px; color: var(--ink-faint); text-align: right; font-variant-numeric: tabular-nums; }
+.char-counter.cc-warn { color: var(--warning); }
+.char-counter.cc-danger { color: var(--danger); }
+
+/* ── TITLE+CATEGORY GRID ── */
+.title-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 148px;
+  gap: 10px; align-items: start;
+}
+
+/* ── CHIPS ── */
+.chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: all .15s;
+}
+.chip:hover:not([aria-pressed="true"]) {
+  border-color: var(--accent); color: var(--accent);
+}
+.chip[aria-pressed="true"] {
+  background: var(--grad);
+  color: #fff; border-color: transparent;
+  box-shadow: 0 2px 8px oklch(46% 0.16 225 / .35);
+}
+
+/* ── QUANTIFIER ROW ── */
+.quant-row {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  margin-top: 2px;
+}
+.quant-label { font-size: 13px; color: var(--ink-soft); }
+.quant-select {
+  padding: 4px 24px 4px 8px;
+  border-radius: 6px; border: 1px solid var(--border);
+  background: var(--dialog-bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 6px center;
+  appearance: none; color: var(--ink);
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 12.5px; font-weight: 600; cursor: pointer; outline: none;
+}
+.quant-select:focus { border-color: var(--accent); }
+
+/* ── AUDIENCE PREVIEW ── */
+.aud-preview {
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px;
+}
+.aud-row {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 8px;
+}
+.aud-count {
+  font-size: 13.5px; font-weight: 700; color: var(--ink);
+}
+.aud-count .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+.ver-btn {
+  font-size: 12px; font-weight: 600; color: var(--accent);
+  background: none; border: none; padding: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 3px;
+}
+.ver-chevron { transition: transform .2s; }
+.ver-chevron.open { transform: rotate(180deg); }
+.roster { margin-top:8px; border-top:1px solid var(--border); padding-top:8px; display:flex; flex-direction:column; gap:4px; max-height:120px; overflow-y:auto; }
+.roster-item { font-size:12.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; }
+.roster-av { width:21px; height:21px; border-radius:50%; background:var(--neutral-bg); color:var(--ink-faint); display:flex; align-items:center; justify-content:center; font-size:8.5px; font-weight:700; flex-shrink:0; }
+.privacy-note { font-size:11.5px; color:var(--ink-faint); line-height:1.5; margin:5px 0 0; }
+
+/* ── NOTA FILA ── */
+.nota-fila {
+  border-radius: 0 6px 6px 0;
+  padding: 7px 10px;
+  font-size: 12.5px; color: var(--ink-soft);
+  line-height: 1.5;
+  display: flex; align-items: flex-start; gap: 7px;
+}
+.nota-fila.nf-warn { border-left: 3px solid var(--warning); background: var(--warning-bg); }
+.nota-fila.nf-info { border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.nf-icon { font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 2px 0; }
+
+/* ── ENVIO BLOCK ── */
+.sub-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .07em;
+  color: var(--ink-faint); margin-bottom: 5px;
+}
+.enviado-info { font-size: 13.5px; color: var(--ink-soft); }
+.enviado-info strong { color: var(--ink); }
+
+/* ── FOOTER ── */
+.dlg-footer {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  background: var(--dialog-footer);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 10px;
+}
+.btn {
+  padding: 8px 18px; border-radius: 8px;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 13.5px; font-weight: 700;
+  cursor: pointer; border: none; transition: all .15s;
+}
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--ink-soft);
+}
+.btn-outline:hover { border-color: var(--ink-soft); color: var(--ink); }
+.btn-grad {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 2px 12px oklch(46% 0.16 225 / .4);
+}
+.btn-grad:hover:not(:disabled) {
+  box-shadow: 0 4px 20px oklch(46% 0.16 225 / .55);
+  transform: translateY(-1px);
+}
+.btn-grad:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* ── CONFIRM DIALOG ── */
+.confirm-overlay {
+  position: fixed; inset: 0;
+  background: oklch(0% 0 0 / .5);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.confirm-box {
+  background: var(--dialog-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px;
+  max-width: 360px; width: 100%;
+  box-shadow: 0 8px 40px oklch(0% 0 0 / .3);
+}
+.confirm-title { font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ink); margin:0 0 7px; }
+.confirm-body { font-size:13px; color:var(--ink-soft); line-height:1.5; margin:0 0 18px; }
+.confirm-actions { display:flex; gap:8px; justify-content:flex-end; }
+.btn-destruct { padding:7px 14px; font-size:13px; background:var(--danger); color:#fff; border:none; border-radius:8px; font-family:'Manrope',system-ui,sans-serif; font-weight:700; cursor:pointer; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 300;
+  background: var(--ink); color: var(--bg1);
+  padding: 11px 18px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600;
+  box-shadow: 0 4px 20px oklch(0% 0 0 / .2);
+  transition: opacity .25s;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .sidebar { display: none; }
+  .main-bg { margin-left: 0; padding: 16px; }
+  .title-cat-grid { grid-template-columns: 1fr; }
+  .dlg-footer { flex-direction: column-reverse; }
+  .dlg-footer .btn { width: 100%; text-align: center; }
+}
+</style>
+
+<!-- APP BACKGROUND (blurred) -->
+<div class="app-wrap" aria-hidden="true">
+  <div class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-name">Red Escuela</div>
+      <div class="sb-logo-sub">Docente — Prof. Ana Gutiérrez</div>
+    </div>
+    <a class="nav-item" href="#">⌂ &nbsp;Inicio</a>
+    <a class="nav-item active" href="#">◫ &nbsp;Mis comisiones</a>
+    <a class="nav-item" href="#">⊞ &nbsp;Alumnos</a>
+    <a class="nav-item" href="#">✦ &nbsp;Currícula</a>
+    <div class="sb-spacer"></div>
+    <div class="sb-foot">↪ &nbsp;Cerrar sesión</div>
+  </div>
+  <div class="main-bg">
+    <div class="pg-title">Álgebra Lineal · COM-2026A</div>
+    <div class="pg-sub">Instructores: Ana Gutiérrez · Titular</div>
+    <div class="glass-card">
+      <div class="skel" style="width:55%"></div>
+      <div class="skel" style="width:80%"></div>
+      <div class="skel" style="width:67%"></div>
+      <div class="skel" style="width:72%"></div>
+      <div class="skel" style="width:60%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DEMO BAR -->
+<div class="demo-bar">
+  <span class="demo-label">AvisoDialog · Fase 5.5</span>
+  <div class="demo-controls">
+    <span class="demo-label" style="margin-right:2px;">Modo:</span>
+    <button class="mode-btn active" data-mode="nuevo" onclick="setMode('nuevo')">Nuevo</button>
+    <button class="mode-btn" data-mode="editar-programado" onclick="setMode('editar-programado')">Editar · programado</button>
+    <button class="mode-btn" data-mode="editar-enviado" onclick="setMode('editar-enviado')">Editar · enviado</button>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙 Oscuro</button>
+  </div>
+</div>
+
+<!-- DIALOG OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title-id">
+
+    <!-- HEADER -->
+    <div class="dlg-header">
+      <div class="dlg-header-row">
+        <h2 class="dlg-title" id="dlg-title-id">Nuevo aviso</h2>
+        <button class="close-btn" onclick="handleClose()" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="dlg-desc" id="dlg-desc"></p>
+    </div>
+
+    <!-- BODY -->
+    <div class="dlg-body" id="dlg-body">
+
+      <!-- ─── BLOQUE 1: A QUIÉN ─── -->
+      <div class="form-group">
+        <label class="form-label" for="sel-segment">A quién</label>
+        <select class="form-select" id="sel-segment" onchange="onSegChange()">
+          <option value="">— Seleccioná un grupo —</option>
+          <optgroup label="General">
+            <option value="ALL" data-count="28" data-inst="false" data-thr="false" data-ung="false">Toda la comisión (28)</option>
+          </optgroup>
+          <optgroup label="Cursada">
+            <option value="MUST_TAKE_FINAL" data-count="18" data-inst="false" data-thr="false" data-ung="false">Con final obligatorio (18)</option>
+            <option value="PROMOTED" data-count="5" data-inst="false" data-thr="false" data-ung="false">Promocionados (5)</option>
+            <option value="PASSED" data-count="23" data-inst="false" data-thr="false" data-ung="false">Regularizados (23)</option>
+            <option value="FAILED_COURSE" data-count="5" data-inst="false" data-thr="false" data-ung="false">Desaprobados en cursada (5)</option>
+          </optgroup>
+          <optgroup label="Parciales">
+            <option value="EXAM_FAILED" data-count="12" data-inst="true" data-thr="false" data-ung="true">Con parciales desaprobados (12)</option>
+            <option value="EXAM_PASSED" data-count="16" data-inst="true" data-thr="false" data-ung="false">Con parciales aprobados (16)</option>
+            <option value="EXAM_MISSING" data-count="3" data-inst="true" data-thr="false" data-ung="false">Sin parciales rendidos (3)</option>
+          </optgroup>
+          <optgroup label="Trabajos Prácticos">
+            <option value="TP_FAILED" data-count="7" data-inst="true" data-thr="false" data-ung="true">Con TPs desaprobados (7)</option>
+            <option value="TP_PASSED" data-count="21" data-inst="true" data-thr="false" data-ung="false">Con TPs aprobados (21)</option>
+            <option value="TP_MISSING" data-count="4" data-inst="true" data-thr="false" data-ung="false">Sin TPs entregados (4)</option>
+          </optgroup>
+          <optgroup label="Final">
+            <option value="FINAL_PASSED" data-count="8" data-inst="false" data-thr="false" data-ung="false">Con final aprobado (8)</option>
+            <option value="FINAL_FAILED" data-count="10" data-inst="false" data-thr="false" data-ung="false">Con final desaprobado (10)</option>
+          </optgroup>
+          <optgroup label="Asistencia">
+            <option value="ABSENCES" data-count="6" data-inst="false" data-thr="true" data-ung="false">Con faltas excesivas (6)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Instance chips -->
+      <div id="inst-block" hidden>
+        <div class="form-group">
+          <span class="form-label">En cuáles</span>
+          <div class="chips-row" id="inst-chips"></div>
+        </div>
+        <div class="quant-row" id="quant-row" hidden>
+          <span class="quant-label">Los que tengan</span>
+          <select class="quant-select" id="quant-sel">
+            <option value="any">alguno de los seleccionados</option>
+            <option value="all">todos los seleccionados</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Audience preview -->
+      <div id="preview-block" hidden>
+        <div class="aud-preview">
+          <div class="aud-row">
+            <span class="aud-count" id="aud-count-txt">—</span>
+            <button class="ver-btn" id="ver-btn" onclick="toggleRoster()" hidden>
+              Ver quiénes <svg class="ver-chevron" id="ver-chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="roster" id="roster" hidden></div>
+        </div>
+        <p class="privacy-note" id="priv-note"></p>
+      </div>
+
+      <!-- Nota: sin instancias aún -->
+      <div class="nota-fila nf-info" id="note-select-inst" hidden>
+        <span class="nf-icon">ℹ</span>
+        <span>Seleccioná al menos una instancia para ver cuántos alumnos reciben el aviso.</span>
+      </div>
+      <!-- Nota: 0 destinatarios + Ahora → CTA bloqueado -->
+      <div class="nota-fila nf-warn" id="note-zero-ahora" hidden>
+        <span class="nf-icon">⚠</span>
+        <span>Ningún alumno coincide con este criterio ahora mismo. El aviso no se puede enviar hasta que haya destinatarios.</span>
+      </div>
+      <!-- Nota: 0 destinatarios + Programar → CTA habilitado -->
+      <div class="nota-fila nf-info" id="note-zero-prog" hidden>
+        <span class="nf-icon">ℹ</span>
+        <span>Ningún alumno coincide ahora mismo, pero el grupo se recalcula al momento del envío programado.</span>
+      </div>
+      <!-- Nota: sin calificar -->
+      <div class="nota-fila nf-warn" id="note-ungraded" hidden>
+        <span class="nf-icon">⚠</span>
+        <span>Hay alumnos en este grupo sin nota cargada. El grupo se actualiza automáticamente cuando se cargan las notas faltantes.</span>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="divider"></div>
+
+      <!-- ─── BLOQUE 2: QUÉ Y CUÁNDO ─── -->
+
+      <!-- Título + Categoría (misma fila) -->
+      <div class="title-cat-grid">
+        <div class="form-group">
+          <label class="form-label" for="inp-titulo">Título <span class="req">*</span></label>
+          <input class="form-input" type="text" id="inp-titulo" maxlength="100" placeholder="Ej: Recuperatorio del 1° parcial" oninput="onTitulo()">
+          <div class="char-counter" id="titulo-cc">0 / 100</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sel-cat">Categoría</label>
+          <select class="form-select" id="sel-cat">
+            <option value="">—</option>
+            <option value="ACADEMIC" selected>Académico</option>
+            <option value="ADMINISTRATIVE">Administrativo</option>
+            <option value="EXAM">Examen</option>
+            <option value="PRACTICAL">Trabajo Práctico</option>
+            <option value="GENERAL">General</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-body">Mensaje <span class="req">*</span></label>
+        <textarea class="form-textarea" id="inp-body" rows="4" maxlength="1000" placeholder="Escribí el mensaje para los alumnos…" oninput="onBody()"></textarea>
+        <div class="char-counter" id="body-cc">0 / 1000</div>
+      </div>
+
+      <!-- Cuándo se envía (nuevo / editar-programado) -->
+      <div id="envio-block">
+        <div class="sub-label">Cuándo se envía</div>
+        <div class="chips-row">
+          <button class="chip" aria-pressed="true" id="chip-ahora" onclick="setEnvio('ahora')">Ahora</button>
+          <button class="chip" aria-pressed="false" id="chip-prog" onclick="setEnvio('programar')">Programar…</button>
+        </div>
+        <div id="dt-block" hidden style="margin-top:8px;">
+          <input class="form-input" type="datetime-local" id="inp-dt" style="width:auto;">
+        </div>
+      </div>
+
+      <!-- Enviado el (modo editar-enviado) -->
+      <div id="enviado-block" hidden>
+        <div class="sub-label">Enviado</div>
+        <div class="enviado-info"><strong>30 sep 2026</strong> a las 14:35</div>
+      </div>
+
+      <!-- Urgente chip -->
+      <div>
+        <div class="sub-label">Urgencia</div>
+        <div class="chips-row">
+          <button class="chip" aria-pressed="false" id="chip-urgente" onclick="toggleUrgente()">🔴 &nbsp;Urgente</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--ink-faint);margin-top:4px;">Marcá como urgente si el alumno debe verlo de inmediato (aparece resaltado).</div>
+      </div>
+
+      <!-- Caducidad -->
+      <div class="form-group">
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span class="form-label" style="margin:0;">Hasta cuándo se muestra</span>
+          <span style="font-size:10.5px;color:var(--ink-faint);">(opcional)</span>
+        </div>
+        <input class="form-input" type="date" id="inp-exp" style="width:auto;">
+        <div style="font-size:11.5px;color:var(--ink-faint);">El aviso se marca como vencido pasada esta fecha. Sin fecha: visible indefinidamente.</div>
+      </div>
+
+    </div><!-- /dlg-body -->
+
+    <!-- FOOTER (sticky) -->
+    <div class="dlg-footer">
+      <button class="btn btn-outline" onclick="handleClose()">Cancelar</button>
+      <button class="btn btn-grad" id="cta-btn" onclick="handleSubmit()">Publicar aviso</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONFIRM DISCARD -->
+<div class="confirm-overlay" id="confirm-overlay" hidden>
+  <div class="confirm-box">
+    <p class="confirm-title">¿Descartar el aviso?</p>
+    <p class="confirm-body">Hay cambios sin guardar. Si cerrás, se van a perder.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" style="padding:7px 14px;font-size:13px;" onclick="cancelClose()">Seguir editando</button>
+      <button class="btn-destruct" onclick="confirmClose()">Descartar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const INSTANCES = {
+  EXAM_FAILED:  ['1° parcial','2° parcial','3° parcial'],
+  EXAM_PASSED:  ['1° parcial','2° parcial','3° parcial'],
+  EXAM_MISSING: ['1° parcial','2° parcial','3° parcial'],
+  TP_FAILED:    ['TP 1','TP 2','TP 3','TP 4'],
+  TP_PASSED:    ['TP 1','TP 2','TP 3','TP 4'],
+  TP_MISSING:   ['TP 1','TP 2','TP 3','TP 4'],
+};
+const ROSTER_NAMES = [
+  'Valentina Suárez','Mateo Fernández','Lucía Rodríguez','Tomás Herrera',
+  'Camila López','Ignacio Martínez','Florencia García','Santiago Díaz',
+  'Agustina Torres','Gonzalo Ramírez','Sofía Muñoz','Nicolás Castro',
+];
+
+let mode = 'nuevo';
+let envioMode = 'ahora';
+let selInst = new Set();
+let dirty = false;
+
+/* ─── THEME ─── */
+function toggleTheme() {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-btn');
+  if (root.dataset.theme === 'dark') {
+    root.dataset.theme = 'light'; btn.textContent = '🌙 Oscuro';
+  } else {
+    root.dataset.theme = 'dark'; btn.textContent = '☀ Claro';
+  }
+}
+
+/* ─── MODE ─── */
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === m));
+  resetForm();
+  applyMode();
+}
+
+function resetForm() {
+  dirty = false; selInst.clear(); envioMode = 'ahora';
+  document.getElementById('inp-titulo').value = '';
+  document.getElementById('inp-body').value = '';
+  document.getElementById('sel-segment').value = '';
+  document.getElementById('inst-block').hidden = true;
+  document.getElementById('preview-block').hidden = true;
+  document.getElementById('note-select-inst').hidden = true;
+  document.getElementById('note-zero-ahora').hidden = true;
+  document.getElementById('note-zero-prog').hidden = true;
+  document.getElementById('note-ungraded').hidden = true;
+  document.getElementById('chip-ahora').setAttribute('aria-pressed','true');
+  document.getElementById('chip-prog').setAttribute('aria-pressed','false');
+  document.getElementById('dt-block').hidden = true;
+  document.getElementById('chip-urgente').setAttribute('aria-pressed','false');
+  document.getElementById('roster').hidden = true;
+  const chev = document.getElementById('ver-chev');
+  if (chev) chev.classList.remove('open');
+  onTitulo(); onBody();
+}
+
+function applyMode() {
+  const title = document.getElementById('dlg-title-id');
+  const desc  = document.getElementById('dlg-desc');
+  const envBlock = document.getElementById('envio-block');
+  const sendBlock = document.getElementById('enviado-block');
+  const cta = document.getElementById('cta-btn');
+
+  if (mode === 'nuevo') {
+    title.textContent = 'Nuevo aviso';
+    desc.textContent = ''; desc.className = 'dlg-desc';
+    envBlock.hidden = false; sendBlock.hidden = true;
+    cta.textContent = 'Publicar aviso';
+
+  } else if (mode === 'editar-programado') {
+    title.textContent = 'Editar aviso';
+    desc.textContent = 'Los cambios se aplican al envío programado para el lun 14 oct 2026 a las 9:00.';
+    desc.className = 'dlg-desc';
+    envBlock.hidden = false; sendBlock.hidden = true;
+    cta.textContent = 'Guardar cambios';
+    prefill(); setEnvio('programar');
+    document.getElementById('inp-dt').value = '2026-10-14T09:00';
+
+  } else { // editar-enviado
+    title.textContent = 'Editar aviso';
+    desc.innerHTML = '<span style="margin-right:4px;">⚠</span> Editar este aviso notifica de nuevo a los destinatarios.';
+    desc.className = 'dlg-desc warn-desc';
+    envBlock.hidden = true; sendBlock.hidden = false;
+    cta.textContent = 'Guardar y re-notificar';
+    prefill();
+  }
+  updateCta();
+}
+
+function prefill() {
+  document.getElementById('inp-titulo').value = 'Recuperatorio del 1° parcial disponible';
+  document.getElementById('inp-body').value = 'El recuperatorio del 1° parcial se toma el lunes 14 de octubre. El temario incluye unidades 1 a 4. Presentarse con DNI.';
+  document.getElementById('sel-segment').value = 'EXAM_FAILED';
+  onTitulo(); onBody(); onSegChange(true);
+}
+
+/* ─── SEGMENT ─── */
+function onSegChange(preselect) {
+  const sel = document.getElementById('sel-segment');
+  const opt = sel.options[sel.selectedIndex];
+  const key = sel.value;
+  const needsInst = opt.dataset.inst === 'true';
+  const hasUng = opt.dataset.ung === 'true';
+  const count = parseInt(opt.dataset.count) || 0;
+  selInst.clear();
+
+  document.getElementById('inst-block').hidden = true;
+  document.getElementById('preview-block').hidden = true;
+  document.getElementById('note-select-inst').hidden = true;
+  document.getElementById('note-ungraded').hidden = true;
+  clearZeroNotes();
+
+  if (!key) { updateCta(); return; }
+
+  if (needsInst) {
+    document.getElementById('inst-block').hidden = false;
+    buildChips(key, preselect);
+    document.getElementById('note-select-inst').hidden = false;
+    document.getElementById('note-ungraded').hidden = !hasUng;
+  } else {
+    document.getElementById('preview-block').hidden = false;
+    renderPreview(count, key, hasUng);
+  }
+  dirty = true; updateCta();
+}
+
+function buildChips(key, preselect) {
+  const list = INSTANCES[key] || [];
+  const cont = document.getElementById('inst-chips');
+  cont.innerHTML = '';
+  list.forEach((name, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = name;
+    const pressed = preselect && i < 2;
+    btn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    if (pressed) selInst.add(name);
+    btn.onclick = () => {
+      const on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      on ? selInst.delete(name) : selInst.add(name);
+      updateQuantifier();
+      updateInstPreview();
+      dirty = true;
+    };
+    cont.appendChild(btn);
+  });
+  updateQuantifier();
+  if (preselect) updateInstPreview();
+}
+
+function updateQuantifier() {
+  document.getElementById('quant-row').hidden = selInst.size < 2;
+}
+
+function updateInstPreview() {
+  const sel = document.getElementById('sel-segment');
+  const opt = sel.options[sel.selectedIndex];
+  const hasUng = opt.dataset.ung === 'true';
+  const base = parseInt(opt.dataset.count) || 0;
+
+  document.getElementById('note-select-inst').hidden = selInst.size > 0;
+  document.getElementById('note-ungraded').hidden = !(hasUng && selInst.size > 0);
+
+  if (selInst.size === 0) {
+    document.getElementById('preview-block').hidden = true;
+    clearZeroNotes();
+    updateCta(); return;
+  }
+  const factor = selInst.size === 1 ? 0.6 : selInst.size === 2 ? 0.85 : 1;
+  const count = Math.round(base * factor);
+  document.getElementById('preview-block').hidden = false;
+  renderPreview(count, sel.value, false);
+}
+
+function renderPreview(count, key, hasUng) {
+  const total = 28;
+  const pct = total > 0 ? count / total : 0;
+  let html = '';
+  if (count === 0) {
+    html = `<span style="color:var(--danger);font-weight:700;">0</span> destinatarios`;
+  } else {
+    html = `<span class="n">${count}</span> de ${total} alumnos`;
+    if (pct >= 0.9) html += ` <span style="font-size:11px;color:var(--ink-faint);">(${Math.round(pct*100)}%)</span>`;
+  }
+  document.getElementById('aud-count-txt').innerHTML = html;
+  const verBtn = document.getElementById('ver-btn');
+  verBtn.hidden = count === 0;
+  buildRoster(count);
+  const pn = document.getElementById('priv-note');
+  pn.textContent = key === 'ALL'
+    ? 'Todos los alumnos de la comisión van a ver este aviso.'
+    : 'Solo los alumnos que cumplan el criterio van a ver este aviso.';
+  document.getElementById('note-ungraded').hidden = !hasUng;
+  clearZeroNotes();
+  if (count === 0 && document.getElementById('sel-segment').value) {
+    if (envioMode === 'ahora') document.getElementById('note-zero-ahora').hidden = false;
+    else document.getElementById('note-zero-prog').hidden = false;
+  }
+  updateCta();
+}
+
+function buildRoster(count) {
+  const list = document.getElementById('roster');
+  list.innerHTML = '';
+  const shown = Math.min(count, ROSTER_NAMES.length);
+  for (let i = 0; i < shown; i++) {
+    const [f, l] = ROSTER_NAMES[i].split(' ');
+    const init = (f[0]+(l?l[0]:'')).toUpperCase();
+    list.innerHTML += `<div class="roster-item"><div class="roster-av">${init}</div><span>${ROSTER_NAMES[i]}</span></div>`;
+  }
+  if (count > shown) {
+    list.innerHTML += `<div class="roster-item" style="color:var(--ink-faint);font-size:11.5px;">+ ${count - shown} más…</div>`;
+  }
+}
+
+function toggleRoster() {
+  const r = document.getElementById('roster');
+  const chev = document.getElementById('ver-chev');
+  r.hidden = !r.hidden;
+  chev.classList.toggle('open', !r.hidden);
+}
+
+function clearZeroNotes() {
+  document.getElementById('note-zero-ahora').hidden = true;
+  document.getElementById('note-zero-prog').hidden = true;
+}
+
+/* ─── TÍTULO / BODY ─── */
+function onTitulo() {
+  const v = document.getElementById('inp-titulo').value;
+  const cc = document.getElementById('titulo-cc');
+  cc.textContent = `${v.length} / 100`;
+  cc.className = 'char-counter' + (v.length >= 100 ? ' cc-danger' : v.length >= 90 ? ' cc-warn' : '');
+  if (v.length) dirty = true;
+  updateCta();
+}
+function onBody() {
+  const v = document.getElementById('inp-body').value;
+  const cc = document.getElementById('body-cc');
+  cc.textContent = `${v.length} / 1000`;
+  cc.className = 'char-counter' + (v.length >= 1000 ? ' cc-danger' : v.length >= 900 ? ' cc-warn' : '');
+  if (v.length) dirty = true;
+  updateCta();
+}
+
+/* ─── ENVÍO ─── */
+function setEnvio(m) {
+  envioMode = m;
+  document.getElementById('chip-ahora').setAttribute('aria-pressed', m === 'ahora' ? 'true' : 'false');
+  document.getElementById('chip-prog').setAttribute('aria-pressed', m === 'programar' ? 'true' : 'false');
+  document.getElementById('dt-block').hidden = m !== 'programar';
+  if (m === 'programar') {
+    const now = new Date(); now.setMinutes(now.getMinutes()+5);
+    const pad = n => String(n).padStart(2,'0');
+    document.getElementById('inp-dt').min =
+      `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  }
+  // Re-evaluate zero notes
+  const previewHidden = document.getElementById('preview-block').hidden;
+  if (!previewHidden) {
+    clearZeroNotes();
+    const countEl = document.getElementById('aud-count-txt');
+    const isZero = countEl.querySelector('.n') === null && countEl.textContent.includes('0');
+    if (isZero && document.getElementById('sel-segment').value) {
+      if (m === 'ahora') document.getElementById('note-zero-ahora').hidden = false;
+      else document.getElementById('note-zero-prog').hidden = false;
+    }
+  }
+  updateCta();
+}
+
+function toggleUrgente() {
+  const b = document.getElementById('chip-urgente');
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  dirty = true;
+}
+
+/* ─── CTA STATE ─── */
+function updateCta() {
+  const cta = document.getElementById('cta-btn');
+  const seg = document.getElementById('sel-segment').value;
+  const titulo = document.getElementById('inp-titulo').value.trim();
+  const body = document.getElementById('inp-body').value.trim();
+  const instBlockVisible = !document.getElementById('inst-block').hidden;
+  const zeroAhora = !document.getElementById('note-zero-ahora').hidden;
+
+  const disabled = !titulo || !body || !seg
+    || (instBlockVisible && selInst.size === 0)
+    || zeroAhora;
+  cta.disabled = disabled;
+}
+
+/* ─── CLOSE / DIRTY GUARD ─── */
+function handleClose() {
+  const t = document.getElementById('inp-titulo').value.trim();
+  const b = document.getElementById('inp-body').value.trim();
+  if (dirty && (t || b)) {
+    document.getElementById('confirm-overlay').hidden = false;
+  } else {
+    toast('Dialog cerrado');
+  }
+}
+function cancelClose() { document.getElementById('confirm-overlay').hidden = true; }
+function confirmClose() {
+  document.getElementById('confirm-overlay').hidden = true;
+  toast('Cambios descartados');
+  setMode(mode); // reset same mode
+}
+function handleSubmit() {
+  const m = mode; dirty = false;
+  if (m === 'editar-enviado') toast('Aviso actualizado · alumnos re-notificados');
+  else if (envioMode === 'programar') toast('Aviso programado para envío');
+  else toast('Aviso publicado correctamente');
+}
+
+/* ─── TOAST ─── */
+let _toastT;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(_toastT);
+  _toastT = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+/* ─── KEYBOARD ─── */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') handleClose(); });
+
+/* ─── INIT ─── */
+(function init() {
+  const today = new Date();
+  const p = n => String(n).padStart(2,'0');
+  document.getElementById('inp-exp').min = `${today.getFullYear()}-${p(today.getMonth()+1)}-${p(today.getDate())}`;
+  applyMode();
+  updateCta();
+})();
+</script>

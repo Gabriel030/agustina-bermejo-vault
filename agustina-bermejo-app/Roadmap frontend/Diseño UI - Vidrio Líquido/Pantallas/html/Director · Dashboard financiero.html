@@ -1,0 +1,781 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Manrope', system-ui, sans-serif; }
+    .liquid-root {
+      /* Tokens — alineados con Vidrio Líquido 2.0 (Artifact RcwBuDognduuFR3D5U3cAk) */
+      --bg1: oklch(96% 0.015 240); --bg2: oklch(92% 0.03 255); --bg3: oklch(94% 0.03 200);
+      --surface: oklch(99% 0.004 240 / 0.62); --surface-solid: oklch(99% 0.004 240);
+      --border: oklch(92% 0.015 240 / 0.7);
+      --ink: oklch(26% 0.035 260); --ink-soft: oklch(46% 0.025 260); --ink-faint: oklch(62% 0.02 260);
+      /* Acento más oscuro para mejor contraste (oklch 46% vs 62% anterior) */
+      --accent: oklch(46% 0.16 225); --accent-2: oklch(48% 0.15 292); --accent-soft: oklch(93% 0.045 225);
+      --success: oklch(64% 0.12 155); --success-bg: oklch(94% 0.05 155);
+      --warning: oklch(72% 0.14 78); --warning-bg: oklch(95% 0.06 78);
+      --danger: oklch(62% 0.16 25); --danger-bg: oklch(94% 0.06 25);
+      --neutral-bg: oklch(93% 0.008 260); --neutral-ink: oklch(45% 0.008 260);
+      --shimmer-hi: oklch(99% 0.01 240 / 0.9);
+      --ease-spring: cubic-bezier(0.22,1,0.36,1);
+    }
+    a { color: var(--accent); }
+
+    /* ===== COMPONENTES BASE ===== */
+    /* → GlassCard.jsx: blur 22px, saturate 160%, border, double box-shadow */
+    .card { background: var(--surface); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 1px 2px oklch(30% 0.03 260 / 0.04), 0 12px 32px -12px oklch(30% 0.05 260 / 0.18); transition: transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-spring); }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px oklch(30% 0.03 260 / 0.05), 0 20px 40px -14px oklch(30% 0.08 250 / 0.28); }
+
+    /* ===== SHIMMER — CSS-FIRST (sin shadcn CLI) ===== */
+    /* → shimmer-sweep: sweep único en hover de card clickeable */
+    /* → shimmer-loop: sweep continuo para skeleton loaders */
+    @keyframes shimmer-sweep {
+      0%   { transform: translateX(-100%) skewX(-12deg); }
+      100% { transform: translateX(300%)  skewX(-12deg); }
+    }
+    @keyframes shimmer-loop {
+      100% { transform: translateX(100%); }
+    }
+    /* → .shimmer-card: aplica a cualquier card clickeable. En producción: class="card shimmer-card" */
+    .shimmer-card { position: relative; overflow: hidden; }
+    .shimmer-card::after {
+      content: ''; position: absolute; inset: 0;
+      transform: translateX(-100%) skewX(-12deg);
+      background: linear-gradient(90deg, transparent, var(--shimmer-hi) 50%, transparent);
+      pointer-events: none;
+    }
+    .shimmer-card:hover::after { animation: shimmer-sweep 0.55s var(--ease-spring) forwards; }
+
+    /* → Skeleton.jsx: shimmer-loop continuo, usa --shimmer-hi token */
+    .skeleton {
+      position: relative; overflow: hidden; background: var(--neutral-bg);
+      border-radius: 8px;
+    }
+    .skeleton::after {
+      content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, var(--shimmer-hi), transparent);
+      animation: shimmer-loop 1.6s ease-in-out infinite;
+    }
+
+    /* ===== BOTONES — alineados con Vidrio Líquido 2.0 ===== */
+    /* → Button variant="gradient" → .btn-primary */
+    .btn-primary {
+      border-radius: 12px; font-weight: 800; color: white; padding: 10px 20px;
+      font-size: 13px; font-family: inherit; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 1px 2px oklch(30% 0.05 250 / 0.15), 0 10px 24px -8px color-mix(in oklch, var(--accent) 60%, transparent);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(135deg, oklch(100% 0 0 / 0.25), transparent 60%);
+      transition: opacity 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 4px 10px oklch(30% 0.05 250 / 0.18), 0 16px 34px -8px color-mix(in oklch, var(--accent) 65%, transparent); }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:active { transform: translateY(0) scale(0.99); }
+
+    /* → Button variant="outline" → .btn-outline */
+    .btn-outline {
+      background: var(--surface-solid); border: 1.5px solid var(--border); color: var(--ink);
+      border-radius: 12px; padding: 10px 20px; font-weight: 700; font-size: 13px;
+      font-family: inherit; cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+
+    /* → Button variant="ghost" — borde sutil */
+    .btn-ghost-sm {
+      border: 1px solid var(--border); color: var(--ink-soft); font-weight: 600;
+      font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer;
+      background: transparent; font-family: inherit;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .btn-ghost-sm:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-accent-sm {
+      border: 1px solid var(--accent); color: var(--accent); font-weight: 600;
+      font-size: 11px; padding: 5px 10px; border-radius: 8px; cursor: pointer;
+      background: transparent; font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .btn-accent-sm:hover { background: var(--accent-soft); }
+
+    /* ===== SCOPE SELECTOR — usa patrón .seg (segmented pill con thumb deslizante) ===== */
+    /* → ScopeSelector.jsx: tabs tipo "segmented" con fondo que se desliza (igual que TabsList variant="segmented") */
+    /* → Mobile: <select> dropdown */
+    .seg { position: relative; display: inline-flex; padding: 4px; border-radius: 999px; background: var(--neutral-bg); border: 1px solid var(--border); gap: 2px; }
+    .seg-thumb {
+      position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 16px -4px color-mix(in oklch, var(--accent) 65%, transparent);
+      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring);
+    }
+    .seg-btn {
+      position: relative; z-index: 1; border: none; background: transparent;
+      padding: 8px 18px; font-size: 13px; font-family: inherit; font-weight: 700;
+      color: var(--ink-faint); cursor: pointer; border-radius: 999px;
+      transition: color 0.3s ease; white-space: nowrap;
+    }
+    .seg-btn.active { color: white; }
+    .seg-btn:hover:not(.active) { color: var(--ink); }
+
+    /* ===== MOROSOS TABLE ===== */
+    /* NUEVO: MorosoRow — en desktop: fila de tabla; en mobile: card-por-fila */
+    /* → Componente nuevo: src/components/MorosoRow.jsx */
+    /* → Mobile breakpoint (<768px): display:flex flex-col, ocultar tabla, mostrar cards */
+    .moroso-row { transition: background 0.2s ease; cursor: pointer; border-radius: 14px; }
+    .moroso-row:hover { background: oklch(99% 0.004 240 / 0.75); }
+    .moroso-row.selected { background: var(--accent-soft); }
+    .moroso-checkbox {
+      width: 17px; height: 17px; flex-shrink: 0; border-radius: 5px;
+      border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .moroso-row.selected .moroso-checkbox { background: var(--accent); border-color: var(--accent); }
+
+    /* NUEVO: CampaignBanner — aparece cuando hay filas seleccionadas */
+    /* → Mobile: sticky bottom, full width */
+    .campaign-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-radius: 16px; margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent-soft), oklch(93% 0.04 290 / 0.4));
+      border: 1px solid oklch(85% 0.05 225 / 0.5);
+    }
+
+    /* NUEVO: FilterChip — chip reutilizable para filtros activos */
+    /* → Componente nuevo: src/components/FilterChip.jsx */
+    .chip { transition: background 0.2s ease, transform 0.2s ease; cursor: pointer; }
+    .chip:hover { transform: translateY(-1px); }
+
+    /* ===== INTERACCIONES EXISTENTES ===== */
+    .navitem { transition: background 0.35s var(--ease-spring), color 0.35s var(--ease-spring), transform 0.35s var(--ease-spring); }
+    .navitem:hover { transform: translateX(3px); }
+    .btn { transition: transform 0.3s var(--ease-spring); }
+    .btn:hover { transform: translateY(-2px) scale(1.015); }
+    .btn-ghost:hover { background: oklch(99% 0.004 240 / 0.9); }
+    .bell { transition: transform 0.25s var(--ease-spring), background 0.25s ease; cursor:pointer; }
+    .bell:hover { transform: scale(1.06); background: oklch(99% 0.004 240 / 0.9) !important; }
+    .row { transition: background 0.25s ease; }
+    .row:hover { background: oklch(99% 0.004 240 / 0.75); }
+    .bar { transition: opacity 0.25s ease, transform 0.25s ease; cursor: pointer; }
+    .bar:hover { opacity: 0.82; transform: scaleY(1.02); }
+    /* widget = KPI clickeable con hint de hover (→ "Ver detalle") */
+    .widget { cursor: pointer; position: relative; }
+    .widget .widget-hint { opacity: 0; transition: opacity 0.25s ease, transform 0.25s ease; transform: translateX(-3px); }
+    .widget:hover .widget-hint { opacity: 1; transform: translateX(0); }
+  </style>
+</helmet>
+
+<!-- ================================================================
+  COMPONENTES A REUTILIZAR (ya existen en src/components/):
+    GlassCard → .card
+    StatCard → .widget dentro de .card
+    StatusPill → <span> con background/color semánticos
+    Button variant="gradient" → .btn con background gradiente
+    Button variant="ghost" → .btn.btn-ghost
+    EmptyState → (no mostrado — para cuando scope no tiene morosos)
+    Skeleton → .skeleton (animación mejorada a sweep en este mockup)
+    Tabs variant="line" → NO se usa acá; ScopeSelector es distinto (pills, no tabs de contenido)
+
+  COMPONENTES NUEVOS A CREAR:
+    ScopeSelector (src/components/ScopeSelector.jsx)
+      → tabs de scope (pills: Institución / Carreras / Cursos)
+      → input de search para scope individual
+      → indicador de scope activo (alumno count)
+      → Mobile: tabs → <select> dropdown
+    FinancialKPI (src/components/FinancialKPI.jsx)
+      → StatCard extendida: label + cifra semántica + sub + hint "Ver detalle"
+      → shimmer sweep en hover (class shimmer-card)
+      → Mobile: igual (caben 2 por fila en 360px)
+    AgingBar (src/components/AgingBar.jsx)
+      → label + monto + barra de progreso con color semántico
+    MorosoRow (src/components/MorosoRow.jsx)
+      → Desktop: fila en grid (col: checkbox / nombre / monto / antigüedad / estado / acciones)
+      → Mobile (<768px): card independiente (nombre grande, monto, badge, checkbox prominente)
+    CampaignBanner (src/components/CampaignBanner.jsx)
+      → aparece encima de la tabla cuando hay selección
+      → muestra count y deuda total de seleccionados
+      → botones: Deseleccionar todo / Crear campaña
+      → Mobile: sticky bottom full-width
+    FilterChip (src/components/FilterChip.jsx)
+      → chip de filtro activo con ✕, reutilizable en otras pantallas
+    BarChart (src/components/BarChart.jsx o BarChartSVG)
+      → flujo de caja: barras SVG, tooltip, leyenda
+      → a encapsular en un componente React — no inline JSX
+    Pantalla: DirectorCrearCampana (src/pages/DirectorCrearCampana.jsx)
+      → formulario: nombre, objetivo (ENUM: Contacto/Retención/Crossselling/Marketing),
+        administrativos asignados, plazo (date), nota (textarea)
+      → NO es un modal — es una pantalla propia (5 campos = flujo completo)
+      → navegar desde CampaignBanner → "Crear campaña" → esta pantalla
+      → al confirmar: crea campaña con los alumnoIds seleccionados como targets
+
+  RESPONSIVE — breakpoints y patrones:
+    lg (≥1024px): layout actual del mockup (sidebar visible, 6 KPIs en fila, tabla)
+    md (768–1023px): sidebar visible más angosto (200px), KPIs 3+3 (2 filas), tabla mantiene columnas principales
+    sm (<768px):
+      - Sidebar → hamburguesa (botón en header, drawer lateral)
+      - KPIs → grid 2 columnas (3 filas de 2) con font-size reducido
+      - Flujo de caja → overflow-x: auto, SVG mantiene min-width 560px
+      - Lista morosos → OCULTAR tabla; mostrar MorosoCard (stack vertical)
+      - CampaignBanner → sticky bottom, z-index alto
+      - ScopeSelector tabs → <select> dropdown + search colapsado
+      - Becas chart → overflow-x: auto mismo patrón
+
+  PRUEBAS RESPONSIVE (definidas aquí, a verificar en implementación):
+    1. En 390px (iPhone 14 Pro): sidebar oculto hasta abrir hamburguesa → drawer se abre y cierra
+    2. En 390px: KPIs 2-col son legibles (sin overflow ni texto cortado)
+    3. En 390px: Flujo de caja scrollea horizontal sin romper el layout padre
+    4. En 390px: Lista morosos muestra cards, no tabla — cada card tiene checkbox funcional
+    5. En 390px: CampaignBanner aparece sticky bottom con el count correcto
+    6. En 768px (iPad): sidebar visible, tabla con columnas principales, KPIs en 3+3
+    7. En cualquier ancho: ningún elemento sale del viewport horizontalmente (body sin scroll X)
+================================================================ -->
+
+<div class="liquid-root" style="position:relative; width:1440px; height:2250px; overflow:hidden; font-family:'Manrope',sans-serif; color:var(--ink);">
+
+  <!-- Fondo mesh -->
+  <div style="position:absolute; inset:0; background: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3)); z-index:0;"></div>
+  <div style="position:absolute; top:-160px; right:-80px; width:560px; height:560px; border-radius:50%; background: radial-gradient(circle, oklch(70% 0.12 290 / 0.35), transparent 70%); filter: blur(10px); z-index:0;"></div>
+  <div style="position:absolute; bottom:400px; left:220px; width:640px; height:640px; border-radius:50%; background: radial-gradient(circle, oklch(75% 0.1 200 / 0.3), transparent 70%); filter: blur(10px); z-index:0;"></div>
+  <div style="position:absolute; top:1200px; right:-60px; width:420px; height:420px; border-radius:50%; background: radial-gradient(circle, oklch(72% 0.14 78 / 0.1), transparent 70%); filter: blur(10px); z-index:0;"></div>
+
+  <div style="position:relative; z-index:1; display:flex; height:100%; padding:20px; gap:20px;">
+
+    <!-- SIDEBAR (Director) -->
+    <!-- → Mismo sidebar de todas las pantallas del Director — copiar literal en AppRouter -->
+    <!-- → Mobile: oculto por default, abre como drawer desde hamburguesa en el header -->
+    <div class="card" style="width:232px; flex-shrink:0; display:flex; flex-direction:column; padding:24px 18px; height:fit-content; position:sticky; top:20px;">
+      <div style="display:flex; align-items:center; gap:10px; padding:0 8px 24px;">
+        <div style="width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:flex; align-items:center; justify-content:center; color:white; font-family:'Sora',sans-serif; font-weight:700; font-size:15px;">AB</div>
+        <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:15px; letter-spacing:-0.01em;">Agustina Bermejo</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+          Inicio
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.2l2 2 4-4.4"/><circle cx="12" cy="12" r="9"/></svg>
+          Aprobaciones
+        </div>
+        <!-- ACTIVO: Dashboard financiero -->
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; background:linear-gradient(135deg, var(--accent-soft), oklch(93% 0.03 290 / 0.5)); color:var(--accent); font-weight:600; font-size:14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          Dashboard financiero
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>
+          Legajos
+        </div>
+        <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-soft); font-weight:500; font-size:14px; cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+          Personal
+        </div>
+      </div>
+      <div style="height:24px;"></div>
+      <div class="navitem" style="display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px; color:var(--ink-faint); font-weight:500; font-size:14px; cursor:pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Cerrar sesión
+      </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div style="flex:1; display:flex; flex-direction:column; gap:18px; min-width:0;">
+
+      <!-- HEADER -->
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; letter-spacing:-0.015em;">Dashboard financiero</div>
+          <div style="color:var(--ink-soft); font-size:14px; margin-top:2px;">Flujo de caja, deuda y morosos &middot; septiembre 2026</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <!-- "Descuento individual" → navega a legajo del alumno buscado -->
+          <button class="btn-outline" style="font-size:12.5px; padding:10px 16px; display:flex; align-items:center; gap:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07"/><path d="M4.93 4.93A10 10 0 0 1 19.07 19.07"/></svg>
+            Descuento individual
+          </button>
+          <div class="bell" style="position:relative; width:42px; height:42px; border-radius:14px; background:oklch(99% 0.004 240 / 0.6); border:1px solid var(--border); display:flex; align-items:center; justify-content:center;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 0-5 5v3.4c0 .6-.2 1.2-.6 1.7L5 15.4V17h14v-1.6l-1.4-2.3a2.7 2.7 0 0 1-.6-1.7V8a5 5 0 0 0-5-5z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <span style="position:absolute; top:-3px; right:-3px; width:15px; height:15px; border-radius:50%; background:var(--danger); border:2px solid var(--bg1); display:flex; align-items:center; justify-content:center; color:white; font-size:8.5px; font-weight:700;">4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCOPE SELECTOR (NUEVO — ScopeSelector.jsx) -->
+      <!-- EJE CENTRAL: todos los KPIs, la lista y las acciones operan sobre el scope activo -->
+      <!-- Usa patrón "seg" (segmented pill con thumb deslizante) — mismo que TabsList variant="segmented" -->
+      <!-- Mobile: <select> dropdown; search → colapsado bajo un icono lupa -->
+      <div class="card" style="padding:14px 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span style="font-size:11.5px; font-weight:700; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.025em; flex-shrink:0;">Alcance</span>
+        <!-- .seg: thumb deslizante con gradiente de marca, misma mecánica que Tabs variant="segmented" -->
+        <div class="seg">
+          <div class="seg-thumb" style="width:96px; transform:translateX(4px);"></div>
+          <button class="seg-btn active" type="button">Institución</button>
+          <button class="seg-btn" type="button">Carreras</button>
+          <button class="seg-btn" type="button">Cursos</button>
+        </div>
+        <div style="position:relative; flex:1; max-width:280px;">
+          <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); pointer-events:none;" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <div style="padding:8px 12px 8px 33px; border-radius:100px; border:1px solid var(--border); background:oklch(99% 0.004 240 / 0.5); font-size:12.5px; color:var(--ink-faint);">Carrera o curso específico…</div>
+        </div>
+        <span style="margin-left:auto; font-size:12px; color:var(--ink-faint);">Mostrando: <strong style="color:var(--ink);">Institución completa</strong> &middot; 127 alumnos activos</span>
+      </div>
+
+      <!-- KPIs (6 widgets) — 4 financieros + 2 de situación del scope -->
+      <!-- → FinancialKPI.jsx (nuevo): StatCard extendida con shimmer hover + hint "Ver detalle" -->
+      <!-- → Mobile: 2 columnas (3 filas), font-size reducido -->
+      <div style="display:grid; grid-template-columns: 1.25fr 1fr 1fr 1fr 1fr 1fr; gap:14px;">
+
+        <!-- Proyectado — destacado, siempre el primero -->
+        <div class="card shimmer-card widget" style="padding:17px 20px; border-color:var(--accent); border-width:1.5px; background:linear-gradient(135deg, oklch(99% 0.004 240 / 0.7), var(--accent-soft) 180%);">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="color:var(--accent); font-size:11.5px; font-weight:700; letter-spacing:0.025em; text-transform:uppercase;">Proyectado este mes</div>
+            <span class="widget-hint" style="font-size:10px; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:2px;">Ver <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+          </div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:26px; margin-top:5px;">$1.680.000</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">si todos pagan en septiembre</div>
+        </div>
+
+        <!-- Cobrado -->
+        <div class="card shimmer-card widget" style="padding:17px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:700; letter-spacing:0.025em; text-transform:uppercase;">Cobrado</div>
+            <span class="widget-hint" style="font-size:10px; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:2px;">Ver <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+          </div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; margin-top:5px; color:var(--success);">$680.000</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">40% del proyectado</div>
+        </div>
+
+        <!-- Deuda del mes -->
+        <div class="card shimmer-card widget" style="padding:17px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:700; letter-spacing:0.025em; text-transform:uppercase;">Deuda del mes</div>
+            <span class="widget-hint" style="font-size:10px; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:2px;">Ver <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+          </div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; margin-top:5px; color:var(--warning);">$142.000</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">ya vencido sin pagar</div>
+        </div>
+
+        <!-- Deuda total acumulada -->
+        <div class="card shimmer-card widget" style="padding:17px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:700; letter-spacing:0.025em; text-transform:uppercase;">Deuda total</div>
+            <span class="widget-hint" style="font-size:10px; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:2px;">Ver <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+          </div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; margin-top:5px; color:var(--danger);">$412.500</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">9 alumnos, inc. meses ant.</div>
+        </div>
+
+        <!-- NUEVO: Al día (scope) -->
+        <div class="card shimmer-card" style="padding:17px 20px;">
+          <div style="color:var(--ink-faint); font-size:11.5px; font-weight:700; letter-spacing:0.025em; text-transform:uppercase;">Al día</div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; margin-top:5px; color:var(--success);">118</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">del scope activo</div>
+        </div>
+
+        <!-- NUEVO: En mora (scope) — clickeable → scrollea a la lista -->
+        <div class="card shimmer-card widget" style="padding:17px 20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="color:var(--ink-faint); font-size:11.5px; font-weight:700; letter-spacing:0.025em; text-transform:uppercase;">En mora</div>
+            <span class="widget-hint" style="font-size:10px; font-weight:700; color:var(--danger); display:flex; align-items:center; gap:2px;">Ver lista <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+          </div>
+          <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:24px; margin-top:5px; color:var(--danger);">9</div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">de 127 activos</div>
+        </div>
+
+      </div>
+
+      <!-- FILA CENTRAL: flujo de caja (izq) + aging + acercándose a la baja (der) -->
+      <div style="display:flex; gap:18px; min-height:0;">
+
+        <!-- Flujo de caja — BarChart (nuevo componente) -->
+        <div class="card" style="flex:1.6; padding:22px; min-width:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+            <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:16px;">Flujo de caja &middot; últimos 12 meses</div>
+            <div style="display:flex; gap:14px; font-size:11.5px; color:var(--ink-soft);">
+              <span style="display:flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:3px; background:var(--success); display:inline-block;"></span>Cobrado</span>
+              <span style="display:flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:3px; background:var(--accent-soft); border:1.5px dashed var(--accent); display:inline-block;"></span>Proyectado</span>
+              <span style="display:flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:3px; background:var(--danger); display:inline-block;"></span>Fallido</span>
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--ink-faint); margin-bottom:4px;">Pasá el mouse sobre una barra para ver el monto &middot; hacé click en un mes para ver el detalle de pagos</div>
+
+          <svg width="100%" height="270" viewBox="0 0 620 270" style="margin-top:6px; overflow:visible;">
+            <line x1="0" y1="210" x2="620" y2="210" stroke="var(--border)" stroke-width="1"/>
+            <g font-family="Manrope, sans-serif" font-size="10.5" fill="var(--ink-faint)">
+              <rect class="bar" x="8" y="82" width="34" height="128" rx="6" fill="var(--success)"/>
+              <text x="25" y="203" text-anchor="middle" font-size="9" font-weight="700" fill="var(--success)">+12%</text>
+              <text x="25" y="226" text-anchor="middle">Oct</text>
+              <rect class="bar" x="58" y="70" width="34" height="140" rx="6" fill="var(--success)"/>
+              <rect x="58" y="200" width="34" height="10" rx="4" fill="var(--danger)"/>
+              <text x="75" y="226" text-anchor="middle">Nov</text>
+              <rect class="bar" x="108" y="96" width="34" height="114" rx="6" fill="var(--success)"/>
+              <text x="125" y="226" text-anchor="middle">Dic</text>
+              <rect class="bar" x="158" y="118" width="34" height="92" rx="6" fill="var(--success)"/>
+              <rect x="158" y="195" width="34" height="15" rx="4" fill="var(--danger)"/>
+              <text x="175" y="226" text-anchor="middle">Ene</text>
+              <rect class="bar" x="208" y="60" width="34" height="150" rx="6" fill="var(--success)"/>
+              <text x="225" y="226" text-anchor="middle">Feb</text>
+              <!-- Marzo: tooltip hover ejemplo -->
+              <rect class="bar" x="258" y="40" width="34" height="170" rx="6" fill="var(--success)"/>
+              <g>
+                <rect x="238" y="4" width="74" height="30" rx="8" fill="var(--ink)" opacity="0.92"/>
+                <text x="275" y="17" text-anchor="middle" font-size="10" fill="white" font-weight="700">$1.150.000</text>
+                <text x="275" y="28" text-anchor="middle" font-size="8" fill="white" opacity="0.75">Marzo 2026</text>
+                <polygon points="270,34 280,34 275,40" fill="var(--ink)" opacity="0.92"/>
+              </g>
+              <text x="275" y="226" text-anchor="middle" font-weight="700" fill="var(--ink)">Mar</text>
+              <rect class="bar" x="308" y="66" width="34" height="144" rx="6" fill="var(--success)"/>
+              <text x="325" y="226" text-anchor="middle">Abr</text>
+              <rect class="bar" x="358" y="54" width="34" height="156" rx="6" fill="var(--success)"/>
+              <rect x="358" y="192" width="34" height="18" rx="4" fill="var(--danger)"/>
+              <text x="375" y="226" text-anchor="middle">May</text>
+              <rect class="bar" x="408" y="88" width="34" height="122" rx="6" fill="var(--success)"/>
+              <text x="425" y="226" text-anchor="middle">Jun</text>
+              <rect class="bar" x="458" y="46" width="34" height="164" rx="6" fill="var(--success)"/>
+              <text x="475" y="226" text-anchor="middle">Jul</text>
+              <!-- Ago: parcial cobrado + proyectado restante -->
+              <rect class="bar" x="508" y="120" width="34" height="90" rx="6" fill="var(--success)"/>
+              <rect class="bar" x="508" y="76" width="34" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text x="525" y="203" text-anchor="middle" font-size="9" font-weight="700" fill="var(--success)">+31%</text>
+              <text x="525" y="226" text-anchor="middle" font-weight="700" fill="var(--ink)">Ago*</text>
+              <!-- Sep: proyectado -->
+              <rect class="bar" x="558" y="64" width="34" height="146" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text x="575" y="226" text-anchor="middle">Sep</text>
+            </g>
+          </svg>
+          <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">*Ago: mes en curso. % = variación vs. mismo mes año anterior (interanual). Barra roja = monto fallido.</div>
+        </div>
+
+        <!-- Columna derecha: aging + acercándose a la baja -->
+        <div style="flex:1; display:flex; flex-direction:column; gap:18px; min-width:0;">
+
+          <!-- Aging de deuda — AgingBar (nuevo componente) -->
+          <div class="card" style="padding:18px 20px;">
+            <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:14.5px; margin-bottom:12px;">Antigüedad de la deuda acumulada</div>
+            <div style="display:flex; flex-direction:column; gap:9px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;"><span style="color:var(--ink-soft);">0&ndash;10 días (en gracia)</span><span style="font-weight:700;">$48.000</span></div>
+                <div style="height:7px; border-radius:4px; background:var(--neutral-bg); overflow:hidden;"><div style="height:100%; width:12%; background:var(--neutral-ink); opacity:0.5; border-radius:4px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;"><span style="color:var(--ink-soft);">11&ndash;30 días</span><span style="font-weight:700; color:var(--warning);">$96.000</span></div>
+                <div style="height:7px; border-radius:4px; background:var(--warning-bg); overflow:hidden;"><div style="height:100%; width:23%; background:var(--warning); border-radius:4px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;"><span style="color:var(--ink-soft);">31&ndash;60 días</span><span style="font-weight:700; color:var(--danger);">$153.500</span></div>
+                <div style="height:7px; border-radius:4px; background:var(--danger-bg); overflow:hidden;"><div style="height:100%; width:37%; background:var(--danger); border-radius:4px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;"><span style="color:var(--ink-soft);">60+ días</span><span style="font-weight:700; color:var(--danger);">$115.000</span></div>
+                <div style="height:7px; border-radius:4px; background:var(--danger-bg); overflow:hidden;"><div style="height:100%; width:28%; background:var(--danger); border-radius:4px;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acercándose a la baja — usa .row y badges semánticos (StatusPill) -->
+          <div class="card" style="padding:18px 20px; flex:1; min-height:0; display:flex; flex-direction:column;">
+            <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:14.5px; margin-bottom:3px;">Acercándose a la baja</div>
+            <div style="font-size:11px; color:var(--ink-faint); margin-bottom:10px;">A menos de 7 días de quedar suspendidos</div>
+            <div style="display:flex; flex-direction:column; gap:7px; overflow-y:auto;">
+              <div class="row" style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:12px; cursor:pointer;">
+                <div><div style="font-weight:600; font-size:13px;">Rocío Fernández</div><div style="font-size:11px; color:var(--ink-faint);">$32.000 &middot; 3 cuotas vencidas</div></div>
+                <span style="background:var(--danger-bg); color:var(--danger); font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:100px;">3 días</span>
+              </div>
+              <div class="row" style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:12px; cursor:pointer;">
+                <div><div style="font-weight:600; font-size:13px;">Nicolás Ortega</div><div style="font-size:11px; color:var(--ink-faint);">$28.500 &middot; 2 cuotas vencidas</div></div>
+                <span style="background:var(--danger-bg); color:var(--danger); font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:100px;">5 días</span>
+              </div>
+              <div class="row" style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:12px; cursor:pointer;">
+                <div><div style="font-weight:600; font-size:13px;">Agustina Loyola</div><div style="font-size:11px; color:var(--ink-faint);">$15.000 &middot; 1 cuota vencida</div></div>
+                <span style="background:var(--warning-bg); color:var(--warning); font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:100px;">7 días</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LISTA DE MOROSOS (NUEVO — MorosoRow + CampaignBanner) -->
+      <!-- Fuente de datos: GET /api/director/financial/debtors?scope=INSTITUTION&sort=age_desc -->
+      <!-- Antigüedad = dueDate de la factura vencida MÁS ANTIGUA sin pagar (spec: regla de negocio) -->
+      <div class="card" style="padding:22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <div>
+            <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:16px;">Alumnos en mora</div>
+            <div style="font-size:12px; color:var(--ink-faint); margin-top:2px;">Institución completa &middot; 9 alumnos &middot; ordenado por antigüedad de mora desc</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="chip" style="background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px;">Estado: todos ▾</span>
+            <span class="chip" style="background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px;">Antigüedad ▾</span>
+            <div style="position:relative;">
+              <svg style="position:absolute; left:10px; top:50%; transform:translateY(-50%);" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <div style="padding:7px 12px 7px 30px; border-radius:100px; border:1px solid var(--border); background:oklch(99% 0.004 240 / 0.5); font-size:12.5px; color:var(--ink-faint); width:190px;">Buscar alumno…</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CampaignBanner — visible cuando hay selección (3 filas seleccionadas en este ejemplo) -->
+        <!-- Mobile: sticky bottom, z-index:100 -->
+        <div class="campaign-banner">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span style="font-weight:700; font-size:13px; color:var(--accent);">3 alumnos seleccionados</span>
+            <span style="font-size:12px; color:var(--ink-soft);">Deuda total: $89.500</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn-outline" style="font-size:12px; padding:7px 13px;">Deseleccionar todo</button>
+            <!-- "Crear campaña" → navega a DirectorCrearCampana.jsx (pantalla propia, no modal) -->
+            <!-- El formulario tiene 5 campos: nombre, objetivo (ENUM), asignados, plazo, nota -->
+            <button class="btn-primary" style="font-size:12.5px; padding:9px 18px; display:flex; align-items:center; gap:7px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5a5 5 0 0 1 1 9.9V21l-5-3-5 3v-7.6a5 5 0 0 1 1-9.9"/></svg>
+              Crear campaña
+            </button>
+          </div>
+        </div>
+
+        <!-- Header de columnas -->
+        <div style="display:grid; grid-template-columns: 28px 2.4fr 1fr 0.9fr 1fr 150px; gap:0 10px; padding:0 10px 8px; border-bottom:1px solid var(--border); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.025em; color:var(--ink-faint); margin-bottom:4px;">
+          <div></div>
+          <div>Alumno</div>
+          <div>Adeudado</div>
+          <div>Antigüedad</div>
+          <div>Estado</div>
+          <div>Acciones</div>
+        </div>
+
+        <!-- Filas — MorosoRow con los 3 primeros seleccionados -->
+        <!-- TODOS los estados posibles representados: Suspendida / En mora (warning) / En mora (danger) -->
+
+        <!-- Fila 1: SELECCIONADA — 62 días, suspendida -->
+        <div class="moroso-row selected" style="display:grid; grid-template-columns: 28px 2.4fr 1fr 0.9fr 1fr 150px; gap:0 10px; align-items:center; padding:10px;">
+          <div class="moroso-checkbox">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Valentina Suárez</div>
+            <div style="font-size:11px; color:var(--ink-faint);">DNI 31.420.891 &middot; Tecnicatura Enfermería</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--danger);">$48.000</div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--danger);">62 días</div>
+          <div><span style="background:var(--danger-bg); color:var(--danger); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:100px;">Suspendida</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost-sm">Historial</button>
+            <button class="btn-accent-sm">Beca</button>
+          </div>
+        </div>
+
+        <!-- Fila 2: SELECCIONADA — 45 días, en mora -->
+        <div class="moroso-row selected" style="display:grid; grid-template-columns: 28px 2.4fr 1fr 0.9fr 1fr 150px; gap:0 10px; align-items:center; padding:10px;">
+          <div class="moroso-checkbox">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Marcos Delgado</div>
+            <div style="font-size:11px; color:var(--ink-faint);">DNI 28.103.765 &middot; Admin. de Empresas (3er año)</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--danger);">$32.000</div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--danger);">45 días</div>
+          <div><span style="background:var(--danger-bg); color:var(--danger); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:100px;">En mora</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost-sm">Historial</button>
+            <button class="btn-accent-sm">Beca</button>
+          </div>
+        </div>
+
+        <!-- Fila 3: SELECCIONADA — 38 días, en mora (warning) -->
+        <div class="moroso-row selected" style="display:grid; grid-template-columns: 28px 2.4fr 1fr 0.9fr 1fr 150px; gap:0 10px; align-items:center; padding:10px;">
+          <div class="moroso-checkbox">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Luciana Herrera</div>
+            <div style="font-size:11px; color:var(--ink-faint);">DNI 33.876.012 &middot; Curso: Computación básica</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--warning);">$9.500</div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--warning);">38 días</div>
+          <div><span style="background:var(--warning-bg); color:var(--warning); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:100px;">En mora</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost-sm">Historial</button>
+            <button class="btn-accent-sm">Beca</button>
+          </div>
+        </div>
+
+        <!-- Fila 4: NO seleccionada — 31 días -->
+        <div class="moroso-row" style="display:grid; grid-template-columns: 28px 2.4fr 1fr 0.9fr 1fr 150px; gap:0 10px; align-items:center; padding:10px;">
+          <div class="moroso-checkbox"></div>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Pablo Acosta</div>
+            <div style="font-size:11px; color:var(--ink-faint);">DNI 25.441.230 &middot; Licenciatura en Administración</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--warning);">$28.000</div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--warning);">31 días</div>
+          <div><span style="background:var(--warning-bg); color:var(--warning); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:100px;">En mora</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost-sm">Historial</button>
+            <button class="btn-accent-sm">Beca</button>
+          </div>
+        </div>
+
+        <!-- Fila 5: NO seleccionada — 18 días -->
+        <div class="moroso-row" style="display:grid; grid-template-columns: 28px 2.4fr 1fr 0.9fr 1fr 150px; gap:0 10px; align-items:center; padding:10px;">
+          <div class="moroso-checkbox"></div>
+          <div>
+            <div style="font-weight:600; font-size:13.5px;">Camila Ríos</div>
+            <div style="font-size:11px; color:var(--ink-faint);">DNI 37.209.845 &middot; Tecnicatura Enfermería (2do año)</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:var(--warning);">$16.000</div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--warning);">18 días</div>
+          <div><span style="background:var(--warning-bg); color:var(--warning); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:100px;">En mora</span></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost-sm">Historial</button>
+            <button class="btn-accent-sm">Beca</button>
+          </div>
+        </div>
+
+        <div style="text-align:center; padding:10px 0 2px; font-size:12px; color:var(--accent); font-weight:600; cursor:pointer;">Ver los 4 restantes ▾</div>
+      </div>
+
+      <!-- BECAS Y PROMOCIONES -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:16px;">Becas y promociones &middot; costo mensual</div>
+            <div style="font-size:12px; color:var(--ink-faint); margin-top:2px;">Cuánto se está invirtiendo para apalancar ventas &mdash; separado, nunca sumado en un solo número</div>
+          </div>
+          <div style="display:flex; gap:20px;">
+            <div style="text-align:right;">
+              <div style="font-size:11px; color:var(--ink-faint); text-transform:uppercase; font-weight:600;">Becas (agosto)</div>
+              <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:19px; color:var(--accent);">$64.000</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px; color:var(--ink-faint); text-transform:uppercase; font-weight:600;">Promociones (agosto)</div>
+              <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:19px; color:var(--accent-2);">$41.500</div>
+            </div>
+          </div>
+        </div>
+        <svg width="100%" height="90" viewBox="0 0 620 90">
+          <g font-family="Manrope, sans-serif" font-size="10" fill="var(--ink-faint)">
+            <rect x="10" y="30" width="16" height="40" rx="4" fill="var(--accent)"/><rect x="28" y="45" width="16" height="25" rx="4" fill="var(--accent-2)"/>
+            <text x="27" y="84" text-anchor="middle">Mar</text>
+            <rect x="110" y="20" width="16" height="50" rx="4" fill="var(--accent)"/><rect x="128" y="40" width="16" height="30" rx="4" fill="var(--accent-2)"/>
+            <text x="127" y="84" text-anchor="middle">Abr</text>
+            <rect x="210" y="35" width="16" height="35" rx="4" fill="var(--accent)"/><rect x="228" y="50" width="16" height="20" rx="4" fill="var(--accent-2)"/>
+            <text x="227" y="84" text-anchor="middle">May</text>
+            <rect x="310" y="25" width="16" height="45" rx="4" fill="var(--accent)"/><rect x="328" y="38" width="16" height="32" rx="4" fill="var(--accent-2)"/>
+            <text x="327" y="84" text-anchor="middle">Jun</text>
+            <rect x="410" y="15" width="16" height="55" rx="4" fill="var(--accent)"/><rect x="428" y="42" width="16" height="28" rx="4" fill="var(--accent-2)"/>
+            <text x="427" y="84" text-anchor="middle">Jul</text>
+            <rect x="510" y="18" width="16" height="52" rx="4" fill="var(--accent)"/><rect x="528" y="35" width="16" height="35" rx="4" fill="var(--accent-2)"/>
+            <text x="527" y="84" text-anchor="middle" font-weight="700" fill="var(--ink)">Ago</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- CONSTRUCTOR DE REPORTES -->
+      <div class="card" style="padding:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <div>
+            <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:16px;">Constructor de reportes</div>
+            <div style="font-size:12.5px; color:var(--ink-faint); margin-top:2px;">Armá una lista con filtros, guardala como vista y volvé a correrla cuando quieras</div>
+          </div>
+          <button class="btn-primary" style="font-size:12.5px; padding:10px 18px;">+ Nueva vista</button>
+        </div>
+
+        <!-- Filtros armados (FilterChip) -->
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 14px; border-radius:14px; border:1px dashed var(--border); margin-bottom:16px;">
+          <span style="font-size:11.5px; color:var(--ink-faint); font-weight:600;">Filtros:</span>
+          <span class="chip" style="background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px;">Estado: OVERDUE ✕</span>
+          <span class="chip" style="background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px;">Carrera: Enfermería ✕</span>
+          <span class="chip" style="background:var(--accent-soft); color:var(--accent); font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:100px;">Antigüedad: +30 días ✕</span>
+          <span class="chip" style="border:1px dashed var(--accent); color:var(--accent); font-size:11.5px; font-weight:600; padding:5px 12px; border-radius:100px;">+ Agregar filtro</span>
+          <div style="flex:1;"></div>
+          <button class="btn-outline" style="font-size:12px; padding:7px 14px; border-radius:10px;">Guardar como vista</button>
+        </div>
+
+        <!-- Vistas guardadas -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="row" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:oklch(99% 0.004 240 / 0.4);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+              <div>
+                <div style="font-weight:700; font-size:13px;">Lista de morosos</div>
+                <div style="font-size:11px; color:var(--ink-faint);">Nombre, DNI, teléfono, monto adeudado, antigüedad &middot; corrida hoy</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-outline" style="font-size:11.5px; padding:7px 13px; border-radius:9px;">Ver</button>
+              <button style="background:var(--success-bg); color:var(--success); font-weight:700; font-size:11.5px; padding:7px 13px; border-radius:9px; border:none; cursor:pointer; font-family:inherit;">XLSX</button>
+            </div>
+          </div>
+          <div class="row" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:oklch(99% 0.004 240 / 0.4);">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+              <div>
+                <div style="font-weight:700; font-size:13px;">Alumnos al día</div>
+                <div style="font-size:11px; color:var(--ink-faint);">Nombre, email, cursos sin tomar &middot; para campaña de marketing &middot; hace 2 días</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-outline" style="font-size:11.5px; padding:7px 13px; border-radius:9px;">Ver</button>
+              <button style="background:var(--success-bg); color:var(--success); font-weight:700; font-size:11.5px; padding:7px 13px; border-radius:9px; border:none; cursor:pointer; font-family:inherit;">XLSX</button>
+            </div>
+          </div>
+          <div class="row" style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:14px; border:1px dashed var(--border); opacity:0.7;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+              <div>
+                <div style="font-weight:700; font-size:13px;">Morosos de Enfermería, +30 días</div>
+                <div style="font-size:11px; color:var(--ink-faint);">Vista propia &middot; corrida hace 1 hora</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-outline" style="font-size:11.5px; padding:7px 13px; border-radius:9px;">Ver</button>
+              <button style="background:var(--success-bg); color:var(--success); font-weight:700; font-size:11.5px; padding:7px 13px; border-radius:9px; border:none; cursor:pointer; font-family:inherit;">XLSX</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANÁLISIS EXPLORATORIO -->
+      <div class="card" style="padding:20px; border-style:dashed; border-color:var(--accent-soft);">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+          <div style="font-family:'Sora',sans-serif; font-weight:600; font-size:16px;">Análisis exploratorio</div>
+          <span style="background:var(--neutral-bg); color:var(--neutral-ink); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:100px;">CORRELACIÓN, NO CAUSALIDAD</span>
+        </div>
+        <div style="font-size:12px; color:var(--ink-faint); margin-bottom:16px; max-width:640px;">
+          Resultado poco significativo con bajo volumen de datos &mdash; usar como pista para investigar, no como conclusión firme.
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px;">
+          <div style="padding:14px 16px; border-radius:14px; background:oklch(99% 0.004 240 / 0.4); border:1px solid var(--border);">
+            <div style="font-size:11.5px; color:var(--ink-faint); font-weight:600; text-transform:uppercase;">Impacto último cambio de precio</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:19px; margin-top:6px;">+3 altas / &minus;1 baja</div>
+            <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">30 días antes vs. después &middot; Tecnicatura en Enfermería, +8%</div>
+          </div>
+          <div style="padding:14px 16px; border-radius:14px; background:oklch(99% 0.004 240 / 0.4); border:1px solid var(--border);">
+            <div style="font-size:11.5px; color:var(--ink-faint); font-weight:600; text-transform:uppercase;">Estacionalidad de altas</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:19px; margin-top:6px;">Marzo y agosto</div>
+            <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">concentran el 68% de las inscripciones del año</div>
+          </div>
+          <div style="padding:14px 16px; border-radius:14px; background:oklch(99% 0.004 240 / 0.4); border:1px solid var(--border);">
+            <div style="font-size:11.5px; color:var(--ink-faint); font-weight:600; text-transform:uppercase;">Efectividad de contacto (llamado)</div>
+            <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:19px; margin-top:6px; color:var(--success);">54%</div>
+            <div style="font-size:11px; color:var(--ink-faint); margin-top:2px;">pagó dentro de los 15 días de contactado &middot; 13 casos</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /contenido -->
+  </div><!-- /flex -->
+</div><!-- /liquid-root -->
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bajas y cambio de comisión</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  
+  --bg1: oklch(88% 0.02 240);
+  --bg2: oklch(83% 0.035 255);
+  --bg3: oklch(85% 0.035 200);
+
+  
+  --surface: oklch(96% 0.006 240 / 0.7);
+  --border: oklch(80% 0.02 240 / 0.65);
+
+  
+  --ink: oklch(22% 0.035 260);
+  --ink-soft: oklch(40% 0.03 260);
+  --ink-faint: oklch(55% 0.025 260);
+
+  
+  --accent: oklch(46% 0.16 225);
+  --accent-2: oklch(48% 0.15 292);
+  --accent-soft: oklch(87% 0.05 225);
+
+  
+  --success: oklch(58% 0.13 155);
+  --success-bg: oklch(88% 0.06 155);
+  --warning: oklch(66% 0.15 78);
+  --warning-bg: oklch(89% 0.07 78);
+  --warning-ink: oklch(40% 0.1 78);
+  --success-ink: oklch(36% 0.09 155);
+  --danger: oklch(56% 0.17 25);
+  --danger-bg: oklch(88% 0.07 25);
+  --danger-ink: oklch(38% 0.14 25);
+  --neutral-bg: oklch(87% 0.014 260);
+  --neutral-ink: oklch(40% 0.01 260);
+
+  
+  --dialog-bg: oklch(97% 0.004 245);
+
+  
+  --shimmer-hi: oklch(99% 0.01 240 / 0.9);
+
+  --r-sm: 0.75rem;
+  --r-md: 1rem;
+  --r-lg: 1.375rem;
+  --r-xl: 1.75rem;
+  --r-2xl: 1rem;
+  --r-control: 1.375rem;
+  --r-card: 1.75rem;
+  --r-dialog: 1.75rem;
+  --r-btn-primary: 1.75rem;
+  --r-seg: 1.375rem;
+  --r-seg-indicator: 1rem;
+  --surface-blur: 28px;
+  --surface-saturate: 1.6;
+  --overlay-blur: 4px;
+  --sh-card: 0 1px 2px oklch(30% 0.03 260 / 0.04), 0 24px 60px -20px oklch(30% 0.08 260 / 0.28);
+  --sh-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --sh-dialog: none;
+  --ring-surface: color-mix(in oklab, var(--ink) 10%, transparent);
+  --page-bg: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  --btn-primary-bg: linear-gradient(to bottom right in oklab, var(--accent), var(--accent-2));
+  --btn-primary-bg-hover: var(--btn-primary-bg);
+  --btn-primary-border: transparent;
+  --btn-primary-shadow: 0 10px 24px -8px color-mix(in oklch, var(--accent) 60%, transparent);
+  --btn-primary-shadow-hover: 0 16px 34px -8px color-mix(in oklch, var(--accent) 65%, transparent);
+  --btn-lift-y: -0.125rem;
+  --card-lift-y: -0.25rem;
+  --seg-indicator-bg: var(--btn-primary-bg);
+  --seg-indicator-shadow: 0 4px 16px -4px color-mix(in oklch, var(--accent) 65%, transparent);
+  --nav-indicator-bg: var(--btn-primary-bg);
+  --nav-active-fg: var(--on-accent);
+  --seg-active-fg: var(--on-accent);
+  --on-accent: oklch(99% 0 0);
+  --table-head: var(--neutral-bg);
+  --table-head-bg: var(--neutral-bg);
+  --table-head-size: 11px;
+  --table-head-border: var(--border);
+  --control-bg: transparent;
+  --pill-success-fg: var(--success);
+  --pill-warning-fg: var(--warning);
+  --pill-danger-fg: var(--danger);
+  --pill-neutral-fg: var(--ink-faint);
+  --row-hover: var(--accent-soft);
+  --row-selected: var(--accent-soft);
+  --row-h: 46px;
+  --overlay-bg: oklch(0% 0 0 / 0.4);
+  --overlay-bg-sheet: oklch(0% 0 0 / 0.1);
+  --overlay-bg-menu: oklch(0% 0 0 / 0.2);
+  --on-overlay: oklch(99% 0 0);
+  --sh-popover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --sh-sticky-left: 6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-sticky-right: -6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-highlight-row: inset 3px 0 0 var(--accent-2), inset -3px 0 0 var(--accent-2);
+  --focus-ring: var(--accent);
+  --shell-pad: 1.25rem;
+  --shell-gap: 1.25rem;
+}
+
+:root {
+  --bg1: oklch(97.3% 0.003 265);
+  --bg2: oklch(97.3% 0.003 265);
+  --bg3: oklch(97.3% 0.003 265);
+  --surface: oklch(100% 0 0);
+  --table-head: oklch(96.0% 0.005 258);
+  --border: oklch(92.1% 0.009 265);
+  --ink: oklch(23.3% 0.024 274);
+  --ink-soft: oklch(44.8% 0.034 270);
+  --ink-faint: oklch(51.5% 0.033 270);
+  --accent: oklch(50.2% 0.092 226);
+  --accent-2: var(--accent);
+  --accent-soft: oklch(94.8% 0.018 218);
+  --on-accent: oklch(100% 0 0);
+  --success: oklch(51.8% 0.110 158);
+  --success-bg: oklch(95.2% 0.022 160);
+  --success-ink: oklch(40.8% 0.082 160);
+  --warning: oklch(56.5% 0.126 65);
+  --warning-bg: oklch(95.8% 0.038 85);
+  --warning-ink: oklch(45.4% 0.100 68);
+  --danger: oklch(54.3% 0.174 30);
+  --danger-bg: oklch(93.9% 0.025 27);
+  --danger-ink: oklch(49.0% 0.160 30);
+  --neutral-bg: oklch(94.2% 0.007 261);
+  --neutral-ink: oklch(43.3% 0.032 271);
+  --dialog-bg: var(--surface);
+  --shimmer-hi: oklch(100% 0 0 / 0.7);
+  --sh-overlay: 0 8px 24px -8px oklch(23% 0.024 274 / 0.18);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: linear-gradient(color-mix(in oklch, var(--accent) 88%, black), color-mix(in oklch, var(--accent) 88%, black));
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, black);
+  --row-hover: oklch(96.5% 0.006 258);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(23.3% 0.024 274 / 0.45);
+  --table-head-border: var(--border);
+}
+:root {
+  --overlay-bg-sheet: var(--overlay-bg);
+  --overlay-bg-menu: var(--overlay-bg);
+  --on-overlay: oklch(99% 0 0);
+  --sh-popover: var(--sh-overlay);
+  --sh-sticky-left: 6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-sticky-right: -6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-highlight-row: inset 3px 0 0 var(--accent-2), inset -3px 0 0 var(--accent-2);
+  --r-sm: 0.375rem;
+  --r-md: 0.5rem;
+  --r-lg: 0.5rem;
+  --r-xl: 0.75rem;
+  --r-2xl: 0.5rem;
+  --r-control: 0.5rem;
+  --r-card: 0.75rem;
+  --r-dialog: 1rem;
+  --r-btn-primary: 0.5rem;
+  --r-seg: 0.5rem;
+  --r-seg-indicator: 0.375rem;
+  --surface-blur: 0px;
+  --surface-saturate: 1;
+  --overlay-blur: 0px;
+  --sh-card: none;
+  --ring-surface: var(--border);
+  --page-bg: var(--bg1);
+  --btn-primary-bg: linear-gradient(var(--accent), var(--accent));
+  --btn-primary-shadow: none;
+  --btn-primary-shadow-hover: none;
+  --btn-lift-y: 0px;
+  --card-lift-y: 0px;
+  --seg-indicator-bg: var(--accent);
+  --seg-indicator-shadow: none;
+  --nav-indicator-bg: var(--accent-soft);
+  --nav-active-fg: var(--accent);
+  --seg-active-fg: var(--on-accent);
+  --control-bg: var(--surface);
+  --table-head-bg: var(--table-head);
+  --table-head-size: 12px;
+  --pill-success-fg: var(--success-ink);
+  --pill-warning-fg: var(--warning-ink);
+  --pill-danger-fg: var(--danger-ink);
+  --pill-neutral-fg: var(--neutral-ink);
+  --row-h: 48px;
+  --shell-pad: 0px;
+  --shell-gap: 0px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme='light']) {
+  --bg1: oklch(20% 0.025 260);
+  --bg2: oklch(16% 0.03 270);
+  --bg3: oklch(18% 0.03 245);
+  --surface: oklch(26% 0.02 260 / 0.55);
+  --border: oklch(38% 0.02 260 / 0.55);
+  --ink: oklch(95% 0.01 260);
+  --ink-soft: oklch(80% 0.015 260);
+  --ink-faint: oklch(60% 0.02 260);
+  --accent: oklch(74% 0.13 225);
+  --accent-2: oklch(76% 0.12 292);
+  --accent-soft: oklch(30% 0.06 225);
+  --success: oklch(70% 0.14 155);
+  --success-bg: oklch(28% 0.06 155);
+  --warning: oklch(76% 0.15 78);
+  --warning-bg: oklch(30% 0.07 78);
+  --warning-ink: oklch(82% 0.13 78);
+  --success-ink: oklch(80% 0.14 155);
+  --danger: oklch(70% 0.17 25);
+  --danger-bg: oklch(30% 0.08 25);
+  --danger-ink: oklch(84% 0.1 25);
+  --neutral-bg: oklch(30% 0.012 260);
+  --neutral-ink: oklch(78% 0.01 260);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --dialog-bg: oklch(24% 0.022 260);
+}
+:root:not([data-theme='light']) {
+  --bg1: oklch(19.2% 0.015 272);
+  --bg2: oklch(19.2% 0.015 272);
+  --bg3: oklch(19.2% 0.015 272);
+  --surface: oklch(23.2% 0.020 272);
+  --table-head: oklch(27.0% 0.023 270);
+  --border: oklch(32.6% 0.026 270);
+  --ink: oklch(94.9% 0.008 271);
+  --ink-soft: oklch(78.7% 0.023 272);
+  --ink-faint: oklch(67.1% 0.029 272);
+  --accent: oklch(76.9% 0.104 218);
+  --accent-2: var(--accent);
+  --accent-soft: oklch(30.0% 0.037 222);
+  --on-accent: oklch(19.2% 0.015 272);
+  --success: oklch(76.1% 0.135 157);
+  --success-bg: oklch(28.3% 0.045 154);
+  --success-ink: var(--success);
+  --warning: oklch(79.4% 0.134 81);
+  --warning-bg: oklch(29.1% 0.041 85);
+  --warning-ink: var(--warning);
+  --danger: oklch(74.0% 0.126 28);
+  --danger-bg: oklch(27.0% 0.046 27);
+  --danger-ink: var(--danger);
+  --neutral-bg: oklch(28.6% 0.023 271);
+  --neutral-ink: oklch(78.7% 0.023 272);
+  --dialog-bg: oklch(26.0% 0.021 272);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --sh-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: linear-gradient(color-mix(in oklch, var(--accent) 90%, white), color-mix(in oklch, var(--accent) 90%, white));
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, white);
+  --row-hover: oklch(26.0% 0.021 271);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(0% 0 0 / 0.6);
+  --table-head-border: var(--border);
+}
+}
+:root[data-theme='dark'] {
+  --bg1: oklch(20% 0.025 260);
+  --bg2: oklch(16% 0.03 270);
+  --bg3: oklch(18% 0.03 245);
+  --surface: oklch(26% 0.02 260 / 0.55);
+  --border: oklch(38% 0.02 260 / 0.55);
+  --ink: oklch(95% 0.01 260);
+  --ink-soft: oklch(80% 0.015 260);
+  --ink-faint: oklch(60% 0.02 260);
+  --accent: oklch(74% 0.13 225);
+  --accent-2: oklch(76% 0.12 292);
+  --accent-soft: oklch(30% 0.06 225);
+  --success: oklch(70% 0.14 155);
+  --success-bg: oklch(28% 0.06 155);
+  --warning: oklch(76% 0.15 78);
+  --warning-bg: oklch(30% 0.07 78);
+  --warning-ink: oklch(82% 0.13 78);
+  --success-ink: oklch(80% 0.14 155);
+  --danger: oklch(70% 0.17 25);
+  --danger-bg: oklch(30% 0.08 25);
+  --danger-ink: oklch(84% 0.1 25);
+  --neutral-bg: oklch(30% 0.012 260);
+  --neutral-ink: oklch(78% 0.01 260);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --dialog-bg: oklch(24% 0.022 260);
+}
+:root[data-theme='dark'] {
+  --bg1: oklch(19.2% 0.015 272);
+  --bg2: oklch(19.2% 0.015 272);
+  --bg3: oklch(19.2% 0.015 272);
+  --surface: oklch(23.2% 0.020 272);
+  --table-head: oklch(27.0% 0.023 270);
+  --border: oklch(32.6% 0.026 270);
+  --ink: oklch(94.9% 0.008 271);
+  --ink-soft: oklch(78.7% 0.023 272);
+  --ink-faint: oklch(67.1% 0.029 272);
+  --accent: oklch(76.9% 0.104 218);
+  --accent-2: var(--accent);
+  --accent-soft: oklch(30.0% 0.037 222);
+  --on-accent: oklch(19.2% 0.015 272);
+  --success: oklch(76.1% 0.135 157);
+  --success-bg: oklch(28.3% 0.045 154);
+  --success-ink: var(--success);
+  --warning: oklch(79.4% 0.134 81);
+  --warning-bg: oklch(29.1% 0.041 85);
+  --warning-ink: var(--warning);
+  --danger: oklch(74.0% 0.126 28);
+  --danger-bg: oklch(27.0% 0.046 27);
+  --danger-ink: var(--danger);
+  --neutral-bg: oklch(28.6% 0.023 271);
+  --neutral-ink: oklch(78.7% 0.023 272);
+  --dialog-bg: oklch(26.0% 0.021 272);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --sh-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: linear-gradient(color-mix(in oklch, var(--accent) 90%, white), color-mix(in oklch, var(--accent) 90%, white));
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, white);
+  --row-hover: oklch(26.0% 0.021 271);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(0% 0 0 / 0.6);
+  --table-head-border: var(--border);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg1);color:var(--ink);font:14px/1.45 Manrope,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.lbl{color:var(--ink-soft);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:inline-flex;background:var(--control-bg);border:1px solid var(--border);border-radius:var(--r-seg);padding:3px;gap:2px;max-width:100%;overflow:auto}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:var(--r-seg-indicator);min-height:36px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--seg-indicator-bg);color:var(--seg-active-fg);box-shadow:var(--seg-indicator-shadow)}
+.glass{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh-card);padding:18px;margin-bottom:14px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.muted{color:var(--ink-soft)}.faint{color:var(--ink-faint);font-size:12px}
+.btn{border:1px solid var(--border);background:var(--control-bg);border-radius:var(--r-control);padding:8px 14px;min-height:44px;font-weight:600}
+.btn:hover:not(:disabled){background:var(--row-hover)}
+.btn.sm{min-height:40px}
+.btn.primary{background:var(--btn-primary-bg);color:var(--on-accent);border-color:var(--btn-primary-border);border-radius:var(--r-btn-primary)}
+.btn.danger{background:var(--danger);color:var(--on-accent);border-color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--control-bg);border:1px solid var(--border);border-radius:var(--r-control);padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:76px}
+select.inl{width:auto;min-height:36px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-success{background:var(--success-bg);color:var(--pill-success-fg)}.p-warning{background:var(--warning-bg);color:var(--pill-warning-fg)}.p-danger{background:var(--danger-bg);color:var(--pill-danger-fg)}.p-neutral{background:var(--neutral-bg);color:var(--pill-neutral-fg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stat{background:var(--control-bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;min-height:84px}
+.stat b{font:700 22px Sora,sans-serif;display:block}.stat>span.k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-weight:600;display:block;margin-bottom:4px}
+.pb{height:6px;border-radius:9px;background:var(--neutral-bg);margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-lg)}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:640px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);padding:8px;border-bottom:1px solid var(--table-head-border);background:var(--table-head-bg);white-space:nowrap}
+th button{border:0;background:transparent;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;font-weight:700;padding:4px;min-height:32px}
+td{padding:6px 8px;border-top:1px solid var(--border);height:56px;vertical-align:middle}
+td.r,th.r{text-align:right}
+tbody tr.row{cursor:pointer}tbody tr.row:hover td{background:var(--row-hover)}
+td.stk,th.stk{position:sticky;left:0;z-index:2;background:var(--dialog-bg);box-shadow:var(--sh-sticky-left);min-width:150px;max-width:170px}
+td.act,th.act{width:56px;padding:0 4px;text-align:right}
+td.det{height:auto;background:var(--control-bg)}
+.detbox{position:sticky;left:0;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-soft);width:max-content;max-width:calc(100vw - 6rem);padding:6px 4px}
+.kebab{width:44px;height:44px;border:1px solid transparent;border-radius:var(--r-control);background:transparent;font-size:20px;line-height:1}
+.kebab:hover{background:var(--accent-soft)}
+.fmenu{position:absolute;z-index:20;background:var(--dialog-bg);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-popover);padding:8px;min-width:180px;text-transform:none;letter-spacing:0;font-weight:500}
+.fmenu label{display:flex;gap:8px;align-items:center;min-height:36px;color:var(--ink)}.fmenu input{width:18px;min-height:18px}
+.menu{position:fixed;z-index:30;background:var(--dialog-bg);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-popover);padding:6px;min-width:260px;max-width:92vw}
+.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:var(--r-md);min-height:44px;font-weight:600}
+.menu button:hover:not([disabled]){background:var(--accent-soft)}
+.menu button.dng{color:var(--danger-ink)}
+.menu button[disabled]{color:var(--ink-faint);cursor:not-allowed}
+.menu small{display:block;font-weight:500;color:var(--ink-faint);font-size:12px}
+.ov{position:fixed;inset:0;background:var(--overlay-bg);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.dlg{background:var(--dialog-bg);border:1px solid var(--border);border-radius:var(--r-dialog);box-shadow:var(--sh-dialog);width:min(540px,100%);max-height:92vh;overflow:auto;padding:20px}
+.sheet{align-items:stretch;justify-content:flex-end;padding:0}
+.sheet .dlg{width:min(540px,100%);max-height:none;border-radius:var(--r-dialog) 0 0 var(--r-dialog)}
+.dlg h2{font-size:18px;margin-bottom:6px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+.eff{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.eff li{display:flex;gap:10px;background:var(--control-bg);border:1px solid var(--border);border-radius:var(--r-md);padding:8px 10px}
+.eff li i{font-style:normal;font-weight:700;min-width:78px;color:var(--ink-soft);font-size:12px;text-transform:uppercase}
+.note{border-radius:var(--r-md);padding:8px 10px;margin:8px 0;font-size:13px}
+.n-warning{background:var(--warning-bg);color:var(--warning-ink)}.n-danger{background:var(--danger-bg);color:var(--danger-ink)}
+.err{color:var(--danger-ink);font-size:13px;margin-top:4px;font-weight:600}
+.stepper{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;font-weight:600}
+.stepper .c{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--neutral-bg);color:var(--neutral-ink);font-size:12px}
+.stepper .c.on{background:var(--accent);color:var(--on-accent)}.stepper .c.done{background:var(--success);color:var(--on-accent)}
+.stepper .ln{flex:1;height:2px;background:var(--border)}
+.opts{max-height:38vh;overflow:auto;display:grid;gap:8px;padding:2px}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 12px;background:var(--control-bg);min-height:56px;cursor:pointer}
+.opt[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.opt[aria-disabled=true]{opacity:.75;background:transparent;cursor:not-allowed}
+.rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink-faint)}.opt[aria-checked=true] .rd{border-color:var(--accent);background:radial-gradient(var(--accent) 45%,transparent 50%)}
+.opt small{display:block;color:var(--ink-soft)}.opt .why{color:var(--danger-ink);font-weight:600;font-size:12px}
+details.nd{margin-top:10px}details.nd summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.diff th,.diff td{height:auto;padding:8px;min-width:0;border-top:1px solid var(--border)}.diff{min-width:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dialog-bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 16px;box-shadow:var(--sh-popover);z-index:60;display:none;max-width:92vw}
+.toast.on{display:block}.toast.bad{border-color:var(--danger)}
+.doc{border:1px dashed var(--ink-faint);border-radius:var(--r-card);padding:16px;margin-top:20px}
+.doc h3{font-size:15px}.doc .tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;background:var(--neutral-bg);color:var(--neutral-ink);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.doc table{min-width:0}.doc td,.doc th{height:auto;padding:6px 8px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:767px){
+ .stats{grid-template-columns:1fr 1fr}.dg{grid-template-columns:1fr}
+ .sheet .dlg{border-radius:var(--r-dialog) var(--r-dialog) 0 0;max-height:88vh;align-self:flex-end;width:100%}
+ .sheet{align-items:flex-end}
+ .doc{overflow-x:auto}
+}
+@media(prefers-reduced-motion:no-preference){.dlg{animation:pop .18s ease-out}@keyframes pop{from{opacity:.4;transform:scale(.98)}}}
+</style></head>
+<body><div class="wrap">
+
+<div class="bar">
+ <span class="lbl">Rol</span>
+ <div class="seg" id="roleSeg"><button data-r="Administrativo" aria-pressed="true">Administrativo</button><button data-r="Preceptor" aria-pressed="false">Preceptor</button><button data-r="Director" aria-pressed="false">Director</button></div>
+ <span class="lbl">Tema</span>
+ <div class="seg" id="themeSeg"><button data-t="light" aria-pressed="true">Claro</button><button data-t="dark" aria-pressed="false">Oscuro</button></div>
+ <label class="lbl" for="sim">Simular servidor</label>
+ <select id="sim" class="inl"><option value="ok">Todo bien</option><option value="full">409 la comisión se llenó justo</option><option value="stale">409 la cursada ya estaba dada de baja</option></select>
+</div>
+<div class="faint" style="margin-bottom:8px">Los controles de arriba son del mockup, no de la pantalla.</div>
+
+<div class="glass">
+ <div class="head"><div><h1 style="font-size:22px">Valentina Suárez</h1><div class="muted">DNI 38.452.119 · Legajo 2025-0142 · <span class="pill p-success">Activo</span></div></div></div>
+ <div class="seg" id="tabs" role="tablist" style="margin:14px 0 6px;display:flex;width:100%"><button role="tab" data-tab="dp" aria-selected="false">Datos personales</button><button role="tab" data-tab="ac" aria-selected="true">Académico</button><button role="tab" aria-selected="false">Evaluación</button><button role="tab" aria-selected="false">Financiero</button></div>
+
+ <div id="dp" hidden>
+  <h3 style="font-size:15px;margin:10px 0">Acciones</h3>
+  <div class="head" style="align-items:center"><span class="muted">Cierra todas las inscripciones y el ingreso del alumno al sistema.</span><button class="btn" id="btnAlumno">Dar de baja al alumno del instituto</button></div>
+ </div>
+
+ <div id="ac">
+  <label class="f" for="enr">Inscripción</label>
+  <select id="enr"></select>
+  <div id="view" style="margin-top:14px"></div>
+ </div>
+</div>
+
+<div class="doc">
+ <span class="tag">Documentación del mockup, no es parte de la pantalla</span>
+ <h3>Quién puede qué</h3>
+ <div class="tw" style="margin:8px 0"><table><thead><tr><th>Acción</th><th>Preceptor</th><th>Administrativo</th><th>Director</th></tr></thead><tbody>
+  <tr><td>Dar de baja de la materia · Cambiar de comisión · Dar de baja del módulo</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+  <tr><td>Dar de baja del curso · Dar de baja de la carrera</td><td>Oculto</td><td>Sí</td><td>Sí</td></tr>
+  <tr><td>Dar de baja al alumno del instituto (Datos personales)</td><td>Oculto</td><td>Sí</td><td>Sí</td></tr></tbody></table></div>
+ <p class="faint">Sin permiso por rol, la acción no se muestra (el 403 no aparece nunca). Una acción que no se puede por una regla de negocio se ve deshabilitada con el motivo escrito debajo. Si ninguna fila tiene acciones, no se dibuja la columna.</p>
+ <h3 style="margin-top:12px">Dónde se muestra cada error</h3>
+ <div class="dg">
+  <div><b>Adentro del diálogo o del panel, para corregir ahí</b><ul class="muted"><li>Motivo faltante o corto (cliente)</li><li>400 fecha de baja fuera de rango</li><li>409 comisión llena</li><li>409 se superpone con otra materia (el mensaje nombra cuál)</li><li>Nombre de la carrera mal escrito</li></ul></div>
+  <div><b>Toast de error, cierra el diálogo y recarga el legajo</b><ul class="muted"><li>409 la cursada ya fue dada de baja o finalizada</li><li>409 la comisión ya no está abierta</li><li>Cualquier otro error: <code>toast.error(describeError(err).message)</code></li></ul></div>
+ </div>
+ <h3 style="margin-top:12px">Qué cambia en el servidor (decidido el 13-nov)</h3>
+ <ul class="muted"><li>Motivo obligatorio con auditoría en baja de materia, de módulo, de curso, de carrera y en cambio de comisión.</li><li>Aviso a la alumna y a la docente en baja de materia y en cambio de comisión.</li><li>Superposición horaria rechazada por el servidor, con el nombre de la materia con la que choca.</li><li>El Director puede dar de baja materias y módulos y cambiar de comisión.</li><li>Lista de módulos del curso: no existe hoy en CourseRecord (solo trae módulos pendientes por nombre) y necesita un dato nuevo del servidor. Se conservan las listas de obligatorias pendientes y electivas y FaltasDeMateria de la pantalla real; acá se abrevian.</li><li>Rango de la fecha de baja (ya existe): del primer día del mes anterior a hoy, nunca futura ni anterior a la inscripción.</li><li>Pendiente de definir: avisar a la persona que pasa de la lista de espera a cursar. Hoy el servidor no lo hace.</li></ul>
+</div>
+</div>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="fmenu" id="fmenu" hidden></div>
+
+<div class="ov" id="ovMat" role="dialog" aria-modal="true" aria-labelledby="tMat"><div class="dlg">
+ <h2 id="tMat"></h2>
+ <p class="muted">Esta acción no se puede deshacer. Para volver a cursar hay que inscribir de nuevo.</p>
+ <ul class="eff" id="effMat"></ul>
+ <div id="reasonMat"></div>
+ <div class="err" id="errMat" role="alert"></div>
+ <div class="foot"><button class="btn" data-close>Cancelar</button><button class="btn danger" id="okMat" disabled>Dar de baja</button></div>
+</div></div>
+
+<div class="ov" id="ovCar" role="dialog" aria-modal="true" aria-labelledby="tCar"><div class="dlg">
+ <h2 id="tCar"></h2>
+ <p class="muted" id="subCar"></p>
+ <div class="note n-warning" id="casc"></div>
+ <ul class="eff" id="effCar"></ul>
+ <label class="f" for="dCar">Fecha de baja</label>
+ <input type="date" id="dCar" value="2026-11-13" min="2026-10-01" max="2026-11-13">
+ <div class="faint">Hoy por defecto. Se puede elegir desde el primer día del mes anterior; no puede ser futura ni anterior a la inscripción (14/03/2026).</div>
+ <div class="err" id="errDate" role="alert"></div>
+ <div id="reasonCar"></div>
+ <label class="f" for="tCarTxt" id="lblCar"></label>
+ <input id="tCarTxt" autocomplete="off">
+ <div class="foot"><button class="btn" data-close>Cancelar</button><button class="btn danger" id="okCar" disabled></button></div>
+</div></div>
+
+<div class="ov sheet" id="ovCam" role="dialog" aria-modal="true" aria-labelledby="tCam"><div class="dlg">
+ <div class="stepper" aria-label="Pasos"><span class="c on" id="s1">1</span>Elegir comisión<span class="ln"></span><span class="c" id="s2">2</span>Confirmar</div>
+ <div class="head" style="align-items:center"><h2 id="tCam"></h2><button class="kebab" data-close aria-label="Cerrar">✕</button></div>
+ <div id="st1">
+  <p class="muted" id="curCom"></p>
+  <div class="opts" id="opts" role="radiogroup" aria-label="Comisión destino"></div>
+  <details class="nd" id="nd"><summary id="ndS"></summary><div class="opts" id="ndL" style="margin-top:6px"></div></details>
+ </div>
+ <div id="st2" hidden>
+  <div class="tw"><table class="diff"><thead><tr><th></th><th>Hoy</th><th>Nuevo</th><th>Diferencia</th></tr></thead><tbody id="diffB"></tbody></table></div>
+  <ul class="eff"><li><i>Avisos</i><span>Se avisa a Valentina y a las docentes de las dos comisiones.</span></li><li><i>Cupo</i><span>Se libera el lugar en la comisión actual y pasa el primero de su lista de espera, si hay.</span></li></ul>
+  <div id="reasonCam"></div>
+  <div class="err" id="errCam" role="alert"></div>
+ </div>
+ <div class="foot"><button class="btn" id="cBack">Cancelar</button><button class="btn primary" id="cNext" disabled>Continuar</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+var ROLE='Administrativo';
+var TODAY='13/11/2026';
+var PROG={name:'Profesorado en Historia',st:'Activa',off:false};
+var SUBJ=[
+ {id:1,n:'Análisis Matemático I',c:'B',yr:'1.º año · 2.º cuat.',s:'IN_PROGRESS',at:1,nf:'—',as:'93%',sch:'Mar y jue 19:00 · Aula 4',doc:'Titular Marta Ibáñez',opts:[
+   {k:'A',h:'Lun y mié 18:00 · Aula 1',cap:'22 / 30',ok:true,doc:'Marta Ibáñez'},
+   {k:'C',h:'Sáb 09:00 · Aula 2',cap:'12 / 30',ok:true,doc:'Pablo Ríos'},
+   {k:'D',h:'Mié 20:00 · Aula 1',cap:'30 / 30',ok:false,why:'Comisión llena'}]},
+ {id:2,n:'Historia Antigua',c:'A',yr:'1.º año · 2.º cuat.',s:'IN_PROGRESS',at:1,nf:'—',as:'90%',sch:'Lun y mié 18:00 · Aula 1',doc:'Titular Marta Ibáñez · Adjunto Lucía Vera',opts:[
+   {k:'B',h:'Mar y jue 19:00 · Aula 4',cap:'18 / 30',ok:true,doc:'Carlos Pereyra',clash:'Didáctica General · Com. C (mar 19:00)'},
+   {k:'C',h:'Sáb 09:00 · Aula 2',cap:'12 / 30',ok:true,doc:'Carlos Pereyra'},
+   {k:'D',h:'Mié 20:00 · Aula 1',cap:'30 / 30',ok:false,why:'Comisión llena'},
+   {k:'E',h:'Jue 08:00 · Aula 3',cap:'—',ok:false,why:'No está abierta a inscripción'}]},
+ {id:3,n:'Didáctica General',c:'C',yr:'2.º año · 1.er cuat.',s:'IN_PROGRESS',at:1,nf:'—',as:'88%',sch:'Mar 19:00 · Aula 2',doc:'Sin docente titular',opts:[]},
+ {id:4,n:'Geografía Humana',c:'A',yr:'2.º año · 1.er cuat.',s:'WAITLISTED',at:1,nf:'—',as:'—',sch:'Vie 18:00 · Aula 3',doc:'Titular Rita Gómez',opts:[]},
+ {id:5,n:'Introducción a la Historia',c:'A',yr:'1.º año · 1.er cuat.',s:'WITHDRAWN',at:1,nf:'—',as:'—',sch:'Lun 17:00 · Aula 2',doc:'Titular Rita Gómez',opts:[]}
+];
+var SLBL={IN_PROGRESS:['Cursando','success'],WAITLISTED:['En lista de espera','warning'],WITHDRAWN:['Dada de baja','neutral']};
+var COURSE={name:'Curso de Paleografía',off:false,mods:[
+ {id:11,n:'Módulo 1 · Escrituras góticas',s:'IN_PROGRESS'},{id:12,n:'Módulo 2 · Abreviaturas',s:'IN_PROGRESS'},{id:13,n:'Módulo 3 · Transcripción',s:'WAITLISTED'}]};
+var kind='prog',filters={},open={},cur=null,pick=null;
+var $=function(s){return document.querySelector(s)};
+function canSec(){return true}
+function canTop(){return ROLE!=='Preceptor'}
+function isOpenSt(s){return s==='IN_PROGRESS'||s==='WAITLISTED'}
+function pill(s){var l=SLBL[s];return '<span class="pill p-'+l[1]+'">'+l[0]+'</span>'}
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
+
+function reasonField(id){return '<label class="f" for="'+id+'">Motivo (obligatorio)</label><textarea id="'+id+'" maxlength="300" placeholder="Qué pasó y quién lo pidió"></textarea><div class="faint"><span id="'+id+'C">0</span> / 300 · mínimo 5 caracteres</div>'}
+function bindReason(id,cb){var t=$('#'+id);t.addEventListener('input',function(){$('#'+id+'C').textContent=t.value.length;cb()})}
+function reasonOk(id){return $('#'+id).value.trim().length>=5}
+
+function enrOptions(){
+ $('#enr').innerHTML='<option value="prog">'+PROG.name+' · '+(PROG.off?'Baja':'Activa')+'</option><option value="course">'+COURSE.name+' · '+(COURSE.off?'Baja':'Activa')+'</option>';
+ $('#enr').value=kind}
+function kebabBtn(label,id){return '<button class="kebab" '+(id?'data-id="'+id+'" ':'')+'aria-label="'+label+'" aria-haspopup="menu">⋯</button>'}
+
+function render(){
+ enrOptions();
+ var v=$('#view');
+ if(kind==='prog')v.innerHTML=renderProg();else v.innerHTML=renderCourse();
+}
+function renderProg(){
+ var rows=SUBJ.filter(function(r){return !filters.st||filters.st.indexOf(r.s)>-1}).filter(function(r){return !filters.yr||filters.yr.indexOf(r.yr)>-1});
+ var hasAct=rows.some(function(r){return isOpenSt(r.s)&&!PROG.off});
+ var head='<div class="head"><div><h2 style="font-size:18px">'+PROG.name+(PROG.off?' <span class="pill p-neutral">Baja · '+TODAY+'</span>':'')+'</h2><div class="faint">Inscripta el 14/03/2026</div></div>'+(canTop()&&!PROG.off?kebabBtn('Acciones de la carrera','prog'):'')+'</div>';
+ var stats='<div class="stats"><div class="stat"><span class="k">Créditos</span><b>42 <small class="faint">/ 120</small></b><div class="pb"><i style="width:35%"></i></div></div><div class="stat"><span class="k">Promedio general</span><b>7,8</b></div><div class="stat"><span class="k">Condición</span>'+(PROG.off?'<span class="pill p-neutral">Sin cursada activa</span>':'<span class="pill p-success">Con cursada activa</span>')+'</div><div class="stat"><span class="k">Elegible para egresar</span><span class="pill p-neutral">Todavía no</span></div></div>';
+ var th='<tr><th class="stk">Materia</th><th><button data-f="yr" aria-label="Filtrar por Año">Año ▾</button></th><th><button data-f="st" aria-label="Filtrar por Estado">Estado ▾</button></th><th class="r">Intento</th><th class="r">Nota final</th><th class="r">Asist.</th>'+(hasAct?'<th class="act"><span class="sr">Acciones</span></th>':'')+'</tr>';
+ var body=rows.map(function(r){
+  var a=hasAct?'<td class="act">'+(isOpenSt(r.s)?kebabBtn('Acciones de '+r.n+' · Com. '+r.c,r.id):'')+'</td>':'';
+  var main='<tr class="row" data-row="'+r.id+'" tabindex="0" aria-expanded="'+!!open[r.id]+'"><td class="stk"><b style="font-size:13px;display:block;line-height:1.2">'+r.n+'</b><span class="faint">Com. '+r.c+'</span></td><td class="faint">'+r.yr+'</td><td id="st'+r.id+'" tabindex="-1">'+pill(r.s)+'</td><td class="r">'+r.at+'</td><td class="r"><b>'+r.nf+'</b></td><td class="r">'+r.as+'</td>'+a+'</tr>';
+  var d=open[r.id]?'<tr><td class="det" colspan="'+(hasAct?7:6)+'"><div class="detbox"><span>'+r.sch+'</span><span>'+r.doc+'</span><button class="btn sm" style="width:max-content">Ver notas →</button><span class="faint">Faltas: 1 sin justificar · 1 justificada</span></div></td></tr>':'';
+  return main+d}).join('');
+ return head+stats+'<h3 style="font-size:15px;margin:6px 0">Cursadas</h3><div class="tw"><table><thead>'+th+'</thead><tbody>'+body+'</tbody></table></div>'
+}
+function renderCourse(){
+ var hasAct=!COURSE.off&&COURSE.mods.some(function(m){return isOpenSt(m.s)});
+ var head='<div class="head"><div><h2 style="font-size:18px">'+COURSE.name+(COURSE.off?' <span class="pill p-neutral">Baja · '+TODAY+'</span>':'')+'</h2></div>'+(canTop()&&!COURSE.off?kebabBtn('Acciones del curso','course'):'')+'</div>';
+ var stats='<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><span class="k">Módulos pendientes</span><b>'+COURSE.mods.filter(function(m){return isOpenSt(m.s)}).length+'</b></div><div class="stat"><span class="k">Elegible para completar</span><span class="pill p-neutral">Todavía no</span></div></div>';
+ var li=COURSE.mods.map(function(m){return '<tr><td><b style="font-size:13px">'+m.n+'</b></td><td id="st'+m.id+'" tabindex="-1">'+pill(m.s)+'</td>'+(hasAct?'<td class="act">'+(isOpenSt(m.s)?kebabBtn('Acciones de '+m.n,m.id):'')+'</td>':'')+'</tr>'}).join('');
+ return head+stats+'<h3 style="font-size:15px;margin:6px 0">Módulos</h3><div class="tw"><table style="min-width:420px"><thead><tr><th>Módulo</th><th>Estado</th>'+(hasAct?'<th class="act"><span class="sr">Acciones</span></th>':'')+'</tr></thead><tbody>'+li+'</tbody></table></div>'
+}
+
+function openMenu(btn,items){
+ var m=$('#menu');m.innerHTML=items.map(function(i,ix){return '<button role="menuitem" data-ix="'+ix+'"'+(i.dis?' disabled':'')+(i.dng?' class="dng"':'')+'>'+i.t+(i.sub?'<small>'+i.sub+'</small>':'')+'</button>'}).join('');
+ m.hidden=false;var r=btn.getBoundingClientRect();
+ m.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-m.offsetHeight-8))+'px';
+ m.style.left=Math.max(8,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-8))+'px';
+ m._items=items;m.querySelector('button').focus()}
+
+document.addEventListener('click',function(e){
+ var m=$('#menu'),fm=$('#fmenu');
+ var k=e.target.closest('.kebab');
+ if(k){e.stopPropagation();fm.hidden=true;
+  var id=k.dataset.id;
+  if(id==='prog'){openMenu(k,[{t:'Dar de baja de la carrera',dng:1,go:function(){openCar('prog')}}]);return}
+  if(id==='course'){openMenu(k,[{t:'Dar de baja del curso',dng:1,go:function(){openCar('course')}}]);return}
+  if(kind==='course'){var mo=COURSE.mods.filter(function(x){return x.id==id})[0];openMenu(k,[{t:'Dar de baja del módulo',dng:1,go:function(){openMat(mo,true)}}]);return}
+  var r=SUBJ.filter(function(x){return x.id==id})[0];
+  var cam=r.s==='WAITLISTED'?{t:'Cambiar de comisión',sub:'No disponible: está en lista de espera',dis:1}:(!r.opts.length?{t:'Cambiar de comisión',sub:'No disponible: la materia no tiene otra comisión',dis:1}:{t:'Cambiar de comisión',go:function(){openCam(r)}});
+  openMenu(k,[cam,{t:'Dar de baja de la materia',sub:r.n+' · Com. '+r.c,dng:1,go:function(){openMat(r,false)}}]);return}
+ var it=e.target.closest('#menu button');
+ if(it){if(!it.disabled){var f=m._items[it.dataset.ix].go;m.hidden=true;f()}return}
+ m.hidden=true;
+ var fb=e.target.closest('[data-f]');
+ if(fb){fm.hidden=true;var key=fb.dataset.f;var vals=key==='st'?['IN_PROGRESS','WAITLISTED','WITHDRAWN']:['1.º año · 1.er cuat.','1.º año · 2.º cuat.','2.º año · 1.er cuat.'];
+  fm.innerHTML=vals.map(function(v){return '<label><input type="checkbox" data-v="'+v+'" '+(!filters[key]||filters[key].indexOf(v)>-1?'checked':'')+'>'+(key==='st'?SLBL[v][0]:v)+'</label>'}).join('');
+  fm._key=key;var r2=fb.getBoundingClientRect();fm.style.top=(r2.bottom+scrollY+4)+'px';fm.style.left=Math.max(8,r2.left+scrollX)+'px';fm.hidden=false;return}
+ if(e.target.closest('#fmenu'))return;
+ fm.hidden=true;
+ var rw=e.target.closest('[data-row]');
+ if(rw&&!e.target.closest('button')){var i=rw.dataset.row;open[i]=!open[i];render();return}
+ if(e.target.matches('[data-close]')||e.target.id==='cBack'&&$('#st2').hidden)closeAll()});
+$('#fmenu').addEventListener('change',function(e){var key=this._key;var vs=[].slice.call(this.querySelectorAll('input:checked')).map(function(x){return x.dataset.v});filters[key]=vs.length===this.querySelectorAll('input').length?null:vs;render()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();$('#menu').hidden=true;$('#fmenu').hidden=true}
+ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.row){open[e.target.dataset.row]=!open[e.target.dataset.row];render()}});
+function closeAll(){document.querySelectorAll('.ov').forEach(function(o){o.classList.remove('on')})}
+function toast(t,bad){var x=$('#toast');x.textContent=t;x.className='toast on'+(bad?' bad':'');setTimeout(function(){x.classList.remove('on')},4200)}
+function after(id,msg){render();var c=$('#st'+id);if(c)c.focus();$('#live').textContent=msg}
+function staleFlow(){closeAll();toast('Esta cursada ya fue dada de baja. Actualizamos el legajo.',true);render()}
+
+var MSTATE=null;
+function openMat(r,isMod){
+ MSTATE={r:r,isMod:isMod};var wl=r.s==='WAITLISTED';
+ var what=isMod?'del módulo':'de la materia';
+ $('#tMat').textContent='Dar de baja '+what+' '+(isMod?r.n:r.n+' · Com. '+r.c);
+ $('#okMat').textContent='Dar de baja '+what;
+ var eff=wl?[['Lugar','Está en lista de espera: no ocupa cupo ni tiene asistencia, así que no cambia nada para los demás.'],['Historial','Queda registrado el pedido y la baja con tu nombre, la fecha y el motivo.'],['Avisos','Se avisa a Valentina y a la docente.']]
+  :[['Asistencia y notas','Quedan en el historial y dejan de contar.'],['Cupo','Se libera el lugar y pasa el primero de la lista de espera, si hay.'],['Cuotas','Una baja suelta de materia no cambia las cuotas.'],['Avisos','Se avisa a Valentina y a la docente.'],['Historial','Queda registrado con tu nombre, la fecha y el motivo.']];
+ $('#effMat').innerHTML=eff.map(function(x){return '<li><i>'+x[0]+'</i><span>'+x[1]+'</span></li>'}).join('');
+ $('#reasonMat').innerHTML=reasonField('mMat');bindReason('mMat',function(){$('#okMat').disabled=!reasonOk('mMat')});
+ $('#okMat').disabled=true;$('#errMat').textContent='';$('#ovMat').classList.add('on');$('#mMat').focus()}
+$('#okMat').onclick=function(){
+ var r=MSTATE.r;if($('#sim').value==='stale'){staleFlow();return}
+ r.s='WITHDRAWN';closeAll();toast('Baja registrada. Se avisó a Valentina y a la docente.');after(r.id,'Estado actualizado: dada de baja')};
+
+var CSTATE=null;
+function openCar(w){
+ CSTATE=w;var isP=w==='prog',name=isP?PROG.name:COURSE.name;
+ $('#tCar').textContent='Dar de baja '+(isP?'de la carrera':'del curso');
+ $('#subCar').textContent='Se cierra la inscripción a '+name+'. No se puede deshacer.';
+ var openRows=isP?SUBJ.filter(function(r){return isOpenSt(r.s)}):COURSE.mods.filter(function(m){return isOpenSt(m.s)});
+ $('#casc').textContent='También se dan de baja estas '+openRows.length+' '+(isP?'cursadas abiertas':'inscripciones a módulos')+': '+openRows.map(function(r){return r.n+(r.c?' · '+r.c:'')}).join(', ')+'.';
+ $('#effCar').innerHTML=[['Cuotas','La baja se registra en Facturación con la fecha que elijas; Facturación ajusta las cuotas según sus reglas.'],['Deuda','Si queda deuda vencida, Valentina recibe un resumen mensual durante los meses configurados en Facturación.'],['Cupos','Se liberan los lugares y avanzan las listas de espera.'],['Historial','Notas y asistencia quedan. Queda registrado con tu nombre, la fecha y el motivo.']].map(function(x){return '<li><i>'+x[0]+'</i><span>'+x[1]+'</span></li>'}).join('');
+ $('#lblCar').innerHTML='Para confirmar, escribí el nombre: <b>'+name+'</b>';
+ $('#okCar').textContent='Dar de baja '+(isP?'de la carrera':'del curso');
+ $('#reasonCar').innerHTML=reasonField('mCar');bindReason('mCar',gateCar);
+ $('#tCarTxt').value='';$('#dCar').value='2026-11-13';$('#errDate').textContent='';$('#okCar').disabled=true;$('#ovCar').classList.add('on');$('#mCar').focus()}
+function gateCar(){var name=CSTATE==='prog'?PROG.name:COURSE.name;$('#okCar').disabled=!(reasonOk('mCar')&&norm($('#tCarTxt').value)===norm(name))}
+$('#tCarTxt').addEventListener('input',gateCar);
+$('#okCar').onclick=function(){
+ var d=$('#dCar').value;if(d>'2026-11-13'||d<'2026-10-01'){$('#errDate').textContent='La fecha de baja tiene que estar entre el 01/10/2026 y hoy, y no ser anterior a la inscripción.';return}
+ if($('#sim').value==='stale'){staleFlow();return}
+ if(CSTATE==='prog'){PROG.off=true;SUBJ.forEach(function(r){if(isOpenSt(r.s))r.s='WITHDRAWN'})}else{COURSE.off=true;COURSE.mods.forEach(function(m){if(isOpenSt(m.s))m.s='WITHDRAWN'})}
+ closeAll();toast('Baja registrada. Se informó a Facturación.');render();$('#live').textContent='Inscripción dada de baja'};
+
+function optHtml(o,i,dis){return '<div class="opt" role="radio" tabindex="'+(dis?-1:0)+'" aria-checked="false" '+(dis?'aria-disabled="true"':'')+' data-i="'+i+'"><span class="rd"></span><span><b>Comisión '+o.k+'</b><small>'+o.h+'</small>'+(dis?'<span class="why">'+o.why+'</span>':'')+'</span><span class="faint">'+(o.cap==='—'?'':'Cupo '+o.cap)+'</span></div>'}
+function openCam(r){
+ cur=r;pick=null;$('#tCam').textContent='Cambiar de comisión · '+r.n;
+ $('#st1').hidden=false;$('#st2').hidden=true;$('#s1').className='c on';$('#s1').textContent='1';$('#s2').className='c';
+ $('#curCom').innerHTML='Hoy cursa en la <b>Com. '+r.c+'</b> ('+r.sch+'). Elegí la comisión destino de este cuatrimestre.';
+ var av=r.opts.filter(function(o){return o.ok}),un=r.opts.filter(function(o){return !o.ok});
+ $('#opts').innerHTML=av.map(function(o){return optHtml(o,r.opts.indexOf(o),false)}).join('');
+ $('#nd').hidden=!un.length;$('#ndS').textContent='Ver '+un.length+' '+(un.length===1?'comisión no disponible':'comisiones no disponibles');
+ $('#ndL').innerHTML=un.map(function(o){return optHtml(o,r.opts.indexOf(o),true)}).join('');
+ $('#cNext').textContent='Continuar';$('#cNext').disabled=true;$('#cBack').textContent='Cancelar';$('#errCam').textContent='';
+ $('#ovCam').classList.add('on')}
+$('#opts').addEventListener('click',pickOpt);$('#opts').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();pickOpt(e)}});
+function pickOpt(e){var o=e.target.closest('.opt');if(!o)return;pick=cur.opts[o.dataset.i];document.querySelectorAll('#opts .opt').forEach(function(x){x.setAttribute('aria-checked',x===o)});$('#cNext').disabled=false}
+$('#cNext').onclick=function(){
+ if($('#st2').hidden){
+  $('#st1').hidden=true;$('#st2').hidden=false;$('#s1').className='c done';$('#s1').textContent='✓';$('#s2').className='c on';
+  $('#diffB').innerHTML=[['Comisión',cur.c,pick.k,'Cambia'],['Horario',cur.sch.split(' · ')[0],pick.h.split(' · ')[0],'Cambia'],['Docentes',cur.doc.replace(/Titular |Adjunto /g,''),pick.doc,'Cambia'],['Asistencia y notas','Quedan en esta comisión','Se cuentan desde la nueva','Cambia'],['Cuotas','Sin cambios','Sin cambios','—']].map(function(x){return '<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td></tr>'}).join('');
+  $('#reasonCam').innerHTML=reasonField('mCam');bindReason('mCam',function(){$('#cNext').disabled=!reasonOk('mCam')});
+  $('#cNext').textContent='Cambiar de comisión';$('#cNext').disabled=true;$('#cBack').textContent='Volver';return}
+ var sim=$('#sim').value;
+ if(sim==='stale'){staleFlow();return}
+ if(sim==='full'||pick.cap.split(' / ')[0]===pick.cap.split(' / ')[1]){$('#errCam').innerHTML='La comisión '+pick.k+' no tiene cupo. <button class="btn sm" id="again">Elegir otra comisión</button>';$('#again').onclick=function(){$('#cBack').click()};return}
+ if(pick.clash){$('#errCam').textContent='No se puede: el horario se superpone con '+pick.clash+'. Elegí otra comisión.';return}
+ cur.c=pick.k;cur.sch=pick.h;cur.doc='Titular '+pick.doc;closeAll();toast('Cambio registrado. Se avisó a Valentina y a las docentes.');after(cur.id,'Comisión actualizada a '+pick.k)};
+$('#cBack').onclick=function(){if(!$('#st2').hidden){$('#st1').hidden=false;$('#st2').hidden=true;$('#s1').className='c on';$('#s1').textContent='1';$('#s2').className='c';$('#cNext').textContent='Continuar';$('#cNext').disabled=!pick;$('#cBack').textContent='Cancelar';$('#errCam').textContent=''}};
+
+$('#enr').onchange=function(){kind=this.value;render()};
+$('#tabs').onclick=function(e){var b=e.target.closest('[data-tab]');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});$('#dp').hidden=b.dataset.tab!=='dp';$('#ac').hidden=b.dataset.tab!=='ac'};
+$('#btnAlumno').onclick=function(){toast('Abre el diálogo de baja del alumno que ya existe.')};
+$('#roleSeg').onclick=function(e){var b=e.target.closest('button');if(!b)return;ROLE=b.dataset.r;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#btnAlumno').style.display=ROLE==='Preceptor'?'none':'';render()};
+$('#themeSeg').onclick=function(e){var b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})};
+render();
+</script></body></html>

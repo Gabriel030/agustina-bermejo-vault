@@ -1,0 +1,214 @@
+---
+proyecto: agustina-bermejo-app
+tipo: tablero de control
+estado: generado el 2026-11-14 (inicial, relevado a mano contra PRs y código; luego lo mantiene on-merge.py)
+---
+
+# Tablero de control
+
+Copia para ver desde el celular: https://claude.ai/artifact/3xhSCzZG4dutetWaB8acxd (privada; se refresca a mano).
+
+Cálculo: paquetes hechos sobre paquetes totales de cada épica, marcados solo con PR mergeado o evidencia en el código de `origin/develop`. Los `estado:` de las notas están viejos y no se usaron. «sin verificar» = porcentaje armado con datos de la propia nota o por títulos de PR. Datos: `~/.claude/epica18/tablero.json`.
+
+## Épicas
+
+**Estados de actividad** (se recalculan en cada merge con `on-merge.py`): 🟢 activa = tuvo un PR mergeado en los últimos 3 días · ⏸ pausada = avance parcial y último PR hace más de 3 días · ❔ sin fecha = la épica no tiene PRs asociados para medirlo · ⏳ en cola = sin avance. **No significa que un agente la esté trabajando ahora mismo**: mide actividad reciente, no trabajo en curso. ✅ cumplida · 📝 anotada · ⛔ descartada.
+
+| Épica | Estado | % | Avance | Spec | Últimos PRs | Próximo paso | Bloqueos |
+|---|:---:|:---:|:---:|---|---|---|---|
+| [[Épica 29 - Salida a producción y operación real|Épica 29 - Salida a producción y operación real]] | 🟢 activa (último PR hace 1 d) | 44 % | `▓▓▓▓░░░░░░` | [[Épica 29 - Salida a producción y operación real]] | #895, #896, #897, #898, #899 | Staging (A3), D8 volumen, E3 facturación apagada, G3/G5 | A2 proveedor y dominio, C4 abogado, I1 correo real, J5 y D12: decisiones de Gabriel |
+| [[Épica 2 - Autoservicio del alumno|Épica 2 - Autoservicio del alumno]] | 🟢 activa (último PR hace 2 d) | 40 % | `▓▓▓▓░░░░░░` | [[Spec 7 - Modificación de comisión aprobada y Opciones del alumno]] | #901, #902, #903 (fuera de las 5 fases) | Spec 7B (Opciones) y spec del progreso curricular | Mockup aprobado de Opciones |
+| [[Épica 17 - Observabilidad|Épica 17 - Observabilidad]] | 🟢 activa (último PR hace 3 d) | 50 % | `▓▓▓▓▓░░░░░` | [[Épica 17 - Observabilidad]] | #872 | Fases 2, 3 y 6 (B3/B4 de la Épica 29 las retoman) | Proveedor/hosting sin definir |
+| [[Épica 23 - Certificado de alumno regular|Épica 23 - Certificado de alumno regular]] | 🟢 activa (último PR hace 3 d) | 71 % | `▓▓▓▓▓▓▓░░░` | [[Plan de implementación - Certificado de alumno regular]] | #857, #858, #859, #862, #863 | 23.3 y 23.5 | Decisiones abiertas sobre excepción por organismo |
+| [[Épica 7 - Autoservicio de alta (registro independiente)|Épica 7 - Autoservicio de alta (registro independiente)]] | ⏸ pausada (último PR hace 4 d) | 75 % (sin verificar) | `▓▓▓▓▓▓▓▓░░` | [[Épica 7 - Autoservicio de alta (registro independiente)]] | #841 | Confirmar el estado de la Fase 7.4 | — |
+| [[Épica 24 - Resiliencia, errores y seguridad|Épica 24 - Resiliencia, errores y seguridad]] | ⏸ pausada (último PR hace 4 d) | 62 % | `▓▓▓▓▓▓░░░░` | [[24-A Seguridad y pentest]] | #588, #589, #739, #803, #846 | Cerrar 24.4; pentest interno 24.6a | Pentest externo antes de la primera venta |
+| [[Épica 25 - Mejoras (rendimiento, robustez, experiencia, producto y PWA)|Épica 25 - Mejoras (rendimiento, robustez, experiencia, producto y PWA)]] | ⏸ pausada (último PR hace 4 d) | 21 % (sin verificar) | `▓▓░░░░░░░░` | [[25-A Rendimiento y robustez]] | #743, #745, #817, #821, #833 | 25.A1 (consultas e índices) y 25.B2/B4 (restricciones y tests de concurrencia); ver Épica 33 | Decisiones P1, P2, P6 de 25-A |
+| [[Épica 26 - Revisión visual y sistema de diseño|Épica 26 - Revisión visual y sistema de diseño]] | ⏸ pausada (último PR hace 4 d) | 32 % | `▓▓▓░░░░░░░` | [[26-B Migración de pantallas]] | #768, #772, #774, #775, #818 | 26-B P2 en adelante (migración por rol) | Spec 26-B sin aprobar |
+| [[Épica 10 - Gestión académica|Épica 10 - Gestión académica]] | ⏸ pausada (último PR hace 5 d) | 88 % | `▓▓▓▓▓▓▓▓▓░` | [[Fase 10.0 - Frontend, dashboard de gestión académica]] | #794, #800 | Fase 10.0 (dashboard); mockup del Inicio del Director es spec 14-nov | Mockup aprobado |
+| [[Épica 19 - Venta multi-instituto|Épica 19 - Venta multi-instituto]] | ⏸ pausada (último PR hace 10 d) | 55 % | `▓▓▓▓▓▓░░░░` | [[19 Multi-instituto y consola]] | #645, #651, #674, #687, #690 | E19-04/05/06 (billing OFF en catálogo, cohortes y enrollment) | E19-10 y E19-11 esperan decisiones |
+| [[Épica 21 - Certificados de egreso|Épica 21 - Certificados de egreso]] | ⏸ pausada (último PR hace 10 d) | 27 % | `▓▓▓░░░░░░░` | [[Plan de implementación - Certificados de egreso]] | #546, #561, #682 | Spec 3: listado y PDF /me, listado de staff | Mockup aprobado |
+| [[Épica 28 - Mejoras de flujos (implementación de hallazgos)|Épica 28 - Mejoras de flujos (implementación de hallazgos)]] | ⏸ pausada (último PR hace 10 d) | 73 % (sin verificar) | `▓▓▓▓▓▓▓░░░` | [[Cola de paquetes (5-nov)]] | #652, #660, #699, #707, #709 | P28-04, 09, 11, 12 y los paquetes de 28-B/28-C | Decisiones D-L4 abiertas |
+| [[Épica 22 - Transacciones en especialistas|Épica 22 - Transacciones en especialistas]] | ⏸ pausada (último PR hace 12 d) | 47 % | `▓▓▓▓▓░░░░░` | [[Plan de implementación - Transacciones en especialistas]] | #580, #582, #586, #591, #602 | 22.7 (autenticación y registro) | Sin valor visible: prioridad baja (8-nov) |
+| [[Épica 27 - Auditoría de pantallas (descubrimiento)|Épica 27 - Auditoría de pantallas (descubrimiento)]] | ⏸ pausada (último PR hace 12 d) | 78 % | `▓▓▓▓▓▓▓▓░░` | [[Épica 27 - Auditoría de pantallas (descubrimiento)]] | #560, #570, #573, #574, #579 | L8 y L9 cuando vuelva billing | Módulo de facturación apagado |
+| [[Épica 3 - Paneles operativos de staff|Épica 3 - Paneles operativos de staff]] | ❔ sin fecha de PR | 83 % (sin verificar) | `▓▓▓▓▓▓▓▓░░` | [[Fase 6 - Correcciones UI de facturación]] | — | Aprobar el mockup de la Fase 6 (módulo de facturación apagado: baja prioridad) | Aprobación de Gabriel |
+| [[Épica 5 - Integraciones institucionales nuevas|Épica 5 - Integraciones institucionales nuevas]] | ❔ sin fecha de PR | 75 % (sin verificar) | `▓▓▓▓▓▓▓▓░░` | [[Spec - Notificaciones por WhatsApp]] | — | 5.6 Novedades del alumno; WhatsApp depende de Comunicación masiva Fase 4/5 | WhatsApp: decisiones de negocio y cuenta de Meta |
+| [[Épica 18 - Arquitectura backend|Épica 18 - Arquitectura backend (incluye Motor de facturación v2)]] | ❔ sin fecha de PR | 81 % (sin verificar) | `▓▓▓▓▓▓▓▓░░` | [[Tablero de ejecución]] | — | Motor de facturación v2: 7 paquetes restantes (pausado); modularización Fase 3 | Capacidad a features (8-nov); facturación fuera del MVP |
+| [[Épica 20 - Factura electrónica AFIP|Épica 20 - Factura electrónica AFIP]] | ⏳ en cola | 0 % | `░░░░░░░░░░` | [[Plan de implementación - Factura electrónica AFIP]] | — | Retomar si se decide emitir facturas fiscales | Facturación apagada |
+| [[Épica 12 - Campañas de cobranza|Épica 12 - Campañas de cobranza]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 12 - Campañas de cobranza]] | — | Escribir spec con spec-writing; revisar si V2-18 la absorbe | Módulo de facturación apagado |
+| [[Épica 13 - Segmentación y campañas|Épica 13 - Segmentación y campañas]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Comunicación masiva - Plan de implementación]] | — | Responder las preguntas abiertas de Comunicación masiva | Decisiones de Gabriel |
+| [[Épica 14 - Equivalencias y reconocimiento de créditos|Épica 14 - Equivalencias y reconocimiento de créditos]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 14 - Equivalencias y reconocimiento de créditos]] | — | Spec | — |
+| [[Épica 15 - Analytics académico|Épica 15 - Analytics académico]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Spec - Analítica académica y de deserción]] | — | Definir regularidad/deserción | Definición de la spec |
+| [[Épica 16 - Features avanzadas diferidas|Épica 16 - Features avanzadas diferidas]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 16 - Features avanzadas diferidas]] | — | — | Diferida |
+| [[Épica 30 - CSP estricta de estilos|Épica 30 - CSP estricta de estilos]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 30 - CSP estricta de estilos]] | — | Después del primer despliegue | Riesgo residual aceptado |
+| [[Épica 31 - Segunda revisión de llamadas HTTP y tiempos por pantalla|Épica 31 - Segunda revisión de llamadas HTTP y tiempos por pantalla]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 31 - Segunda revisión de llamadas HTTP y tiempos por pantalla]] | — | Después del MVP | — |
+| [[Épica 32 - Complejidad algorítmica por pantalla (Big O)|Épica 32 - Complejidad algorítmica por pantalla (Big O)]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 32 - Complejidad algorítmica por pantalla (Big O)]] | — | Después del MVP | — |
+| [[Épica 33 - Base de datos: índices, consultas y paralelización|Épica 33 - Base de datos: índices, consultas y paralelización]] | 📝 anotada o especificada | 0 % | `░░░░░░░░░░` | [[Épica 33 - Base de datos: índices, consultas y paralelización]] | — | Después del MVP | — |
+| [[Épica 1 - Login y autenticación|Épica 1 - Login y autenticación]] | ✅ cumplida | 100 % | `▓▓▓▓▓▓▓▓▓▓` | [[Épica 1 - Login y autenticación]] | — | Ninguno | — |
+| [[Épica 4 - Oferta académica (aulas, horarios y ciclos)|Épica 4 - Oferta académica (aulas, horarios y ciclos)]] | ✅ cumplida | 100 % | `▓▓▓▓▓▓▓▓▓▓` | [[Épica 4 - Oferta académica (aulas, horarios y ciclos)]] | #524, #525, #526, #527 | Spec 5 (franjas horarias) y ABM de aulas, ambas en borrador | — |
+| [[Épica 6 - Infraestructura, Docker y CI|Épica 6 - Infraestructura, Docker y CI]] | ✅ cumplida | 100 % | `▓▓▓▓▓▓▓▓▓▓` | [[Épica 6 - Infraestructura, Docker y CI]] | #830, #834, #860, #873 | Ninguno (ver Épica 29) | — |
+| [[Épica 9 - Gestión de personas|Épica 9 - Gestión de personas]] | ✅ cumplida | 100 % | `▓▓▓▓▓▓▓▓▓▓` | [[Épica 9 - Gestión de personas]] | #845, #879 | Ninguno | — |
+| [[Épica 8 - Gestión financiera avanzada (precios, mora y dashboard del Director)|Épica 8 - Gestión financiera avanzada (precios, mora y dashboard del Director)]] | ⛔ descartada u obsoleta | — | `—` | [[Épica 8 - Gestión financiera avanzada (precios, mora y dashboard del Director)]] | — | — | — |
+
+### Evidencia por épica
+
+- **E1**: 4/4 fases (1 a 4) marcadas ✅ en Indice.md; login, Google OAuth, registro y recuperar contraseña existen en develop (el estado: diseñada de la nota está viejo)
+- **E2**: 2/5: Fase 1 y Fase 2 (asistencia, notas, mesas) ✅ en Indice.md; faltan Opciones del alumno (placeholder, spec 7B del 14-nov), Fase 3 backend progreso curricular y Fase 4 mapa curricular (sin spec; no hay pantalla en develop)
+- **E3**: 5/6: Fases 1 a 5 ✅ en Indice.md; falta la Fase 6 (correcciones UI de facturación, estado: propuesta sin aprobar). Sin verificar la Fase 3 contra PRs viejos; billing existe en el front
+- **E4**: 4/4 fases ✅ en Indice.md (PR #85); además turnos y disponibilidad de aula #524 a #527
+- **E5**: sin verificar: 6/8 sub-fases según Indice.md (5.0 a 5.5 implementadas; faltan 5.6 novedades del alumno y la Fase 2 WhatsApp); no se contrastó con PRs
+- **E6**: 2/2 fases: backend/Dockerfile, frontend/Dockerfile, docker-compose*.yml y .github/workflows/{ci,nightly-tests,security-nightly}.yml existen en origin/develop; el despliegue de producción lo cubre la Épica 29
+- **E7**: sin verificar la Fase 7.4: 3/4 (Fases 1 a 3 ✅ en Indice.md y estado: implementada en la nota); 7.4 catálogo mejorado y reuniones informativas no está en el Indice
+- **E8**: Obsoleta: la propia nota dice reemplazada por la Fase 6 del roadmap backend; su alcance vive en el Motor de facturación v2 (Épica 18)
+- **E9**: 5/5 fases ✅ en Indice.md; además reactivar alumno #845 y bajas del personal #879
+- **E10**: 7/8: Fases 10.1 a 10.7 ✅ en Indice.md; falta 10.0 dashboard de gestión académica (estado: listo para implementar, sin PR). Cierre de comisión y mesas salieron en releases 12 y 13 (#794, #800)
+- **E12**: Sin lista de paquetes ni spec; solo nota de alcance (10-sep). Los avisos de cobranza V2-18 (Épica 18) cubren parte del alcance y se cuentan allá
+- **E13**: Sin paquetes; estado a definir. La spec 14-nov Comunicación masiva (5 fases, borrador) cubre este alcance
+- **E14**: Sin spec; 3 fases del Indice.md en 📋; sin código
+- **E15**: Sin spec en la épica; spec 14-nov Analítica académica y de deserción en borrador; sin código
+- **E16**: Diferida a propósito (sin spec, sin fecha)
+- **E17**: 3/6: Fases 1 (Micrometer), 4 (Prometheus y Grafana local) y 5 (logs JSON) con estado implementado/cerrado en sus notas; faltan 2 Grafana Cloud, 3 dashboards y alertas, 6 Sentry (sin dependencia en pom.xml ni package.json). Alertas de caída ya salieron en E29 #872
+- **E18**: Sin verificar contra el código: 139/172 según el Tablero de ejecución (31-oct): Fase 1 12/12, Motor v2 104/111 (absorbe las fases V2-00 a V2-20; hay 168 PRs con V2-xx), Modularización 18/26, Calidad 5/18, Dominio rico 0/3, Programa y Curso 0/2. La Épica 22 se cuenta aparte (aquí excluida). Motor pausado por decisión del 8-nov
+- **E19**: 6/11 paquetes del spec 19: E19-01 #567, E19-02 #674, E19-03 #687, E19-07 #590, E19-08 #629 #638 #645, E19-09 #690; no hallados en código E19-04, E19-05, E19-06; E19-10 (corte) diferido; E19-11 (operación por instituto) bloqueado por Q-H
+- **E20**: 0/4 fases: no hay código fiscal/AFIP en develop; la Épica 29 §4 la deja afuera del primer despliegue (facturación apagada)
+- **E21**: 3/11 fases (21.1 emisión y PDF con QR #561; 21.2 verificación pública #682; 21.F1 página pública de verificación en el front); no hay en develop lote, revocación de egreso, Mis certificados, plantillas ni editor (21.3 a 21.6, F2 a F5). Spec 3 del 14-nov cubre el front pendiente
+- **E22**: 7/15 fases: 22.0 #428, 22.1 #431, 22.2 #569, 22.3 #580+#602, 22.4 #586, 22.5 #582, 22.6 #591; faltan 22.7 a 22.14 (varias escrituras, eventos, locks, cierre y descongelar R10); sin PR desde el 5-nov
+- **E23**: 5/7 fases: 23.1 regla #546/#851, 23.2 emisión y vigencia #659/#672/#839, 23.4 autoservicio y verificación #682/#850/#855, F1 staff #857, F2 alumno #855/#862; faltan 23.3 excepción por organismo (sin código) y 23.5 configuración y plantilla (la vigencia es solo una propiedad de aplicación)
+- **E24**: 5/8 fases (24.0 #477, 24.1 #479, 24.2 #481, 24.3 #484, 24.5 #588/#572 y circuit breakers #501/#502/#503/#564); 24.4 auditoría hecha y remediación parcial (SEC-1..4, SEC-P1 #739, SEC-P2 #803, SEC-P4 #846) sin cerrar; faltan 24.6 pentest y 24.7 regresión (G7 de la Épica 29)
+- **E25**: Sin verificar (mapeo por títulos de PR): 4/19 subpaquetes (A0 #568, B1 inventario, B3 idempotencia parcial #632/#640, E PWA/caché cifrado #817/#883); el resto de las mejoras de rendimiento sale por la Épica 29 F
+- **E26**: 6/19: 26-A P1 a P6 mergeados (#753 #756 #759 #761 #768 #772); 26-B P0 a P12 (migración de pantallas) sin PR propio; MeshBackground.jsx sigue en develop; solo REUSE-B/C (#774 #775 #818)
+- **E27**: 7/9 lotes auditados (L1 a L7; 55 archivos en Auditorías/); pendientes L8 y L9 (billing, pausado); fixes derivados ya mergeados (#550 #560 #570 #573 #574 #579)
+- **E28**: Sin verificar: 8/11 de la Cola de paquetes P28 (P28-01 #546, 02 #537, 03 #536, 05 #660, 06 #598, 07 #707/#709, 08 #642, 10 #845); el porcentaje es solo sobre esa cola, no sobre todo el backlog (28-A, 28-B, 28-C, L4, menú por rol); 28A-1/2/5/6a mergeados (#636 #598 #649 #652 #699 #548 #553)
+- **E29**: 30/71 paquetes: A1,A6 | B1,B2 | C1,C2,C3 | D0,D1,D2,D3,D4,D5,D7,D9,D10 | E1,E2,E4,E6,E11 | F1,F2,F3,F7 | G1,G2,G4 | H1,H2 (PRs #873 #872 #874 #876 #881 #884 #885 #887 #890 #894 #895 #896 #877 #878 #879 #897 #871 #875 #886 #892 #891 #899 #883). Faltan D6,D8,D11-D13, E3,E5,E7-E10, A2-A5, B3-B5, C4-C5, F4-F6, G3,G5-G8, H3-H5, I1-I3, J1-J7. La tabla de la nota trae estados viejos
+- **E30**: Anotada el 14-nov; sin lanzar
+- **E31**: Anotada el 14-nov; para después del MVP
+- **E32**: Anotada el 14-nov; para después del MVP
+- **E33**: Anotada el 14-nov; para después del MVP
+
+Épica 11 (ausentismo del docente): la carpeta no existe, solo figura en Indice.md como sin spec. Facturación V2-xx: contada dentro de la Épica 18, no se duplica en la 8 (descartada) ni en la 12.
+
+## Specs
+
+| Spec | Carpeta | Estado |
+|---|---|---|
+| [[00 Índice]] | Specs de implementación (5-nov) | revisada (documento de contexto) |
+| [[01 Decisiones (5-nov)]] | Specs de implementación (5-nov) | revisada (documento de contexto) |
+| [[02 Readiness (6-nov)]] | Specs de implementación (5-nov) | revisada (documento de contexto) |
+| [[04-09-10 Pendientes de oferta, personas y gestión académica]] | Specs de implementación (5-nov) | aprobada (implementación sin verificar) |
+| [[18 Modularización Fase 3 restante]] | Specs de implementación (5-nov) | aprobada (parcial, sin verificar) |
+| [[19 Multi-instituto y consola]] | Specs de implementación (5-nov) | aprobada (6/11 implementados) |
+| [[22 Transacciones en especialistas]] | Specs de implementación (5-nov) | aprobada (7/15 implementados) |
+| [[23-21 Certificados]] | Specs de implementación (5-nov) | aprobada (E23 5/7, E21 3/11 implementados) |
+| [[24-A Seguridad y pentest]] | Specs de implementación (5-nov) | aprobada (parcial) |
+| [[24-B Resiliencia y errores]] | Specs de implementación (5-nov) | aprobada (mayormente implementada: #547 #575 #749 #760) |
+| [[25-A Rendimiento y robustez]] | Specs de implementación (5-nov) | aprobada (parcial) |
+| [[25-B Experiencia, producto y PWA]] | Specs de implementación (5-nov) | borrador |
+| [[26-A Dirección B tokens y primitivos]] | Specs de implementación (5-nov) | implementada (#753 a #772) |
+| [[26-B Migración de pantallas]] | Specs de implementación (5-nov) | borrador (sin aprobar) |
+| [[27-A Lotes L4-L6]] | Specs de implementación (5-nov) | implementada (auditorías hechas) |
+| [[27-B Lotes L7-L9]] | Specs de implementación (5-nov) | revisada (L8 y L9 pendientes) |
+| [[28-A D-L2 académico]] | Specs de implementación (5-nov) | aprobada (parcial: #636 #598 #649 #548) |
+| [[28-B D-L3 personas y períodos]] | Specs de implementación (5-nov) | aprobada (parcial: #532 #534 #535) |
+| [[28-C Calendario, modalidad, configuración y notificaciones]] | Specs de implementación (5-nov) | borrador |
+| [[Importación inicial de datos del instituto - funcional]] | Specs de implementación (13-nov) | aprobada (en implementación; diseño aprobado el 14-nov) |
+| [[Importación inicial de datos del instituto - técnica]] | Specs de implementación (13-nov) | aprobada (en implementación: D1 a D5, D7, D9, D10) |
+| [[Importación inicial - guía de uso y formato de datos]] | Specs de implementación (13-nov) | revisada |
+| [[Asistencia por token o QR - funcional]] | Specs de implementación (14-nov) | borrador |
+| [[Asistencia por token o QR - técnica]] | Specs de implementación (14-nov) | borrador |
+| [[Comunicación masiva - Fase 1 - Puerto de canales y consentimiento]] | Specs de implementación (14-nov) | borrador |
+| [[Comunicación masiva - Fase 2 - Segmentos, plantillas y vista previa]] | Specs de implementación (14-nov) | borrador |
+| [[Comunicación masiva - Fase 3 - Envío por correo y registro]] | Specs de implementación (14-nov) | borrador |
+| [[Comunicación masiva - Fase 4 - WhatsApp manual por enlaces]] | Specs de implementación (14-nov) | borrador |
+| [[Comunicación masiva - Fase 5 - WhatsApp por API (futuro)]] | Specs de implementación (14-nov) | borrador (diferida) |
+| [[Comunicación masiva - Plan de implementación]] | Specs de implementación (14-nov) | borrador |
+| [[Comunicación masiva - spec funcional]] | Specs de implementación (14-nov) | borrador |
+| [[Gestión de lista de espera de vacantes - funcional]] | Specs de implementación (14-nov) | borrador (parcialmente implementada #880, sin verificar) |
+| [[Gestión de lista de espera de vacantes - técnica]] | Specs de implementación (14-nov) | borrador (parcialmente implementada #880, sin verificar) |
+| [[Spec - ABM de aulas con pantalla propia]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Analítica académica y de deserción]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Analítico oficial imprimible]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Calendario académico unificado del alumno]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Doble factor de autenticación (TOTP)]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Inicio del Director y del personal]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Mensajería docente-alumno]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Notificaciones push de la PWA]] | Specs de implementación (14-nov) | borrador |
+| [[Spec - Selector de idioma e internacionalización]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 1 - Recuperatorios del docente]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 2 - Cambio de comisión por el propio alumno]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 3 - Certificado de egreso con QR]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 4 - Pantallas de facturación pendientes (módulo apagado)]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 5 - Franjas horarias (turnos)]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 6 - Auditoría general (Director y plataforma)]] | Specs de implementación (14-nov) | borrador |
+| [[Spec 7 - Modificación de comisión aprobada y Opciones del alumno]] | Specs de implementación (14-nov) | borrador |
+| [[Specs de implementación (14-nov) - Resumen]] | Specs de implementación (14-nov) | borrador (índice) |
+
+La nota de cada spec de la carpeta 13-nov dice «borrador» en su frontmatter; el estado de arriba sale de la Épica 29 (diseño aprobado 14-nov) y de los PRs.
+
+## En vivo
+
+<!-- EN-VIVO:INICIO -->
+_Actualizado 14-11 22:55 por watch.py_
+
+### Máquina
+| Recurso | Valor |
+|---|---|
+| CPU (carga 1 / 5 min) | 22.44 / 28.86 sobre 8 núcleos (280%) |
+| Memoria disponible | 3.3 GB de 16.0 GB · presión normal · swap 5.5 GB |
+| maven | 0 procesos · 0.0% CPU · 0.0 GB |
+| tests java | 0 procesos · 0.0% CPU · 0.0 GB |
+| vitest | 0 procesos · 0.0% CPU · 0.0 GB |
+| vite | 0 procesos · 0.0% CPU · 0.0 GB |
+| java otros | 0 procesos · 0.0% CPU · 0.0 GB |
+| Mayores consumos de CPU | syspolicyd 176%, diskimagesiod 149%, trustd 61% |
+| Maven (slots) | 0 / 3 |
+| **Capacidad** | 🔴 no lanzar nada hasta que baje (carga 22.4 sobre 8 núcleos (280%)) |
+
+### Agentes
+_Sin agentes corriendo._
+<!-- EN-VIVO:FIN -->
+
+## Release
+
+- Último release a master: PR #962 (2026-11-17T19:42:41Z) — Release 23: develop → master (V249–V255)
+- PRs mergeados a develop desde ese corte: **5** (faltan 10 para la cadencia de 15)
+- Migraciones acumuladas desde el release: V256 (última en develop: V256)
+
+## Alertas
+
+_(vacía)_
+
+## Log de merges
+
+Épica `?` = el título no trae etiqueta (E29 D); revisar a mano.
+
+| PR | Fecha | Épica | Título |
+|---|---|:---:|---|
+| #973 | 2026-11-17 | E33 | (E33) Avance del plan sin N+1 ni búsquedas cuadráticas |
+| #967 | 2026-11-17 | E29 | (E29 D) Borrador de comunicación y congelado de destinatarios |
+| #952 | 2026-11-17 | E24 | (E24) Reverificación de hallazgos y validación de entrada |
+| #969 | 2026-11-17 | E31 | (E31) Línea base automatizada de llamadas HTTP por pantalla |
+| #966 | 2026-11-17 | E32 | (E32) Inventario de complejidad algorítmica del backend |
+| #961 | 2026-11-17 | E33 | (E33) Informe de índices usados, sin uso y faltantes |
+| #958 | 2026-11-17 | E33 | (E33) Sin N+1 en los endpoints más frecuentes |
+| #953 | 2026-11-17 | E33 | (E33) Línea base de consultas con seed de instituto grande |
+| #947 | 2026-11-17 | E29 | (E29 D) Lista de espera: promotor único y prioridad manual |
+| #948 | 2026-11-17 | E29 | (E29 D) Segmentos y vista previa de destinatarios |
+| #942 | 2026-11-17 | E29 | (E29 D) Listas de espera: consulta del personal |
+| #941 | 2026-11-17 | E29 | (E29 D) Cola de envíos masivos con cupo diario |
+| #944 | 2026-11-17 | E29 | (E29 D) Plantillas de mensaje con variables |
+| #945 | 2026-11-17 | ? | docs: DocsIndexTest no exige listar docs/cell/progress |
+| #943 | 2026-11-17 | E29 | (E29 D) Precarga por lote en el commit de importación |
+| #938 | 2026-11-17 | E29 | (E29 D) Gateway de correo Brevo |
+| #940 | 2026-11-17 | E29 | (E29 D) Precarga por lote en la validación de importación |
+| #939 | 2026-11-17 | E29 | (E29 D) Puerto de canales de envío y política de consentimiento |
+| #937 | 2026-11-17 | E29 | (E29 D) Consentimiento de contacto en Mi perfil y página de baja |
+| #927 | 2026-11-17 | E29 | (E29 D) Consentimiento de contacto y baja pública por enlace |
+| #926 | 2026-11-17 | E29 | (E29 D) Índice de import_row para validar importaciones a volumen |
+| #931 | 2026-11-17 | ? | docs(workflow): el merge lo hace el Líder Técnico |
+| #929 | 2026-11-17 | ? | docs(cell): coordinador pivot, respuesta obligatoria y merges del líder |
+| #924 | 2026-11-16 | ? | docs(cell): volver a usar sesiones en la nube (revierte #923) |
+| #923 | 2026-11-16 | ? | docs(cell): la célula corre solo en local |
+| #910 | 2026-11-16 | E29 | docs(legal): procedimiento de derechos de las personas (E29 C5) |
+| #917 | 2026-11-16 | ? | ci: los PRs de solo documentos reportan los checks requeridos |
+| #916 | 2026-11-16 | ? | docs(cell): gh sin GraphQL en sesiones de la nube |
+| #911 | 2026-11-16 | E29 | fix(frontend): facturación apagada bien reflejada en el alumno (E29 E3) |
+| #913 | 2026-11-16 | E29 | test(dataimport): volumen (10.000 personas / 200.000 cursadas) y red de seguridad de efectos colater |

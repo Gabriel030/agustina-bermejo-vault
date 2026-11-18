@@ -1,0 +1,210 @@
+<title>Nombres de regular e inasistencias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: encabezado, 2 tabs (Nombres decide, Pantallas muestra la evidencia), pantallas con Antes/Después. Dirección B (tokens-b.css). */
+:root{--bg:oklch(97.3% .003 265);--surface:oklch(100% 0 0);--head:oklch(96% .005 258);--border:oklch(92.1% .009 265);--ink:oklch(23.3% .024 274);--soft:oklch(44.8% .034 270);--faint:oklch(51.5% .033 270);--accent:oklch(50.2% .092 226);--accent-soft:oklch(94.8% .018 218);--on-accent:oklch(100% 0 0);--ok:oklch(40.8% .082 160);--ok-bg:oklch(95.2% .022 160);--warn:oklch(45.4% .1 68);--warn-bg:oklch(95.8% .038 85);--bad:oklch(49% .16 30);--bad-bg:oklch(93.9% .025 27);--neu:oklch(43.3% .032 271);--neu-bg:oklch(94.2% .007 261);--hover:oklch(96.5% .006 258);--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--soft:oklch(78.7% .023 272);--faint:oklch(67.1% .029 272);--accent:oklch(76.9% .104 218);--accent-soft:oklch(30% .037 222);--on-accent:oklch(19.2% .015 272);--ok:oklch(76.1% .135 157);--ok-bg:oklch(28.3% .045 154);--warn:oklch(79.4% .134 81);--warn-bg:oklch(29.1% .041 85);--bad:oklch(74% .126 28);--bad-bg:oklch(27% .046 27);--neu:oklch(78.7% .023 272);--neu-bg:oklch(28.6% .023 271);--hover:oklch(27% .023 270);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--soft:oklch(78.7% .023 272);--faint:oklch(67.1% .029 272);--accent:oklch(76.9% .104 218);--accent-soft:oklch(30% .037 222);--on-accent:oklch(19.2% .015 272);--ok:oklch(76.1% .135 157);--ok-bg:oklch(28.3% .045 154);--warn:oklch(79.4% .134 81);--warn-bg:oklch(29.1% .041 85);--bad:oklch(74% .126 28);--bad-bg:oklch(27% .046 27);--neu:oklch(78.7% .023 272);--neu-bg:oklch(28.6% .023 271);--hover:oklch(27% .023 270);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start}
+h1{font-size:22px;margin:0;text-wrap:balance}h2{font-size:17px;margin:0;text-wrap:balance}h3{font-size:12px;margin:0;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.sub{color:var(--soft);margin:4px 0 0;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:6px 12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;min-height:36px}
+.btn:hover{background:var(--hover)}.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{filter:brightness(.92)}
+:is(.btn,.tab,.chip,input,select,.theme):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.theme{font:inherit;color:var(--soft);background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:36px}
+.tabs{display:inline-flex;gap:2px;padding:3px;background:var(--neu-bg);border-radius:8px;align-self:flex-start}
+.tab{font:inherit;font-weight:600;color:var(--soft);background:none;border:0;border-radius:6px;padding:6px 16px;min-height:36px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.chip{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer}
+.chip:hover{background:var(--hover)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-acc{background:var(--accent-soft);color:var(--accent)}.p-neu{background:var(--neu-bg);color:var(--neu)}
+.tw{border:1px solid var(--border);border-radius:10px;overflow:auto;max-width:100%}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;background:var(--surface)}
+th{background:var(--head);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--neu-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.old{color:var(--faint);text-decoration:line-through}.faint{color:var(--faint)}.soft{color:var(--soft)}.fact{display:block;color:var(--faint);font-size:12px}
+.names td:first-child{min-width:170px}.names td{min-width:150px}.names td.def{min-width:230px}
+.group td{background:var(--head);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.cards{display:none;flex-direction:column;gap:8px}
+.nc{border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.nc b{font-size:15px}.nc dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:4px 8px}.nc dt{color:var(--soft);font-size:12px}.nc dd{margin:0;min-width:0}
+.sec{display:flex;flex-direction:column;gap:12px;scroll-margin-top:60px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--neu-bg);color:var(--neu)}
+.tag.new{background:var(--accent-soft);color:var(--accent)}
+.mock{border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg);min-width:0}
+.mock.after{border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;min-height:48px}
+.row .l{display:flex;flex-direction:column;min-width:0;flex:1 1 150px}.row .l b{font-weight:600}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:8px 12px;font-weight:600}
+.chg{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.chg li{display:grid;grid-template-columns:1fr 20px 1fr;gap:8px;align-items:baseline;border-bottom:1px solid var(--border);padding-bottom:6px}
+.chg li:last-child{border-bottom:0}.chg .a{color:var(--faint);text-decoration:line-through;overflow-wrap:anywhere}.chg .n{font-weight:600;overflow-wrap:anywhere}
+.check{display:flex;gap:10px;align-items:flex-start}.mark{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.mk-ok{background:var(--ok-bg);color:var(--ok)}.mk-warn{background:var(--warn-bg);color:var(--warn)}.mk-bad{background:var(--bad-bg);color:var(--bad)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.ctrl label{display:flex;gap:6px;align-items:center;min-height:36px}
+.n{text-align:right;font-variant-numeric:tabular-nums}.tab-n{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rule{border-left:3px solid var(--accent);padding:2px 12px;color:var(--soft)}
+[hidden]{display:none!important}
+@media (max-width:767px){h1{font-size:19px}.ba{grid-template-columns:1fr}.tw.names-t{display:none}.cards{display:flex}.btn,.chip,.tab{min-height:44px}.chg li{grid-template-columns:1fr}.chg li>span.ar{display:none}}
+</style>
+<div class="wrap">
+ <div class="top">
+  <div><h1>«Regular» e inasistencias: nombres propuestos</h1><p class="sub">Cada significado con su propio nombre en el código y en pantalla. Propuesta para que Gabriel la revise: nada de esto está aprobado.</p></div>
+  <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">Cambiar tema</button>
+ </div>
+ <div class="tabs" role="tablist" aria-label="Vistas"><button class="tab" role="tab" id="t-n" aria-selected="true" aria-controls="p-n">Nombres</button><button class="tab" role="tab" id="t-p" aria-selected="false" aria-controls="p-p" tabindex="-1">Pantallas</button></div>
+
+ <section id="p-n" role="tabpanel" aria-labelledby="t-n" class="card" style="display:flex;flex-direction:column;gap:12px">
+  <p class="rule">Regla: nunca «regular» solo. Siempre con su sustantivo: «Cursada regular» (de una materia) y «Alumno regular» (de la persona). Y «Libre» siempre con su causa: «Libre por inasistencias».</p>
+  <div class="tw names-t"><table class="names"><thead><tr><th>Significado</th><th>Hoy</th><th>Nombre en el código</th><th>Texto en pantalla</th><th>Definición</th></tr></thead><tbody id="nb"></tbody></table></div>
+  <div class="cards" id="nc"></div>
+  <p class="soft">El valor guardado <code>EnrollmentStatus.REGULAR</code> y los campos públicos actuales no se tocan en el primer paso: se agregan campos nuevos y los viejos quedan deprecados.</p>
+ </section>
+
+ <section id="p-p" role="tabpanel" aria-labelledby="t-p" hidden style="display:flex;flex-direction:column;gap:16px">
+  <div class="ctrl card" role="group" aria-label="Caso de ejemplo"><b>Caso de ejemplo</b>
+    <label><input type="checkbox" id="sw-bill" checked> Facturación encendida</label>
+    <label><input type="checkbox" id="sw-free"> Alumna con más inasistencias de las permitidas</label></div>
+  <div class="chips" role="group" aria-label="Ir a una pantalla" id="chips"></div>
+
+  <div class="card sec" id="s-carreras"><h2>Mis carreras (alumno)</h2>
+   <div class="ba">
+    <div class="pane"><span class="tag">Antes</span><div class="mock">
+      <div class="row"><div class="l"><b>Tecnicatura en Enfermería</b><span class="fact">Cohorte 2025 · 12 de 28 créditos</span></div><span class="pill p-ok"><span class="dot"></span>Inscripción activa</span></div>
+      <div class="row"><div class="l"><b>Acompañante Terapéutico</b><span class="fact">Cohorte 2024 · 20 de 24 créditos</span></div><span class="pill p-neu"><span class="dot"></span>Sin inscripción activa</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">Constancia de alumno regular</button></div></div></div>
+    <div class="pane"><span class="tag new">Después</span><div class="mock after">
+      <div class="soft" id="cond-line" aria-live="polite">Tu condición: <span class="pill p-ok"><span class="dot"></span>Alumno regular</span></div>
+      <div class="row"><div class="l"><b>Tecnicatura en Enfermería</b><span class="fact">Cohorte 2025 · 12 de 28 créditos</span></div><span class="pill p-acc"><span class="dot"></span>Con cursada activa</span></div>
+      <div class="row"><div class="l"><b>Acompañante Terapéutico</b><span class="fact">Cohorte 2024 · 20 de 24 créditos</span></div><span class="pill p-neu"><span class="dot"></span>Sin cursada activa</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button">Constancia de alumno regular</button></div></div></div>
+   </div>
+   <ul class="chg"><li><span class="a">Inscripción activa</span><span class="ar">→</span><span class="n">Con cursada activa</span></li><li><span class="a">Sin inscripción activa</span><span class="ar">→</span><span class="n">Sin cursada activa</span></li><li><span class="a">(no existía)</span><span class="ar">→</span><span class="n">«Alumno regular» una sola vez, arriba, con su motivo si no lo es</span></li></ul>
+  </div>
+
+  <div class="card sec" id="s-constancia"><h2>Constancia de alumno regular</h2>
+   
+   <div class="ba">
+    <div class="pane"><span class="tag">Antes</span><div class="mock">
+      <button class="btn" type="button" style="align-self:flex-start">Constancia de alumno regular</button>
+      <div class="err" role="status">No estás en condición de regular.</div>
+      <span class="fact">No dice qué condición falta.</span></div></div>
+    <div class="pane"><span class="tag new">Después</span><div class="mock after" id="cons"></div><span class="sr" id="cons-live" role="status"></span></div>
+   </div>
+   <ul class="chg"><li><span class="a">No estás en condición de regular.</span><span class="ar">→</span><span class="n">Lista de condiciones con la que falla, antes de pedirla</span></li><li><span class="a">STANDING_NOT_CONFIRMED (sin texto propio)</span><span class="ar">→</span><span class="n">«Pagos: a confirmar por Administración»</span></li></ul>
+  </div>
+
+  <div class="card sec" id="s-mesa"><h2>Inscripción a mesa de examen (alumno)</h2>
+   <div class="ba">
+    <div class="pane"><span class="tag">Antes</span><div class="mock">
+      <div class="row"><div class="l"><b>Anatomía y Fisiología I</b></div><span class="pill p-warn"><span class="dot"></span>Regular · falta final</span></div>
+      <div class="row"><div class="l"><b>Farmacología</b></div><span class="pill p-warn"><span class="dot"></span>Regular · falta final</span></div>
+      <div class="err">Superaste el máximo de inasistencias: justificalas para poder inscribirte al final.</div>
+      <span class="fact">El aviso aparece recién al tocar Inscribirme.</span></div></div>
+    <div class="pane"><span class="tag new">Después</span><div class="mock after">
+      <div class="row"><div class="l"><b>Anatomía y Fisiología I</b><span class="fact">Cursada aprobada el 12/07</span></div><span class="pill p-ok"><span class="dot"></span>Cursada regular</span><button class="btn pri" type="button">Inscribirme al final</button></div>
+      <div class="row"><div class="l"><b>Farmacología</b><span class="fact">8 inasistencias · 26,7 % de 25 % permitido</span></div><span class="pill p-bad"><span class="dot"></span>Libre por inasistencias</span><button class="btn" type="button" disabled>Inscribirme al final</button></div>
+      <span class="fact">El motivo se ve antes de intentar. «Puede rendir» es el botón activo, no una pill.</span></div></div>
+   </div>
+   <ul class="chg"><li><span class="a">Regular · falta final</span><span class="ar">→</span><span class="n">Cursada regular</span></li><li><span class="a">(error al inscribir)</span><span class="ar">→</span><span class="n">Libre por inasistencias, visible en la fila</span></li><li><span class="a">quedes Regular</span><span class="ar">→</span><span class="n">quedes con cursada regular</span></li></ul>
+  </div>
+
+  <div class="card sec" id="s-cierre"><h2>Planilla de cierre de comisión</h2>
+   <div class="ba">
+    <div class="pane"><span class="tag">Antes</span><div class="tw"><table><thead><tr><th>Alumno</th><th>Resultado</th><th class="n">Asistencia</th><th>Correlativa</th></tr></thead><tbody>
+      <tr><td>Suárez, Valentina</td><td><span class="pill p-acc"><span class="dot"></span>Va a final</span></td><td class="n">88 %</td><td>Regular</td></tr>
+      <tr><td>Ledesma, Martín</td><td><span class="pill p-bad"><span class="dot"></span>Libre</span></td><td class="n">73 %</td><td>Aprobada</td></tr>
+      <tr><td>Arce, Natalia</td><td><span class="pill p-ok"><span class="dot"></span>Promociona</span></td><td class="n">96 %</td><td>Aprobada</td></tr></tbody></table></div>
+      <span class="fact">Requisito de correlativa: «regular o aprobada».</span></div>
+    <div class="pane"><span class="tag new">Después</span><div class="tw"><table><thead><tr><th>Alumno</th><th>Resultado</th><th class="n">Inasistencias</th><th>Correlativa</th></tr></thead><tbody>
+      <tr><td>Suárez, Valentina</td><td><span class="pill p-acc"><span class="dot"></span>Va a final</span></td><td class="n">3 de 6 permitidas · 12,0 %</td><td>Cursada regular</td></tr>
+      <tr><td>Ledesma, Martín</td><td><span class="pill p-bad"><span class="dot"></span>Libre por inasistencias</span></td><td class="n">7 de 6 permitidas · 28,0 %</td><td>Aprobada</td></tr>
+      <tr><td>Arce, Natalia</td><td><span class="pill p-ok"><span class="dot"></span>Promociona</span></td><td class="n">1 de 6 permitidas · 4,0 %</td><td>Aprobada</td></tr></tbody></table></div>
+      <span class="fact">Requisito de correlativa: «cursada regular o aprobada».</span></div>
+   </div>
+   <ul class="chg"><li><span class="a">Libre</span><span class="ar">→</span><span class="n">Libre por inasistencias</span></li><li><span class="a">Regular (correlativa)</span><span class="ar">→</span><span class="n">Cursada regular</span></li><li><span class="a">regular o aprobada</span><span class="ar">→</span><span class="n">cursada regular o aprobada</span></li><li><span class="a">Asistencia 88 %</span><span class="ar">→</span><span class="n">Inasistencias 3 de 6 permitidas · 12,0 % (el mismo dato que decide)</span></li></ul>
+  </div>
+
+  <div class="card sec" id="s-docente"><h2>Lista de alumnos del docente</h2>
+   <div class="ba">
+    <div class="pane"><span class="tag">Antes</span><div class="tw"><table><thead><tr><th>Alumno</th><th>Faltas</th><th>Riesgo</th></tr></thead><tbody>
+      <tr><td>Quiroga, Lucía</td><td>2 de 4 faltas permitidas</td><td class="faint">—</td></tr>
+      <tr><td>Molina, Sergio</td><td>3 de 4 faltas permitidas</td><td><span class="pill p-warn"><span class="dot"></span>Queda 1 falta</span></td></tr>
+      <tr><td>Giménez, Valeria</td><td>5 de 4 faltas permitidas</td><td><span class="pill p-bad"><span class="dot"></span>Superó el máximo</span></td></tr></tbody></table></div>
+      <span class="fact">Tarjeta «Faltas acumuladas». Nota: «El final solo se carga a alumnos regulares.»</span></div>
+    <div class="pane"><span class="tag new">Después</span><div class="tw"><table><thead><tr><th>Alumno</th><th>Inasistencias</th><th>Estado</th></tr></thead><tbody>
+      <tr><td>Quiroga, Lucía</td><td>2 de 4 permitidas · 12,5 %</td><td class="faint">—</td></tr>
+      <tr><td>Molina, Sergio</td><td>3 de 4 permitidas · 18,8 %</td><td><span class="pill p-warn"><span class="dot"></span>Queda 1 permitida</span></td></tr>
+      <tr><td>Giménez, Valeria</td><td>5 de 4 permitidas · 31,3 %</td><td><span class="pill p-bad"><span class="dot"></span>Libre por inasistencias</span></td></tr></tbody></table></div>
+      <span class="fact">Tarjeta «Inasistencias acumuladas». Nota: «El final solo se carga a alumnos con cursada regular.»</span></div>
+   </div>
+   <ul class="chg"><li><span class="a">Faltas / faltas permitidas</span><span class="ar">→</span><span class="n">Inasistencias / permitidas</span></li><li><span class="a">Superó el máximo</span><span class="ar">→</span><span class="n">Libre por inasistencias</span></li><li><span class="a">Queda 1 falta</span><span class="ar">→</span><span class="n">Queda 1 permitida</span></li><li><span class="a">alumnos regulares</span><span class="ar">→</span><span class="n">alumnos con cursada regular</span></li><li><span class="a">Regular (planilla de notas)</span><span class="ar">→</span><span class="n">Cursada regular</span></li></ul>
+  </div>
+
+  <div class="card sec" id="s-staff"><h2>Staff: ficha del alumno, lista por comisión y avisos</h2>
+   <div class="ba">
+    <div class="pane"><span class="tag">Antes</span><div class="mock">
+      <div class="row"><div class="l"><span class="fact">Condición</span></div><span class="pill p-ok"><span class="dot"></span>Alumno regular</span></div>
+      <span class="fact">Sale «Alumno regular» con solo tener una materia en curso, aunque esté libre.</span>
+      <div class="tw"><table><thead><tr><th>Alumno</th><th class="n">Ausencias</th><th class="n">Asistencia</th></tr></thead><tbody>
+       <tr><td>Giménez, Valeria<br><span class="pill p-bad"><span class="dot"></span>En riesgo</span></td><td class="n">5</td><td class="n">74 %</td></tr></tbody></table></div>
+      <span class="fact">Avisos: «¿Desde cuántas inasistencias?» no cuenta las que tienen justificación pendiente.</span></div></div>
+    <div class="pane"><span class="tag new">Después</span><div class="mock after">
+      <div class="row"><div class="l"><span class="fact">Cursada</span></div><span class="pill p-acc"><span class="dot"></span>Con cursada activa</span></div>
+      <div class="row"><div class="l"><span class="fact">Alumno regular</span><span class="fact">Asistencia: no. Pagos: a confirmar.</span></div><span class="pill p-warn"><span class="dot"></span>No regular</span></div>
+      <div class="tw"><table><thead><tr><th>Alumno</th><th class="n">Inasistencias</th><th class="n">% inasistencia</th></tr></thead><tbody>
+       <tr><td>Giménez, Valeria<br><span class="pill p-bad"><span class="dot"></span>Libre por inasistencias</span></td><td class="n">5 de 4 permitidas (1 por justificar)</td><td class="n">26,3 % de 25 %</td></tr></tbody></table></div>
+      <span class="fact">Avisos: mismo conteo que la planilla y el libre.</span></div></div>
+   </div>
+   <ul class="chg"><li><span class="a">Condición: Alumno regular / No regular (por cursada activa)</span><span class="ar">→</span><span class="n">Dos datos separados: «Con cursada activa» y «Alumno regular»</span></li><li><span class="a">En riesgo (es en realidad libre)</span><span class="ar">→</span><span class="n">Libre por inasistencias</span></li><li><span class="a">Ausencias / Faltas</span><span class="ar">→</span><span class="n">Inasistencias</span></li><li><span class="a">25 % (redondeado, decide con decimales)</span><span class="ar">→</span><span class="n">26,3 % de 25 %</span></li></ul>
+  </div>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const N=[
+['g','Regular: cuatro significados'],
+['Cursada regular','<code>EnrollmentStatus.REGULAR</code>, <code>isRegular()</code>','Valor guardado <code>REGULAR</code> sin cambios. Métodos <code>hasRegularCoursework()</code>, <code>CourseworkNotRegularException</code>','Cursada regular','Aprobó la cursada de la materia.'],
+['Cursada activa','<code>ProgramProgressView.regular</code>, campo público <code>esRegular</code>','<code>hasActiveCoursework</code> (campo nuevo; <code>esRegular</code> deprecado)','Con cursada activa / Sin cursada activa','Tiene al menos una materia cursándose ahora.'],
+['Alumno regular','<code>RegularityRule</code>, <code>RegularityVerdict.regular</code>, <code>RegularStandingGate</code>','<code>InstitutionalRegularityRule</code>, <code>institutionallyRegular</code>','Alumno regular / No regular','Carrera activa, cursada activa, asistencia al día y pagos al día.'],
+['Habilitación para el final','chequeos sueltos en <code>ExamBoardRegistrationManager</code>','<code>FinalExamEligibility</code> (un solo evaluador, motivo por regla)','Botón «Inscribirme al final» activo, o «Libre por inasistencias»','Cursada regular y sin pasar el máximo de inasistencias.'],
+['g','Inasistencias: tres conteos'],
+['Inasistencia que cuenta','<code>ABSENT</code> + <code>JUSTIFICATION_PENDING</code> (libre, riesgo, planilla)','<code>countableAbsences</code>, único lector <code>AttendanceStandingReader</code>','Inasistencias','Clase en que no estuvo y la falta no está justificada; decide el libre.'],
+['Inasistencia por justificar','solo <code>ABSENT</code> (segmento de avisos)','<code>pendingJustificationAbsences</code> (dato de detalle, ya no regla)','(1 por justificar)','Parte de las que cuentan, con justificación en revisión.'],
+['Porcentaje de inasistencia','redondeo a 0 decimales en el export; decide con 6','<code>absencePercent</code> exacto; una sola función de formato','26,7 % de 25 %','Inasistencias que cuentan ÷ clases dictadas, con el máximo al lado.'],
+['g','Estado derivado'],
+['Libre por inasistencias','<code>libre</code>, <code>atRisk</code>, «En riesgo», «Superó el máximo»','<code>exceedsAbsenceLimit</code> (resultado <code>FREE</code> del cierre sin cambios)','Libre por inasistencias','Superó el máximo de inasistencias de la comisión.']];
+$('nb').innerHTML=N.map(r=>r[0]==='g'?`<tr class="group"><td colspan="5">${r[1]}</td></tr>`:`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="def">${r[4]}</td></tr>`).join('');
+let ch='';N.filter(r=>r[0]!=='g').forEach(r=>{ch+=`<div class="nc"><b>${r[0]}</b><dl><dt>Hoy</dt><dd>${r[1]}</dd><dt>Código</dt><dd>${r[2]}</dd><dt>Pantalla</dt><dd>${r[3]}</dd><dt>Definición</dt><dd>${r[4]}</dd></dl></div>`});$('nc').innerHTML=ch;
+const SEC=[['s-carreras','Mis carreras'],['s-constancia','Constancia'],['s-mesa','Mesa de examen'],['s-cierre','Planilla de cierre'],['s-docente','Docente'],['s-staff','Staff']];
+$('chips').innerHTML=SEC.map(s=>`<button class="chip" type="button" data-s="${s[0]}">${s[1]}</button>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>$(b.dataset.s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}));
+function tab(w){const n=w==='n';$('p-n').hidden=!n;$('p-p').hidden=n;$('t-n').setAttribute('aria-selected',n);$('t-p').setAttribute('aria-selected',!n);$('t-n').tabIndex=n?0:-1;$('t-p').tabIndex=n?-1:0}
+$('t-n').onclick=()=>tab('n');$('t-p').onclick=()=>tab('p');
+document.querySelector('.tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=$('t-n').getAttribute('aria-selected')==='true';tab(n?'p':'n');(n?$('t-p'):$('t-n')).focus()}};
+function cons(){const bill=$('sw-bill').checked,free=$('sw-free').checked;
+ const row=(k,t,d)=>`<div class="check"><span class="mark mk-${k}" aria-hidden="true">${k==='ok'?'✓':k==='bad'?'✕':'!'}</span><div><b>${t}</b><span class="fact">${d}</span></div></div>`;
+ const pay=bill?row('ok','Pagos al día','Verificado por facturación'):row('warn','Pagos al día','A confirmar por Administración al emitir');
+ const regular=!free;
+ $('cons-live').textContent=free?'No regular':(bill?'Alumno regular':'Alumno regular, pagos a confirmar');$('cons').innerHTML=`<div><span class="pill ${regular?(bill?'p-ok':'p-warn'):'p-warn'}"><span class="dot"></span>${regular?(bill?'Alumno regular':'Alumno regular, pagos a confirmar'):'No regular'}</span></div>`+
+ row('ok','Carrera activa','Tecnicatura en Enfermería')+row('ok','Con cursada activa','2 materias')+
+ (free?row('bad','Asistencia al día','Libre por inasistencias en Farmacología: 26,7 % de 25 %'):row('ok','Asistencia al día','Máximo de 25 %, tenés 12,0 %'))+pay+
+ `<button class="btn pri" type="button" style="align-self:flex-start" ${free?'disabled':''}>Pedir constancia</button>`+(free?'<span class="fact">Justificá tus inasistencias para volver a pedirla.</span>':'');
+ const c=$('cond-line');if(c)c.innerHTML='Tu condición: '+(regular?'<span class="pill p-ok"><span class="dot"></span>Alumno regular</span>':'<span class="pill p-warn"><span class="dot"></span>No regular</span> Superaste el máximo de inasistencias en Farmacología.');}
+$('sw-bill').onchange=cons;$('sw-free').onchange=cons;cons();
+$('theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;d.dataset.theme=dark?'light':'dark';$('theme').textContent=dark?'Tema: claro':'Tema: oscuro'};
+</script>

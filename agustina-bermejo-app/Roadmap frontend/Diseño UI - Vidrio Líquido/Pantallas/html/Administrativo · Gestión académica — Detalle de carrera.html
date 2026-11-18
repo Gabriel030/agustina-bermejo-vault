@@ -1,0 +1,407 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Manrope', system-ui, sans-serif; }
+    .liquid-root {
+      --bg1: oklch(88% 0.02 240);
+      --bg2: oklch(83% 0.035 255);
+      --bg3: oklch(85% 0.035 200);
+      --surface: oklch(96% 0.006 240 / 0.7);
+      --surface-solid: oklch(97% 0.006 240);
+      --border: oklch(80% 0.02 240 / 0.65);
+      --ink: oklch(22% 0.035 260);
+      --ink-soft: oklch(40% 0.03 260);
+      --ink-faint: oklch(55% 0.025 260);
+      --accent: oklch(46% 0.16 225);
+      --accent-2: oklch(48% 0.15 292);
+      --accent-soft: oklch(87% 0.05 225);
+      --success: oklch(58% 0.13 155);
+      --success-bg: oklch(88% 0.06 155);
+      --warning: oklch(66% 0.15 78);
+      --warning-bg: oklch(89% 0.07 78);
+      --danger: oklch(56% 0.17 25);
+      --danger-bg: oklch(88% 0.07 25);
+      --neutral-bg: oklch(87% 0.014 260);
+      --neutral-ink: oklch(40% 0.01 260);
+      --shimmer-hi: oklch(99% 0.01 240 / 0.9);
+    }
+
+    .glass { border-radius: 14px; border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5); box-shadow: 0 1px 2px oklch(30% 0.03 260 / 0.04), 0 24px 60px -20px oklch(30% 0.08 260 / 0.28); }
+    .glass-solid { border-radius: 14px; border: 1px solid var(--border); background: var(--surface-solid); }
+
+    .vnav { position:relative; display:flex; flex-direction:column; gap:4px; }
+    .vnav-thumb { position:absolute; left:0; right:0; border-radius:10px; z-index:0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 6px 16px -6px color-mix(in oklch, var(--accent) 55%, transparent); top: 172px; height: 42px; }
+    .vnav-btn { position:relative; z-index:1; display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:10px; font-size:14px; font-weight:700; color: var(--ink-soft); cursor:pointer; transition: color .3s ease; }
+    .vnav-btn.active { color:white; font-weight:800; }
+
+    .btn-grad { border-radius:12px; font-weight:800; color:white; font-size:13px; padding:10px 18px; cursor:pointer; border:none; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 1px 2px oklch(30% 0.05 250 / .15), 0 10px 24px -8px color-mix(in oklch, var(--accent) 60%, transparent); transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease; position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:7px; }
+    .btn-grad::before { content:""; position:absolute; inset:0; opacity:0; background: linear-gradient(135deg, oklch(100% 0 0 / .25), transparent 60%); transition: opacity .2s ease; }
+    .btn-grad:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 4px 10px oklch(30% 0.05 250 / .18), 0 16px 34px -8px color-mix(in oklch, var(--accent) 65%, transparent); }
+    .btn-grad:hover::before { opacity:1; }
+
+    .btn-outline { background: var(--surface-solid); border:1.5px solid var(--border); color: var(--ink); border-radius:12px; padding:10px 16px; font-weight:700; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+    .btn-outline:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+
+    .back { display:flex; align-items:center; gap:7px; color:var(--ink-soft); font-weight:700; font-size:13px; cursor:pointer; transition:color .25s ease; }
+    .back:hover { color:var(--accent); }
+
+    .badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; }
+
+    .seg { position:relative; display:inline-flex; padding:4px; border-radius:999px; background:var(--neutral-bg); border:1px solid var(--border); gap:2px; }
+    .seg-thumb { position:absolute; top:4px; bottom:4px; border-radius:999px; z-index:0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 4px 16px -4px color-mix(in oklch, var(--accent) 65%, transparent); left: 4px; width: 124px; }
+    .seg-btn { position:relative; z-index:1; font-weight:800; font-size:13px; color:var(--ink-faint); border:none; background:transparent; padding:9px 22px; border-radius:999px; cursor:pointer; white-space:nowrap; transition: color .3s ease; font-family:inherit; }
+    .seg-btn.active { color:white; }
+
+    .plan-nav-item { padding:9px 16px; border-left:3px solid transparent; cursor:pointer; transition: color .2s ease, border-color .2s ease, background .2s ease; display:flex; align-items:center; justify-content:space-between; }
+    .plan-nav-item:hover { color: var(--accent); border-left-color: color-mix(in oklch, var(--accent) 35%, transparent); background: color-mix(in oklch, var(--accent-soft) 50%, transparent); }
+    .plan-nav-item.active { border-left-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), transparent 85%); }
+    .plan-nav-item .nav-arrow { opacity:0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease; color:var(--accent); }
+    .plan-nav-item:hover .nav-arrow { opacity:1; transform: translateX(0); }
+    .plan-nav-item.active .nav-arrow { opacity:1; transform: translateX(0); }
+
+    /* Tabla V2 */
+    .tbl-next { border-radius:12px; overflow:hidden; border:1px solid var(--border); }
+    .tbl-next table { width:100%; border-collapse:collapse; font-size:13px; }
+    .tbl-next thead th { text-align:left; padding:10px 14px; background: var(--neutral-bg); color:var(--ink-faint); font-weight:800; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .tbl-next tbody tr { border-top:1px solid var(--border); transition: background .15s ease; }
+    .tbl-next tbody tr:hover { background: var(--accent-soft); }
+    .tbl-next td { padding:11px 14px; }
+
+    /* Fila de subtotal al pie de cada cuatrimestre */
+    .tbl-subtotal {
+      display:flex; align-items:center; justify-content:flex-end; gap:16px;
+      padding:7px 14px; margin-top:2px;
+      border-top: 1.5px solid var(--border);
+      background: var(--neutral-bg);
+      border-radius: 0 0 12px 12px;
+    }
+    .tbl-subtotal .sub-item { display:flex; align-items:baseline; gap:4px; }
+    .tbl-subtotal .sub-val { font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--ink); }
+    .tbl-subtotal .sub-lbl { font-size:10.5px; font-weight:700; color:var(--ink-faint); }
+    .tbl-subtotal .sub-div { width:1px; height:12px; background:var(--border); }
+  </style>
+</head>
+<body style="margin:0; padding:0; background: oklch(88% 0.02 240);">
+<div style="width:720px; height:490px; overflow:hidden;">
+  <div style="transform: scale(0.5); transform-origin: top left; width:1440px; height:980px;">
+<div class="liquid-root" style="position:relative; width:1440px; height:980px; overflow:hidden; font-family:'Manrope',sans-serif; color:var(--ink);">
+
+  <div style="position:absolute; inset:0; background: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3)); z-index:0;"></div>
+  <div style="position:absolute; top:-180px; left:-140px; width:600px; height:600px; border-radius:50%; background: radial-gradient(circle, var(--accent-2), transparent 70%); filter:blur(40px); opacity:.35; z-index:0;"></div>
+  <div style="position:absolute; bottom:-220px; right:-160px; width:660px; height:660px; border-radius:50%; background: radial-gradient(circle, var(--accent), transparent 70%); filter:blur(40px); opacity:.30; z-index:0;"></div>
+
+  <div style="position:relative; z-index:1; display:flex; height:100%; padding:20px; gap:20px;">
+
+    <!-- Sidebar global -->
+    <div class="glass-solid" style="width:232px; flex-shrink:0; display:flex; flex-direction:column; padding:24px 14px; border-radius:22px;">
+      <div style="display:flex; align-items:center; gap:10px; padding:0 8px 24px;">
+        <div style="width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); display:flex; align-items:center; justify-content:center; color:white; font-family:'Sora',sans-serif; font-weight:800; font-size:15px;">AB</div>
+        <div style="font-family:'Sora',sans-serif; font-weight:700; font-size:15px; letter-spacing:-0.01em;">Agustina Bermejo</div>
+      </div>
+      <div class="vnav">
+        <div class="vnav-thumb"></div>
+        <div class="vnav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>Inicio</div>
+        <div class="vnav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>Alumnos</div>
+        <div class="vnav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/></svg>Facturación</div>
+        <div class="vnav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Personal</div>
+        <div class="vnav-btn active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Gestión académica</div>
+        <div class="vnav-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>Oferta académica</div>
+      </div>
+      <div style="flex:1;"></div>
+      <div class="vnav-btn" style="color:var(--ink-faint); padding:11px 14px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Cerrar sesión</div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div style="flex:1; display:flex; flex-direction:column; gap:0; min-width:0; overflow:hidden;">
+
+      <!-- Back + Header -->
+      <div style="padding:4px 4px 14px;">
+        <div class="back" style="margin-bottom:13px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Volver a Gestión académica
+        </div>
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+          <div>
+            <div style="font-family:'Sora',sans-serif; font-weight:800; font-size:23px; letter-spacing:-0.02em;">Lic. en Administración de Empresas</div>
+            <div style="display:flex; align-items:center; gap:10px; margin-top:7px; flex-wrap:wrap;">
+              <span class="badge" style="background:var(--success-bg); color:var(--success);"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>Activa</span>
+              <span class="badge" style="background:var(--accent-soft); color:var(--accent);"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2.4 12H12l4-7"/></svg>En catálogo</span>
+              <!-- Total general siempre visible en el header -->
+              <span style="color:var(--ink-faint); font-size:12.5px; font-weight:600;">5 años · 43 materias · 180 créd. · 3.196 hs totales</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <button class="btn-outline"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar datos</button>
+            <button class="btn-grad"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Agregar materia</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div style="margin-bottom:16px;">
+        <div class="seg">
+          <div class="seg-thumb"></div>
+          <button class="seg-btn active">Plan de estudios</button>
+          <button class="seg-btn">Grupos optativos</button>
+          <button class="seg-btn">Cohortes</button>
+        </div>
+      </div>
+
+      <!-- Layout: nav + contenido -->
+      <div style="flex:1; display:flex; gap:16px; min-height:0; overflow:hidden;">
+
+        <!-- Nav lateral de secciones -->
+        <div style="width:178px; flex-shrink:0; display:flex; flex-direction:column;
+             border-radius:18px; border:1px solid var(--border); background:var(--surface-solid); overflow:hidden;">
+
+          <div style="padding:10px 16px 8px; border-bottom:1px solid var(--border);">
+            <div style="font-size:10px; font-weight:800; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em;">Secciones del plan</div>
+          </div>
+
+          <div style="flex:1; overflow-y:auto;">
+            <div class="plan-nav-item active">
+              <div>
+                <div style="font-size:12.5px; font-weight:800; color:var(--accent);">Año 1</div>
+                <!-- Horas por sección en el nav -->
+                <div style="font-size:10.5px; color:var(--accent); opacity:.8; margin-top:1px;">8 mat. · 646 hs</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink-soft);">Año 2</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">9 mat. · 731 hs</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink-soft);">Año 3</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">10 mat. · 816 hs</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink-soft);">Año 4</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">9 mat. · 697 hs</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink-soft);">Año 5</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">7 mat. · 306 hs</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+
+            <div style="padding:8px 16px 4px;">
+              <div style="height:1px; background:var(--border);"></div>
+              <div style="font-size:9.5px; font-weight:800; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; margin-top:8px;">Grupos especiales</div>
+            </div>
+
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; color:var(--ink-soft);">Adicionales</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">3 mat. · 170 hs</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--ink-soft); line-height:1.3;">Electivas · A</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">mín. 2 de 6 opts.</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+            <div class="plan-nav-item">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--ink-soft); line-height:1.3;">Electivas · B</div>
+                <div style="font-size:10.5px; color:var(--ink-faint); margin-top:1px;">mín. 1 de 4 opts.</div>
+              </div>
+              <div class="nav-arrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            </div>
+          </div>
+
+          <!-- Total al fondo del nav -->
+          <div style="border-top:1px solid var(--border); padding:10px 16px; background: color-mix(in oklch, var(--neutral-bg) 60%, transparent);">
+            <div style="font-size:10px; font-weight:800; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em;">Total plan</div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--ink-soft); margin-top:2px;">43 materias · 3.196 hs</div>
+          </div>
+        </div>
+
+        <!-- Contenido del plan -->
+        <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:18px;
+             -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent);
+             mask-image: linear-gradient(to bottom, black 80%, transparent);">
+
+          <!-- Año 1 -->
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; padding:0 2px 12px;">
+              <div style="font-family:'Sora',sans-serif; font-weight:800; font-size:15px;">Año 1</div>
+              <span class="badge" style="background:var(--accent-soft); color:var(--accent);">8 materias · 646 hs</span>
+            </div>
+
+            <!-- 1er cuatrimestre -->
+            <div style="font-size:11px; font-weight:800; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em; padding:0 2px 8px;">1er cuatrimestre</div>
+            <div class="tbl-next">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:70px;">Código</th>
+                    <th>Materia</th>
+                    <th style="width:80px;">Hs/sem</th>
+                    <th style="width:80px;">Hs totales</th>
+                    <th style="width:58px;">Créd.</th>
+                    <th>Correlativas</th>
+                    <th style="width:70px;"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">ADM001</td>
+                    <td style="font-weight:800; font-size:13px;">Introducción a la Administración</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">4 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">68 hs</td>
+                    <td style="font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums;">8</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">—</td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:var(--danger-bg); color:var(--danger);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                  </tr>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">MAT001</td>
+                    <td style="font-weight:800; font-size:13px;">Matemática I</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">6 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">102 hs</td>
+                    <td style="font-size:12.5px; font-weight:700;">10</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">—</td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:var(--danger-bg); color:var(--danger);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                  </tr>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">DER001</td>
+                    <td style="font-weight:800; font-size:13px;">Derecho Empresarial I</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">4 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">68 hs</td>
+                    <td style="font-size:12.5px; font-weight:700;">6</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">—</td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:var(--danger-bg); color:var(--danger);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Subtotal 1er cuatrimestre -->
+              <div class="tbl-subtotal">
+                <div class="sub-item"><span class="sub-val">3</span><span class="sub-lbl">materias</span></div>
+                <div class="sub-div"></div>
+                <div class="sub-item"><span class="sub-val">238</span><span class="sub-lbl">hs totales</span></div>
+                <div class="sub-div"></div>
+                <div class="sub-item"><span class="sub-val">24</span><span class="sub-lbl">créd.</span></div>
+              </div>
+            </div>
+
+            <!-- 2do cuatrimestre -->
+            <div style="font-size:11px; font-weight:800; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em; padding:14px 2px 8px;">2do cuatrimestre</div>
+            <div class="tbl-next">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:70px;">Código</th>
+                    <th>Materia</th>
+                    <th style="width:80px;">Hs/sem</th>
+                    <th style="width:80px;">Hs totales</th>
+                    <th style="width:58px;">Créd.</th>
+                    <th>Correlativas</th>
+                    <th style="width:70px;"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">MAT002</td>
+                    <td style="font-weight:800; font-size:13px;">Matemática II</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">6 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">102 hs</td>
+                    <td style="font-size:12.5px; font-weight:700;">10</td>
+                    <td><span style="display:inline-flex; align-items:center; gap:4px; background:var(--warning-bg); color:var(--warning); border-radius:6px; padding:2px 8px; font-size:10.5px; font-weight:800;">cursar: MAT001</span></td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:var(--danger-bg); color:var(--danger);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                  </tr>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">CON001</td>
+                    <td style="font-weight:800; font-size:13px;">Contabilidad General</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">5 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">85 hs</td>
+                    <td style="font-size:12.5px; font-weight:700;">8</td>
+                    <td><span style="display:inline-flex; align-items:center; gap:4px; background:var(--neutral-bg); color:var(--neutral-ink); border-radius:6px; padding:2px 8px; font-size:10.5px; font-weight:800;">aprobar: ADM001</span></td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:var(--danger-bg); color:var(--danger);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                  </tr>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">ECO001</td>
+                    <td style="font-weight:800; font-size:13px;">Economía General</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">4 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">68 hs</td>
+                    <td style="font-size:12.5px; font-weight:700;">7</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">—</td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:var(--danger-bg); color:var(--danger);"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Subtotal 2do cuatrimestre -->
+              <div class="tbl-subtotal">
+                <div class="sub-item"><span class="sub-val">3</span><span class="sub-lbl">materias</span></div>
+                <div class="sub-div"></div>
+                <div class="sub-item"><span class="sub-val">255</span><span class="sub-lbl">hs totales</span></div>
+                <div class="sub-div"></div>
+                <div class="sub-item"><span class="sub-val">25</span><span class="sub-lbl">créd.</span></div>
+              </div>
+            </div>
+
+            <!-- Subtotal anual -->
+            <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px; padding:10px 4px 0; font-size:12px; font-weight:800; color:var(--ink-soft);">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Año 1:
+              <span style="color:var(--accent);">493 hs · 49 créd.</span>
+              <span style="color:var(--ink-faint); font-weight:600;">(+ 2 materias anuales: 153 hs · 34 créd.)</span>
+              <span style="font-weight:800; color:var(--ink);">= 646 hs · 83 créd. total</span>
+            </div>
+          </div>
+
+          <!-- Año 2 — parcialmente visible -->
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; padding:0 2px 10px;">
+              <div style="font-family:'Sora',sans-serif; font-weight:800; font-size:15px; color:var(--ink-soft);">Año 2</div>
+              <span class="badge" style="background:var(--neutral-bg); color:var(--neutral-ink);">9 materias · 731 hs</span>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em; padding:0 2px 8px;">1er cuatrimestre</div>
+            <div class="tbl-next">
+              <table>
+                <thead><tr><th style="width:70px;">Código</th><th>Materia</th><th style="width:80px;">Hs/sem</th><th style="width:80px;">Hs totales</th><th style="width:58px;">Créd.</th><th>Correlativas</th><th style="width:70px;"></th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="font-size:11px; font-weight:800; color:var(--ink-faint);">ADM101</td>
+                    <td style="font-weight:800; font-size:13px;">Administración II</td>
+                    <td style="font-size:12px; color:var(--ink-faint);">4 hs/sem</td>
+                    <td style="font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;">68 hs</td>
+                    <td style="font-size:12.5px; font-weight:700;">8</td>
+                    <td><span style="display:inline-flex; align-items:center; gap:4px; background:var(--neutral-bg); color:var(--neutral-ink); border-radius:6px; padding:2px 8px; font-size:10.5px; font-weight:800;">aprobar: ADM001</span></td>
+                    <td><div style="display:flex; gap:5px; justify-content:flex-end;"><button class="btn-outline" style="padding:5px 9px; font-size:11px; border-radius:8px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+  </div>
+</div>
+</body>
+</html>

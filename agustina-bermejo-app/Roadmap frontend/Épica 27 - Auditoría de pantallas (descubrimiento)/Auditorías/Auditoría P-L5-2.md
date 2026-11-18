@@ -1,0 +1,50 @@
+# Auditoría P-L5-2 - AD-06 Wizard de carrera + AD-07 Detalle y edición de carrera
+
+Fecha 5-nov. Base: `origin/develop` tras `git fetch`. Solo lectura: no se corrió la app ni los tests. Paquete de [[27-A Lotes L4-L6]]. Prefijo propio: `L5B-xx`. Coordinar con [[Auditoría P-L5-1]] (L5A-01 mismo patrón de error de carga, L5A-09 paginación/filtros del listado, L5A-12 labels, L5A-16 mapa de modalidad), [[Auditoría P-L6-3 Menú por rol]] y P-L5-3 (curso: se unifica con carrera, D-L3-14).
+
+## Alcance leído
+`frontend/src/features/academic-structure/pages/` (todas con prefijo): `CarreraWizard.jsx` (280 líneas), `CarreraDetalle.jsx` (479), `CarreraEditarDatos.jsx` (225) y los tests (`CarreraWizard.test.jsx`: 1 caso; `CarreraDetalle.test.jsx`: 8 casos; `CarreraEditarDatos.test.jsx`: 1 caso), `hooks/usePrograms.js:1-60`, `routes.jsx`, `api/queryClient.js:6`, backend `CreateProgramRequest`, `UpdateProgramRequest`, `ProgramController` (solo anotaciones). No leídos: `PanelAgregarMateria`, `PanelCorrelativas`, `AniosLectivosSection`, `CohortesSection` (pestañas del detalle), `Stepper.jsx` completo, resto de `usePrograms.js`.
+
+## Lo que está bien (verificado)
+Textos en castellano; sin edición inline; el detalle tiene Skeleton y rama "no encontrada" (`CarreraDetalle.jsx:242-256`); quitar materia del plan pide confirmación (`:459-476`); las materias fuera de la duración se muestran y se explican (`:119-144`); el edit envía `null` explícito para vaciar opcionales (`CarreraEditarDatos.jsx:90-95`, con test); `refetchOnWindowFocus: false` (`queryClient.js:6`) evita que el `useEffect` del edit pise lo tipeado.
+
+## Hallazgos
+
+| ID | Sev. | Evidencia | Hallazgo y cambio concreto | Mockup |
+|---|---|---|---|---|
+| L5B-01 | Alta | `CarreraEditarDatos.jsx:50,108-114`, `:63-74` | Mismo patrón que L5A-01: con id inexistente (404) o error de red de `useProgram` no hay rama de error; `isLoading` pasa a falso y se monta el formulario titulado "Editar datos" con todo vacío. Si el usuario completa nombre y años y guarda, el `PUT /programs/:id` (`usePrograms.js:26`) sobrescribe con datos parciales (créditos se omiten por el spread, pero horas, perfil y requisitos se envían como `null` y borran los reales si la carrera sí existía y solo falló la lectura). No crea (el endpoint es PUT), pero destruye. Agregar `isError`/`!program` con `EmptyState` + volver, antes de montar el form. Test faltante. | No |
+| L5B-02 | Alta | `CarreraDetalle.jsx:169,398-424` | Si falla `useProgramSubjects` (`isError`), `subjects` es `undefined` y `loadingSubjects` falso: se muestran los bloques por año con "Sin materias en este año" y los botones "Agregar materia". Dato falso: el plan parece vacío cuando solo falló la carga, y se invita a armar un plan que ya existe. Rama de error con "Reintentar". Test faltante. | No |
+| L5B-03 | Media | `CarreraDetalle.jsx:168,250-256` | Un error de red y un 404 muestran el mismo "Carrera no encontrada" sin acción. Distinguir (`error.status === 404`) y ofrecer "Reintentar" / "Volver a carreras". Test faltante. | No |
+| L5B-04 | Media | `CarreraDetalle.jsx:227-240,322-337` | "Desactivar" carrera se ejecuta con un clic, sin confirmación ni aviso de consecuencias (alumnos inscriptos, cohortes, catálogo), y es un botón rojo contiguo a "Editar". "Retirar del catálogo" (`:213-225,350-368`) tampoco confirma (el toast sí aclara que los alumnos actuales no se afectan, pero después de actuar). Diálogo de confirmación como el de quitar materia, con conteo de inscriptos si el backend lo expone (verificar). | Sí (chico) |
+| L5B-05 | Media | `CarreraWizard.jsx:268-273`, `:86-97`, `:156-180` | El `Stepper` permite volver al paso 1, vaciar el nombre y saltar de nuevo a "Contenido" por el stepper sin pasar por la validación de `handleContinuar`; el paso 2 valida solo créditos y envía `name: ''` o años inválidos: error genérico "No se pudo crear la carrera" (`:176-178`). Validar todo el estado en `handleCrear` y marcar el paso 1 inválido (`stepValidity`, como pide `Stepper`). | No |
+| L5B-06 | Media | `CarreraWizard.jsx:176-178`, `CarreraEditarDatos.jsx:99-105` | El `catch` descarta el error del backend: duplicados, créditos negativos, etc. salen como mensaje genérico (el edit solo distingue 400). `frontend.md:196`: `toast.error(describeError(err).message)`. Mapear códigos del backend como hace el wizard de materias (`Wizard.jsx:29-37`) y probarlos. | No |
+| L5B-07 | Media | `CarreraWizard.jsx:87-95`, `:91`, `:119`, `:168`, `CarreraEditarDatos.jsx:77-84` | Validación manual con `useState` y mensaje único arriba del formulario, sin marcar el campo; `max={10}` es solo atributo HTML (no se valida) y `parseInt("2.5")`/`"-3"` pasan. `frontend.md:180-182` pide React Hook Form + Zod en wizards multi-paso. Migrar wizard y edición a RHF+Zod con un esquema compartido (name no vacío, años 1-10 entero, créditos >= 0 entero, horas >= 0). | No |
+| L5B-08 | Media | `CarreraEditarDatos.jsx:92`, `UpdateProgramRequest.java` (`totalCreditsRequired` es `Integer` simple, no `Optional`) | Si se borra el campo de créditos, el spread condicional no lo envía y el backend lo deja como estaba: el campo parece vaciado pero no cambia, sin aviso. Los créditos son obligatorios en el alta (`CreateProgramRequest`: `@NotNull`), así que el edit debe exigirlos igual que el wizard. | No |
+| L5B-09 | Media | `CarreraDetalle.jsx:261-266,372-379` | El detalle no muestra horas requeridas ni requisitos de admisión (se cargan en el wizard y se editan, pero no se ven); solo perfil del egresado. Incompleto para validar lo que se cargó. Agregar bloque "Datos de la carrera" con créditos, horas, perfil y requisitos. Decisión de producto: ¿se muestran precio y matrícula? El wizard no los pide (`CreateProgramRequest` los admite, facturación pausada). | Sí (chico) |
+| L5B-10 | Media | `CarreraDetalle.jsx:381-439` | Las pestañas del detalle (`defaultValue="plan"`) no viven en la URL: recargar o volver desde "Editar" regresa a "Plan de estudios". Usar `?tab=` como el listado (`AdministrativoSubjects.jsx:399-400`). Además "Quitar" solo inactiva; no hay búsqueda/orden en el plan (carreras con muchas materias). | No |
+| L5B-11 | Media | `CarreraWizard.jsx:63-81,101-146,184-232`, `CarreraEditarDatos.jsx:28-45,131-206` | Accesibilidad: todos los `<label>` sin `htmlFor`, `Input`/`select` sin `id` (el test busca por placeholder, `CarreraWizard.test.jsx:14-15`); asterisco sin `aria-required`; el mensaje de error no es `role="alert"` ni se asocia con `aria-describedby`; `<select>` nativo propio (`CampoSelect`) duplicado en ambos archivos en vez de `components/ui/select`. Asociar label/control con un `FieldGroup` compartido y reusar el Select de shadcn. | No |
+| L5B-12 | Baja | `CarreraWizard.jsx:183`, `CarreraEditarDatos.jsx:138,164` | `grid-cols-2` fijo: en mobile los campos quedan angostos. Usar `grid-cols-1 sm:grid-cols-2`. | No |
+| L5B-13 | Baja | `CarreraWizard.jsx:18-31`, `CarreraEditarDatos.jsx:13-26`, `CarreraDetalle.jsx:27-50` | `LEVEL_OPTIONS`, `TEACHING_MODE_OPTIONS` y etiquetas ('Virtual' para `ONLINE`) están triplicados (más el mapa de L5A-16 y los de alumno/preceptor). Al hacer MD-01 (Épica 28) centralizar en un único módulo (`programLabels`) antes de tocar cada pantalla. El selector de modalidad hoy admite "Sin especificar": MD-02/03 deciden si la modalidad pasa a ser obligatoria. | No |
+| L5B-14 | Baja | `CarreraWizard.jsx:252-277`, `CarreraEditarDatos.jsx:211-216`, `:258-263` | Sin protección de salida: "Cancelar", el enlace "Carreras" y el stepper descartan lo escrito sin avisar (wizard y edición). Aviso al salir con cambios sin guardar. El wizard no guarda borrador (Q-08 de Épica 28 pide borradores retomables; hoy es solo ciclos). | No |
+| L5B-15 | Baja | `CarreraWizard.jsx:13-16` | Wizard de 2 pasos con 6 campos casi iguales al edit (que es de una sola pantalla): costo de mantener dos formularios con reglas que ya divergieron (L5B-08). Evaluar un único `ProgramForm` usado por alta y edición y, para curso, con P-L5-3 (D-L3-14). | Sí si se unifica |
+| L5B-16 | Baja | `routes.jsx:30-38` | Carrera: solo ADMINISTRATIVO. El Director no tiene ruta de lectura del detalle (el preceptor tiene `PreceptorDetalleCarrera`, otra pantalla). Decisión ya abierta en L5A-03; sumar aquí que hay tres detalles de carrera (administrativo, preceptor, alumno `DetalleCarrera`, P-L6-6) y falta definir cuál es la base unificada. | Sí |
+
+## Tests faltantes
+- `CarreraWizard.test.jsx`: solo navegación entre pasos. Faltan: validación del paso 1 y 2, creación exitosa (POST + navegación a detalle), error del backend, salto por stepper con paso 1 inválido (L5B-05).
+- `CarreraEditarDatos.test.jsx`: solo el `null` de opcionales. Faltan: precarga, 404/error de carga (L5B-01), validación, error 400, créditos (L5B-08).
+- `CarreraDetalle.test.jsx` (8 casos sobre plan y paneles): faltan error/404 de `useProgram` y `useProgramSubjects` (L5B-02/03), activar/desactivar, publicar/retirar del catálogo, pestañas.
+
+## Épica 28
+- Relación: L5B-07 y L5B-11 con la guía de formularios; L5B-13 con MD-01/02/03 (Modalidad); L5B-14 con Q-08; L5B-10 con V-12 (listas y paginación, solo indirecta); L5B-01/02 con el mismo patrón de L5A-01.
+- Propuesta: sumar a §3.12 (L5) la sección `L5B-` y marcar "patrón de error de carga en formularios de edición" como transversal (revisar también `CursoEditarDatos`, P-L5-3, y `PreceptorPeriodoForm`). No editada aquí.
+
+## Top 3
+1. L5B-01 (edición de carrera sin rama de error: guarda con datos vacíos), 2. L5B-02 (plan "vacío" cuando falló la carga), 3. L5B-04 (desactivar carrera sin confirmación).
+
+## Preguntas para Gabriel
+1. ¿Desactivar carrera con inscriptos debe bloquearse o solo advertir (L5B-04)?
+2. ¿Precio y matrícula se cargan en el wizard cuando vuelva facturación, o en otra pantalla (L5B-09)?
+3. ¿Unificamos alta/edición/detalle de carrera y curso en un componente (L5B-15, D-L3-14)?
+
+## No verificado
+Efectos reales de desactivar con inscriptos (backend); pestañas Años lectivos/Cohortes y paneles (no leídos); `Stepper.jsx` completo (supuesto: permite ir a pasos visitados); render, contraste y foco; que ninguna otra pantalla duplique el edit.
