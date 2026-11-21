@@ -112,8 +112,6 @@ Cálculo: paquetes hechos sobre paquetes totales de cada épica, marcados solo c
 | [[Importación inicial de datos del instituto - funcional]] | Specs de implementación (13-nov) | aprobada (en implementación; diseño aprobado el 14-nov) |
 | [[Importación inicial de datos del instituto - técnica]] | Specs de implementación (13-nov) | aprobada (en implementación: D1 a D5, D7, D9, D10) |
 | [[Importación inicial - guía de uso y formato de datos]] | Specs de implementación (13-nov) | revisada |
-| [[Asistencia por token o QR - funcional]] | Specs de implementación (14-nov) | borrador |
-| [[Asistencia por token o QR - técnica]] | Specs de implementación (14-nov) | borrador |
 | [[Comunicación masiva - Fase 1 - Puerto de canales y consentimiento]] | Specs de implementación (14-nov) | borrador |
 | [[Comunicación masiva - Fase 2 - Segmentos, plantillas y vista previa]] | Specs de implementación (14-nov) | borrador |
 | [[Comunicación masiva - Fase 3 - Envío por correo y registro]] | Specs de implementación (14-nov) | borrador |

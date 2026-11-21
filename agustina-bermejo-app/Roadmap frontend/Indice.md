@@ -304,7 +304,7 @@ Funcionalidades que un instituto suele esperar y que hoy no existen (verificadas
 ### Lista de espera de vacantes y asistencia por QR
 
 - [[Gestión de lista de espera de vacantes - funcional]] y [[Gestión de lista de espera de vacantes - técnica]] — pantalla del personal para ver y gestionar la cola de espera (comisiones de materia, módulos y cursos), promoción al ampliar cupo, aviso al alumno promovido, prioridad manual auditada; borrador a la espera de respuestas, no implementar todavía.
-- [[Asistencia por token o QR - funcional]] y [[Asistencia por token o QR - técnica]] — el docente proyecta un QR/código rotativo y los alumnos registran su presencia desde el celular; antifraude por capas, offline, privacidad; borrador a la espera de respuestas y de mockup aprobado, no implementar todavía.
+- Asistencia por token o QR: descartada por Gabriel el 21-nov (specs eliminadas).
 
 ## Épica 29 (13-nov)
 - [[Épica 29 - Salida a producción y operación real]] — despliegue, backups, legales, importación inicial, huecos de los primeros días, rendimiento, seguridad, PWA y cobros reales.
