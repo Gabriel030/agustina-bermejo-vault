@@ -72,7 +72,8 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 6. **P1108 permisos:** unos 10 hallazgos abiertos (#1185, #1187, #1216, #1217, #1228, #1246, #1247, #1254, #1166 hecho, #1167, #1169).
 7. **Huecos de la app con Issue:** #1747 (Comunicaciones sin «Nuevo envío»), #1748 (versionado de planes sin pantalla), #1749 (nombre de «Roles y permisos»). Todos necesitan mockup.
 8. **Deuda:** #1745, unificar los conjuntos de `EnrollmentStatus`.
-9. **Nightly:** confirmar con la corrida de esta noche que #1695 (por #1701), #1706, #1753 y #1754 quedaron en verde.
+9. **Skill del procedimiento:** escribir en una skill local el modo de trabajo de esta sesión, como acordamos con Gabriel después de iterar: coordinador Opus, agentes con brief acotado y modelo explícito, worktrees, tope de builds, regla 23, merge limpio y registro en el vault.
+10. **Nightly:** confirmar con la corrida de esta noche que #1695 (por #1701), #1706, #1753 y #1754 quedaron en verde.
 
 ## Para cerrar con la palabra de Gabriel
 
