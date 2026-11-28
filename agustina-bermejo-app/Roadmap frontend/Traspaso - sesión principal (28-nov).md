@@ -55,6 +55,18 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 - **Alcance ampliado:** la épica termina con la grilla como única fuente. El orden es: bloqueantes (#1216, #1228, #1246, #1254), test de paridad de toda la matriz en lugar de observar en SHADOW (no hay tráfico real), #1217 y #1247, ENFORCE por defecto en todos los módulos y borrado de `legacyRoles` por módulo con revisión Opus. **Todo antes del primer despliegue.**
 - **#1216, decidido:** el Director pasa por la grilla y se saca el bypass de `PermissionSnapshot`. La semilla replica lo que LEGACY le da hoy. Los permisos de administrar la grilla y los de plata quedan fijos (anti-lockout).
 
+- **Spec de cierre de P1108** (`Roadmap backend/P1108 - Cierre: grilla como única fuente (28-nov).md`, 15 rebanadas, total 56), con todo aprobado:
+  - El autoservicio del ALUMNO también pasa a la grilla.
+  - Los modos desaparecen del todo en R14, con `contract-break-approved` autorizado.
+  - La paridad (R1) arranca ya, con las diferencias declaradas.
+  - Se borran los 15 `*PermissionComparisonIT`.
+  - Regla congelada: ningún `ROLE_` fuera de seguridad.
+  - **Autorización única para toda la secuencia: se puede tocar `archunit-frozen/`, solo para borrar.**
+- **Permisos por persona:** no por ahora; mismo rol, mismos permisos. Si aparece el caso, roles personalizados.
+- **#1749:** el rol se asigna en una pantalla propia del Director, «Roles», y la grilla pasa a llamarse «Permisos por rol». Cambiar el rol pide un motivo obligatorio y cierra la sesión de la persona. El mockup se está rehaciendo con los hallazgos de ux-advisor.
+- **E2:** no se hace «Cursos para vos» y la épica queda completa (#1766).
+- **E5 Brevo** (spec `WhatsApp por Brevo (28-nov).md`): una sola `BREVO_API_KEY` en el servidor, se borra el código de Meta, la baja es solo por enlace, se agrega el estado DELIVERED, sin webhook de rebotes por ahora, y B1 arranca verificando la API real.
+
 ### Decisiones del cuestionario de specs (28-nov, noche)
 
 - **E2:** se hace «Cursos para vos» en el Inicio (rebanada B, con mockup). **E3:** se cierra con el renombre de pestañas de #1240.
