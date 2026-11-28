@@ -252,3 +252,7 @@ PRs mergeados desde el release 23 (según el coordinador 18-nov, sin verificar c
 - WhatsApp: #998 y #1002 abiertos; apagado por defecto, con interruptor del Director.
 - Todos los ítems de esta lista son «según el coordinador 18-nov, sin verificar contra GitHub».
 - Release 24: pendiente tras la cadena de PRs (según el coordinador 18-nov, sin verificar contra GitHub).
+
+## Notas relacionadas
+
+- [[Opciones de infraestructura - gratis a pago (28-nov)]]: opciones de infraestructura ordenadas de gratis a pago, con lo decidido el 28-nov y los disparadores para pagar.
