@@ -13,7 +13,7 @@ Cálculo: paquetes hechos sobre paquetes totales de cada épica, marcados solo c
 <!-- avance-github:start -->
 ## Avance automático (GitHub, Issue #1730)
 
-Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T17:54:52Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
+Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T18:35:19Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
 
 Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = avance parcial y último PR más viejo · ❔ sin PRs etiquetados `epic:*` · ⏳ en cola = sin avance. Mide actividad reciente, no trabajo en curso.
 
@@ -39,7 +39,7 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 | E20 | 0 % | 0 % | 0/4 | — | — | ⏳ en cola |
 | E21 | 21.4 % | 92.9 % | 13/14 (est.) | — | — | ❔ sin PRs etiquetados |
 | E22 | 46.7 % | 100 % | 15/15 | [#1535](https://github.com/Gabriel030/agustina-bermejo-app/pull/1535), [#1525](https://github.com/Gabriel030/agustina-bermejo-app/pull/1525), [#1524](https://github.com/Gabriel030/agustina-bermejo-app/pull/1524) | — | ✅ completa |
-| E23 | 45.5 % | 90.9 % | 10/11 (est.) | [#1567](https://github.com/Gabriel030/agustina-bermejo-app/pull/1567), [#1534](https://github.com/Gabriel030/agustina-bermejo-app/pull/1534), [#1527](https://github.com/Gabriel030/agustina-bermejo-app/pull/1527) | — | ❔ sin PRs etiquetados |
+| E23 | 45.5 % | 100 % | 11/11 (est.) | [#1742](https://github.com/Gabriel030/agustina-bermejo-app/pull/1742), [#1567](https://github.com/Gabriel030/agustina-bermejo-app/pull/1567), [#1534](https://github.com/Gabriel030/agustina-bermejo-app/pull/1534) | — | ✅ completa |
 | E24 | 45.5 % | 100 % | 14/11 (est.) | [#1573](https://github.com/Gabriel030/agustina-bermejo-app/pull/1573), [#1587](https://github.com/Gabriel030/agustina-bermejo-app/pull/1587), [#1585](https://github.com/Gabriel030/agustina-bermejo-app/pull/1585) | — | ✅ completa |
 | E25 | 20 % | 55 % | 11/20 (est.) | [#1588](https://github.com/Gabriel030/agustina-bermejo-app/pull/1588), [#1551](https://github.com/Gabriel030/agustina-bermejo-app/pull/1551), [#1550](https://github.com/Gabriel030/agustina-bermejo-app/pull/1550) | — | ❔ sin PRs etiquetados |
 | E26 | 18.8 % | 81.3 % | 26/32 (est.) | [#1543](https://github.com/Gabriel030/agustina-bermejo-app/pull/1543) | — | ❔ sin PRs etiquetados |
@@ -54,7 +54,7 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 | E34-B E34-B planes versionados #1643 | — | 100 % | 10/10 | — | Cerrar el Issue #1643 (P0 a P8 y aviso D7 en develop) | ✅ completa |
 | E34-C E34-C preceptor y checklist #1650 | — | 88.9 % | 8/9 (est.) | — | F2: terminar pantallas (cohorte y curso mergeadas) y cerrar el Issue #1650 | ❔ sin PRs etiquetados |
 | E19-A E19-A cohortes sin facturación #1606 | — | 100 % | 5/5 | [#1732](https://github.com/Gabriel030/agustina-bermejo-app/pull/1732) | S5: eventos, job de espera de pago y regla ArchUnit | ✅ completa |
-| E28-F E28-F cierre de la épica 28 #1607 | — | 87.5 % | 7/8 (est.) | — | Confirmar S0 (verificación, solo comentario) y cerrar el Issue #1607 | ❔ sin PRs etiquetados |
+| E28-F E28-F cierre de la épica 28 #1607 | — | 100 % | 8/8 (est.) | [#1744](https://github.com/Gabriel030/agustina-bermejo-app/pull/1744) | Confirmar S0 (verificación, solo comentario) y cerrar el Issue #1607 | ✅ completa |
 | E18-S6 E18-S6 módulos academicstructure→evaluation #1696 | — | 100 % | 2/2 | — | Cerrar el Issue #1696 (S6-1 y S6-2 en develop) | ✅ completa |
 | E24-4b E24-4b cobertura /me/** #1697 | — | 100 % | 2/2 | — | Cerrar el Issue #1697 (S3 solo si hubiera hallazgo) | ✅ completa |
 | E35 E35 Manual de usuario dentro de la app #1721 | — | 54.5 % | 6/11 (est.) | [#1735](https://github.com/Gabriel030/agustina-bermejo-app/pull/1735), [#1733](https://github.com/Gabriel030/agustina-bermejo-app/pull/1733), [#1738](https://github.com/Gabriel030/agustina-bermejo-app/pull/1738) | Mockup /ayuda v2 en revisión de Gabriel; esqueleto en PR #1723 (borrador) | 🟢 activa (último PR hace 0 d) |
@@ -63,7 +63,7 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 
 ### Release
 
-- Último release: #1728 (2026-11-28). PRs a develop desde entonces: 11 de 15; faltan 4 para la cadencia (o cerrar la jornada con al menos 5).
+- Último release: #1728 (2026-11-28). PRs a develop desde entonces: 14 de 15; faltan 1 para la cadencia (o cerrar la jornada con al menos 5).
 - Migraciones en develop que no están en master: ninguna.
 <!-- avance-github:end -->
 
