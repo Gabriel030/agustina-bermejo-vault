@@ -13,7 +13,7 @@ Cálculo: paquetes hechos sobre paquetes totales de cada épica, marcados solo c
 <!-- avance-github:start -->
 ## Avance automático (GitHub, Issue #1730)
 
-Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T17:11:53Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
+Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T17:52:31Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
 
 | Épica | % 2026-11-14 | % hoy | Paquetes | Últimos PRs | Próximo paso |
 | --- | --- | --- | --- | --- | --- |
@@ -48,14 +48,14 @@ Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada mer
 | E31 | 0 % | 100 % | 3/3 | [#1545](https://github.com/Gabriel030/agustina-bermejo-app/pull/1545), [#1533](https://github.com/Gabriel030/agustina-bermejo-app/pull/1533) | — |
 | E32 | — | — | 2/? | [#1566](https://github.com/Gabriel030/agustina-bermejo-app/pull/1566), [#1562](https://github.com/Gabriel030/agustina-bermejo-app/pull/1562) | — |
 | E33 | 0 % | 100 % | 7/6 | [#1548](https://github.com/Gabriel030/agustina-bermejo-app/pull/1548), [#1547](https://github.com/Gabriel030/agustina-bermejo-app/pull/1547) | — |
-| E34-A E34-A integridad académica #1638 | — | 100 % | 12/12 | — | Cerrar el Issue #1638; billing en FULL queda como rebanada posterior |
+| E34-A E34-A integridad académica #1638 | — | 100 % | 13/12 | [#1739](https://github.com/Gabriel030/agustina-bermejo-app/pull/1739) | Cerrar el Issue #1638; billing en FULL queda como rebanada posterior |
 | E34-B E34-B planes versionados #1643 | — | 100 % | 10/10 | — | Cerrar el Issue #1643 (P0 a P8 y aviso D7 en develop) |
 | E34-C E34-C preceptor y checklist #1650 | — | 88.9 % | 8/9 (est.) | — | F2: terminar pantallas (cohorte y curso mergeadas) y cerrar el Issue #1650 |
-| E19-A E19-A cohortes sin facturación #1606 | — | 80 % | 4/5 | — | S5: eventos, job de espera de pago y regla ArchUnit |
+| E19-A E19-A cohortes sin facturación #1606 | — | 100 % | 5/5 | [#1732](https://github.com/Gabriel030/agustina-bermejo-app/pull/1732) | S5: eventos, job de espera de pago y regla ArchUnit |
 | E28-F E28-F cierre de la épica 28 #1607 | — | 87.5 % | 7/8 (est.) | — | Confirmar S0 (verificación, solo comentario) y cerrar el Issue #1607 |
 | E18-S6 E18-S6 módulos academicstructure→evaluation #1696 | — | 100 % | 2/2 | — | Cerrar el Issue #1696 (S6-1 y S6-2 en develop) |
 | E24-4b E24-4b cobertura /me/** #1697 | — | 100 % | 2/2 | — | Cerrar el Issue #1697 (S3 solo si hubiera hallazgo) |
-| E35 E35 Manual de usuario dentro de la app #1721 | — | 0 % | 0/11 (est.) | — | Mockup /ayuda v2 en revisión de Gabriel; esqueleto en PR #1723 (borrador) |
+| E35 E35 Manual de usuario dentro de la app #1721 | — | 54.5 % | 6/11 (est.) | [#1735](https://github.com/Gabriel030/agustina-bermejo-app/pull/1735), [#1733](https://github.com/Gabriel030/agustina-bermejo-app/pull/1733), [#1738](https://github.com/Gabriel030/agustina-bermejo-app/pull/1738) | Mockup /ayuda v2 en revisión de Gabriel; esqueleto en PR #1723 (borrador) |
 | E36 E36 Re-styling de toda la app #1724 | — | 0 % | 0/10 (est.) | — | Auditoría de pantallas y definición de la paleta cerrada (decisiones de Gabriel pendientes) |
 | P1108 Roles y permisos #1108 | — | 73.8 % | 31/42 | — | — |
 <!-- avance-github:end -->
