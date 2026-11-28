@@ -62,6 +62,15 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
   - Se borran los 15 `*PermissionComparisonIT`.
   - Regla congelada: ningún `ROLE_` fuera de seguridad.
   - **Autorización única para toda la secuencia: se puede tocar `archunit-frozen/`, solo para borrar.**
+- **#1749, mockup APROBADO por Gabriel (28-nov):** https://claude.ai/artifact/U6WqSLSiZ9Lz7pbSsRFReE
+  - Lo que se agrega sobre `/director/permisos`, que sigue llamándose «Roles y permisos»:
+    - pestañas «Por rol» y «Por persona»;
+    - «Cambiar rol» en 2 pasos, con motivo obligatorio y cierre de la sesión de la persona;
+    - grilla filtrada con `?persona=<id>`, con su rol resaltado. Editar desde ahí cambia el permiso del ROL, con el aviso «afecta a N personas»;
+    - «Ver permisos» en LegajoPersonal;
+    - motivo obligatorio también en «Revisar cambios».
+  - Hace falta backend: endpoint para cambiar el rol con motivo, auditoría e invalidación de sesión, y lista del staff con su rol.
+  - Se implementa después de los bloqueantes de P1108 (tope de builds).
 - **Permisos por persona:** no por ahora; mismo rol, mismos permisos. Si aparece el caso, roles personalizados.
 - **#1749:** el rol se asigna en una pantalla propia del Director, «Roles», y la grilla pasa a llamarse «Permisos por rol». Cambiar el rol pide un motivo obligatorio y cierra la sesión de la persona. El mockup se está rehaciendo con los hallazgos de ux-advisor.
 - **E2:** no se hace «Cursos para vos» y la épica queda completa (#1766).
