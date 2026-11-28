@@ -50,6 +50,11 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 - **Regla 17 anulada (#1758):** los releases no esperan a que el anterior esté desplegado. Se van a acumular varios hasta el primer deploy, que es manual y de Gabriel.
 - **E36:** las 5 decisiones están aprobadas: piso de 12 px, duraciones de 120/200/300 ms, sin hover con escala ni rebote, radios por tokens, GlassCard a Card.
 
+### P1108, migración completa (28-nov, noche)
+
+- **Alcance ampliado:** la épica termina con la grilla como única fuente. El orden es: bloqueantes (#1216, #1228, #1246, #1254), test de paridad de toda la matriz en lugar de observar en SHADOW (no hay tráfico real), #1217 y #1247, ENFORCE por defecto en todos los módulos y borrado de `legacyRoles` por módulo con revisión Opus. **Todo antes del primer despliegue.**
+- **#1216, decidido:** el Director pasa por la grilla y se saca el bypass de `PermissionSnapshot`. La semilla replica lo que LEGACY le da hoy. Los permisos de administrar la grilla y los de plata quedan fijos (anti-lockout).
+
 ### Decisiones del cuestionario de specs (28-nov, noche)
 
 - **E2:** se hace «Cursos para vos» en el Inicio (rebanada B, con mockup). **E3:** se cierra con el renombre de pestañas de #1240.
