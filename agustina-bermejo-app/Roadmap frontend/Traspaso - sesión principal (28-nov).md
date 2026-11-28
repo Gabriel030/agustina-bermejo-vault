@@ -50,6 +50,23 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 - **Regla 17 anulada (#1758):** los releases no esperan a que el anterior esté desplegado. Se van a acumular varios hasta el primer deploy, que es manual y de Gabriel.
 - **E36:** las 5 decisiones están aprobadas: piso de 12 px, duraciones de 120/200/300 ms, sin hover con escala ni rebote, radios por tokens, GlassCard a Card.
 
+### Decisiones del cuestionario de specs (28-nov, noche)
+
+- **E2:** se hace «Cursos para vos» en el Inicio (rebanada B, con mockup). **E3:** se cierra con el renombre de pestañas de #1240.
+- **Tablero:** se aplican todos los ajustes. E26 se cierra y lo visual pasa a E36. E25 queda en 19 y E27 en 7. De E16 salen versionado y egreso, se descartan micro-credenciales y CBE, y RPL pasa a E14.
+- **E14:** se cierra como cumplida.
+- **E36:** se aprueba la escala 12/13/14/16/20, con título 28 (24 en móvil) y 36 solo en el saludo. Grilla de notas a 12 px, 5 tonos para los estados, E36-0 primero y como máximo 3 PRs de front a la vez.
+- **E15:** deserción es una baja con motivo ABANDONO, o 2 cuatrimestres sin inscripción. Primero va solo R1 (E15-0 a E15-2).
+- **E5:** el proveedor de WhatsApp es **Brevo**. Hay que pasar la integración a Brevo; hoy habla con Meta Cloud API directo.
+- **E12 y E13:** diferidas.
+- **E19:** ahora solo S9 y S10 (reporte de versión y provisión por instituto). El corte y E20 esperan a que haya instituto y contador.
+- **E17:** stack propio. GlitchTip en el servidor, alertas por Telegram, healthchecks.io y sin Grafana Cloud.
+- **E30:** en paralelo con E36, y se activa al final. Si `sonner` no admite nonce, toast propio. La 30-E queda diferida.
+- **E25-S4 y E32:** sí a los dos. El nightly solo informa las primeras 2 semanas y después falla con regresiones de 10x. 32-D y 32-J diferidas.
+- **#1761:** `contract-break-approved` autorizado. Los totales del acta y de la notificación se separan: «Van a final» y «Promocionadas, falta correlativa».
+- **Segmento ADMINISTRATIVO de difusión:** no incluye al SUBDIRECTOR; son segmentos separados.
+- **Hosting:** abierto. Gabriel pregunta cómo hostear gratis en su propia PC.
+
 ## En vuelo (28-nov, 18 h)
 
 - #1755 (rebanada 3) mergeado como `c4bf330eb`. Hubo que corregir un test de S0 que esperaba REGULAR donde ahora corresponde APPROVAL_PENDING.
