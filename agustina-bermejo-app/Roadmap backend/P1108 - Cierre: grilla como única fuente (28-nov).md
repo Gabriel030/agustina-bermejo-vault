@@ -213,3 +213,7 @@ Bloqueantes (ya en el tablero, en curso, no se diseñan acá): #1216, #1228, #12
 **P5. ¿Se agrega en R5 la verificación de fuente «ningún literal `"ROLE_` fuera de `identity/security` y `shared/permission`», congelada?** Recomiendo que sí: es la única red contra las ramas por rol que cambian el contenido y no el status (el patrón de #1228, #1246 y #1254), que ninguno de los dos niveles de paridad detecta.
 
 **P6. Para R5 a R14 hay que tocar `archunit-frozen/` (solo borrados después de R5). ¿Autorizás de una vez la frase para toda la secuencia, o rebanada por rebanada?** Recomiendo una sola autorización para la secuencia, acotada a «solo borrar líneas del almacén de estas dos reglas», porque cada rebanada ya lleva revisión Opus que verifica exactamente eso.
+
+## Relacionado
+
+- [[P1108 - Catálogo de permisos (28-nov)]]: relevamiento completo de códigos, endpoints, chequeos por rol y huecos.

@@ -6,13 +6,15 @@ repo = ARGV[0] || '/Users/gabrielantonietti/Documents/personal/agustina-bermejo-
 root = File.join(repo, 'backend/src/main/java/com/red_escuela/backend')
 MAP = { 'GetMapping' => 'GET', 'PostMapping' => 'POST', 'PutMapping' => 'PUT', 'PatchMapping' => 'PATCH', 'DeleteMapping' => 'DELETE' }
 def first_path(args)
-  return '' if args.nil?
+  return '' if args.nil? || (args =~ /\A\s*\w+\s*=/ && args !~ /(?:value|path)\s*=/)
   m = args.match(/(?:value|path)\s*=\s*\{?\s*"([^"]*)"/) || args.match(/\A\s*\{?\s*"([^"]*)"/)
   m ? m[1] : (args.strip.empty? || args !~ /["A-Za-z]/ ? '' : '?')
 end
-def security_in(text)
+def security_in(text, consts = {})
   out = []
-  text.scan(/@(RequiresPermissionWithoutInheritance|RequiresPermission)\(\s*code\s*=\s*"([^"]+)"\s*,\s*legacyRoles\s*=\s*"([^"]*)"/m) do |k, c, r|
+  text.scan(/@(RequiresPermissionWithoutInheritance|RequiresPermission)\(\s*code\s*=\s*(?:"([^"]+)"|([A-Z_]+))\s*,\s*legacyRoles\s*=\s*(?:"([^"]*)"|([A-Z_]+))/m) do |k, c, cconst, r, const|
+    c = consts[cconst] || "?#{cconst}" if c.nil?
+    r = consts[const] if r.nil?
     out << { 'kind' => k == 'RequiresPermission' ? 'perm' : 'perm_noinherit', 'code' => c, 'legacy' => r }
   end
   text.scan(/@PreAuthorize\(\s*"((?:[^"\\]|\\.)*)"\s*\)/m) do |e|
@@ -28,7 +30,8 @@ Dir.glob(File.join(root, '**/*Controller.java')).sort.each do |f|
   head_ann = head[(head.rindex(/^import .*;\s*$/) || 0)..-1]
   base = ''
   if (m = head_ann.match(/@RequestMapping\((.*?)\)\s*$/m)) then base = first_path(m[1]) end
-  class_sec = security_in(head_ann)
+  consts = Hash[t.scan(/String\s+([A-Z_]+)\s*=\s*"([^"]*)"/)]
+  class_sec = security_in(head_ann, consts)
   body = t[cls_pos..-1]
   prev_end = 0
   body.to_enum(:scan, /@(Get|Post|Put|Patch|Delete)Mapping(?:\(((?:[^()]|\([^()]*\))*)\))?/).map { Regexp.last_match }.each do |mm|
@@ -42,7 +45,7 @@ Dir.glob(File.join(root, '**/*Controller.java')).sort.each do |f|
     path = (base + first_path(mm[2])).gsub(%r{//+}, '/')
     path = '/' if path.empty?
     res << { 'controller' => f.sub(root + '/', ''), 'line' => line, 'method' => verb, 'path' => path, 'handler' => name,
-             'sec' => security_in(window), 'class_sec' => class_sec }
+             'sec' => security_in(window, consts), 'class_sec' => class_sec }
   end
 end
 puts JSON.pretty_generate(res)

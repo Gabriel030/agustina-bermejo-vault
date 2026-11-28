@@ -14,9 +14,9 @@ Relevamiento generado desde `origin/develop` (commit `9f063d9bb`) el 28-nov-2026
 
 - **236 códigos** en 15 módulos; **109 sensibles** y **12 fijos al Director**.
 - **702 endpoints** en 176 controllers; la matriz CSV tiene 701 filas.
-- Protección declarada: 479 por permiso (`@RequiresPermission`, todavía con `legacyRoles` y modo LEGACY por defecto), **40 por rol (`@PreAuthorize`/SecurityConfig)**, 95 solo autenticado, 25 públicos, 7 `PLATFORM_ADMIN`, **56 sin protección explícita**.
+- Protección declarada: 499 por permiso (`@RequiresPermission`, todavía con `legacyRoles` y modo LEGACY por defecto), **40 por rol (`@PreAuthorize`/SecurityConfig)**, 95 solo autenticado, 26 públicos, 7 `PLATFORM_ADMIN`, **35 sin protección explícita**.
 - Chequeos por nombre de rol pendientes fuera de la infraestructura de permisos: **126** líneas (chequeo programático: 61, constante legacyRoles: 5, PreAuthorize por rol: 60).
-- Códigos que ningún endpoint usa: 2 (más 5 usados solo de forma programática); códigos usados por endpoints y ausentes del catálogo: 0.
+- Códigos que ningún endpoint usa: 2 (más 1 usados solo de forma programática); códigos usados por endpoints y ausentes del catálogo: 0.
 - El Director tiene todos los códigos implícitamente (`PermissionSnapshot.grants`); SUBDIRECTOR hereda ADMINISTRATIVO (`RoleInheritance`) salvo en `@RequiresPermissionWithoutInheritance`. ALUMNO no figura en la grilla.
 
 ### Códigos por módulo y categoría
@@ -88,7 +88,7 @@ Notas, esquemas, mesas de examen, actas y cierres de comisión.
 Carreras, planes, materias, cursos, comisiones, ciclos, períodos, aulas, feriados y asignación de personal.
 
 - Códigos (30): `academicstructure.manage_offering_cycle`, `academicstructure.review_offering_cycle`, `academicstructure.read_offering_cycle_conflicts`, `academicstructure.request_section_modification`, `academicstructure.review_section_modification`, `academicstructure.read_pending_section_modifications`, `academicstructure.manage_classrooms`, `academicstructure.read_classroom_occupancy`, `academicstructure.manage_programs`, `academicstructure.manage_courses`, `academicstructure.change_program_status`, `academicstructure.change_course_status`, `academicstructure.change_catalog_visibility`, `academicstructure.manage_holidays`, `academicstructure.delete_holiday`, `academicstructure.read_instructors`, `academicstructure.read_staff_assignments`, `academicstructure.manage_shift_ranges`, `academicstructure.manage_subjects`, `academicstructure.review_subject`, `academicstructure.change_subject_status`, `academicstructure.manage_sections`, `academicstructure.change_section_status`, `academicstructure.assign_section_instructor`, `academicstructure.remove_section_instructor`, `academicstructure.manage_terms`, `academicstructure.change_term_status`, `academicstructure.manage_term_enrollment_window`, `academicstructure.manage_program_cohorts`, `academicstructure.manage_preceptor_assignments`
-- Endpoints: 134
+- Endpoints: 139
 
 ### Egreso
 Solicitudes de egreso y su revisión.
@@ -106,7 +106,7 @@ Constancias y certificados: emisión, aprobación, plantillas, firmantes, excepc
 Alumnos, personal, cuentas, autenticación, documentos legales, grilla de permisos y asignación de preceptores.
 
 - Códigos (13): `identity.read_staff`, `identity.create_staff`, `identity.update_staff`, `identity.withdraw_staff`, `identity.reactivate_staff`, `identity.reset_staff_password`, `identity.read_students`, `identity.withdraw_student`, `identity.reactivate_student`, `identity.reset_student_password`, `identity.read_academic_settings`, `identity.update_academic_settings`, `identity.read_legal_acceptances`
-- Endpoints: 60
+- Endpoints: 55
 
 ### Notificaciones
 Difusiones, plantillas, audiencias, entrega, reportes y oleadas de invitación.
@@ -134,7 +134,7 @@ Lo que no entra con certeza en ninguna de las anteriores.
 
 ### Sin categoría clara
 
-- `POST /public/monitoring/tunnel?` (shared/errortracking/SentryTunnelController.java:32): propuesta, «Configuración institucional» (túnel público de monitoreo hacia Sentry).
+- `POST /public/monitoring/tunnel` (shared/errortracking/SentryTunnelController.java:32): propuesta, «Configuración institucional» (túnel público de monitoreo hacia Sentry).
 
 ## Catálogo de permisos por categoría
 
@@ -640,9 +640,9 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | EnrollmentFee | GET | `/program-enrollments/{id}/enrollment-fee-exemptions` | `enrollment.read_enrollment_fee` |  |
 | EnrollmentFee | GET | `/program-enrollments/{id}/enrollment-fee-status` | `enrollment.read_enrollment_fee` |  |
 | EnrollmentFee | GET | `/me/program-enrollments/{id}/enrollment-fee-status` | autenticado (autoservicio /me, SecurityConfig) | program-enrollment |
-| InformativeSession | POST | `/informative-sessions` | **sin protección explícita** (solo autenticado) |  |
-| InformativeSession | PUT | `/informative-sessions/{id}` | **sin protección explícita** (solo autenticado) |  |
-| InformativeSession | POST | `/informative-sessions/{id}/cancel` | **sin protección explícita** (solo autenticado) |  |
+| InformativeSession | POST | `/informative-sessions` | `informative_session.manage` |  |
+| InformativeSession | PUT | `/informative-sessions/{id}` | `informative_session.manage` |  |
+| InformativeSession | POST | `/informative-sessions/{id}/cancel` | `informative_session.manage` |  |
 | MeCourseAdmissionPreview | GET | `/me/course-enrollment-preview` | autenticado (autoservicio /me, SecurityConfig) |  |
 | MeCourseEnrollment | GET | `/me/course-enrollments` | autenticado (autoservicio /me, SecurityConfig) |  |
 | MeEnrollmentChange | GET | `/me/section-enrollments/{id}/change-section-candidates` | autenticado (autoservicio /me, SecurityConfig) | section-enrollment |
@@ -813,7 +813,7 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | TeacherGradeGrid | GET | `/program-sections/{id}/grade-grid` | `evaluation.read_grade_grid` | section-instructor |
 | TeacherGradeGrid | GET | `/course-sections/{id}/grade-grid` | `evaluation.read_grade_grid` | course-section-instructor |
 
-### Estructura académica (134)
+### Estructura académica (139)
 
 | Controller | Método | Ruta | Permiso o regla | Ownership |
 |---|---|---|---|---|
@@ -951,6 +951,11 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | Term | POST | `/terms/{id}/enrollment/open` | `academicstructure.manage_term_enrollment_window` |  |
 | Term | POST | `/terms/{id}/enrollment/close` | `academicstructure.manage_term_enrollment_window` |  |
 | Term | POST | `/terms/{id}/enrollment/clear-override` | `academicstructure.manage_term_enrollment_window` |  |
+| PreceptorAssignment | GET | `/preceptor-assignments` | `academicstructure.manage_preceptor_assignments` |  |
+| PreceptorAssignment | POST | `/preceptor-assignments` | `academicstructure.manage_preceptor_assignments` |  |
+| PreceptorAssignment | DELETE | `/preceptor-assignments/{id}` | `academicstructure.manage_preceptor_assignments` |  |
+| PreceptorAssignment | PUT | `/preceptor-assignments/subject-sections/{subjectSectionId}` | `academicstructure.manage_preceptor_assignments` |  |
+| PreceptorAssignment | PUT | `/preceptor-assignments/course-sections/{courseSectionId}` | `academicstructure.manage_preceptor_assignments` |  |
 
 ### Egreso (16)
 
@@ -1052,7 +1057,7 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | MeProcedure | GET | `/me/procedures/approved` | autenticado (autoservicio /me, SecurityConfig) |  |
 | MeProcedure | GET | `/me/procedures/approved/{documentType}/{id}/pdf` | autenticado (autoservicio /me, SecurityConfig) |  |
 
-### Personas y accesos (60)
+### Personas y accesos (55)
 
 | Controller | Método | Ruta | Permiso o regla | Ownership |
 |---|---|---|---|---|
@@ -1097,11 +1102,6 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | Person | PUT | `/me/notification-preferences` | autenticado (autoservicio /me, SecurityConfig) |  |
 | Person | POST | `/me/avatar` | autenticado (autoservicio /me, SecurityConfig) |  |
 | Person | GET | `/me/avatar` | autenticado (autoservicio /me, SecurityConfig) |  |
-| PreceptorAssignment | GET | `/preceptor-assignments` | **sin protección explícita** (solo autenticado) |  |
-| PreceptorAssignment | POST | `/preceptor-assignments` | **sin protección explícita** (solo autenticado) |  |
-| PreceptorAssignment | DELETE | `/preceptor-assignments/{id}` | **sin protección explícita** (solo autenticado) |  |
-| PreceptorAssignment | PUT | `/preceptor-assignments/subject-sections/{subjectSectionId}` | **sin protección explícita** (solo autenticado) |  |
-| PreceptorAssignment | PUT | `/preceptor-assignments/course-sections/{courseSectionId}` | **sin protección explícita** (solo autenticado) |  |
 | Staff | POST | `/staff` | `identity.create_staff` |  |
 | Staff | PUT | `/staff/{id}` | `identity.update_staff` |  |
 | Staff | GET | `/staff` | `identity.read_staff` |  |
@@ -1146,18 +1146,18 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | MeNotification | GET | `/me/notifications/unread-count` | autenticado (autoservicio /me, SecurityConfig) |  |
 | MeNotification | POST | `/me/notifications/{id}/read` | autenticado (autoservicio /me, SecurityConfig) | notification |
 | SimulatedEmail | GET | `/notification-deliveries/simulated` | `notification.read_simulated_deliveries` | n/d |
-| InvitationWave | POST | `/invitation-waves` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | GET | `/invitation-waves` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | GET | `/invitation-waves/settings` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | GET | `/invitation-waves/import-batches` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | GET | `/invitation-waves/{id}` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | GET | `/invitation-waves/{id}/recipients` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | GET | `/invitation-waves/{id}/report.csv` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | POST | `/invitation-waves/{id}/start` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | POST | `/invitation-waves/{id}/pause` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | POST | `/invitation-waves/{id}/resume` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | POST | `/invitation-waves/{id}/cancel` | **sin protección explícita** (solo autenticado) |  |
-| InvitationWave | POST | `/invitation-waves/{id}/retry-failed` | **sin protección explícita** (solo autenticado) |  |
+| InvitationWave | POST | `/invitation-waves` | `notification.manage_invitation_waves` |  |
+| InvitationWave | GET | `/invitation-waves` | `notification.read_invitation_waves` |  |
+| InvitationWave | GET | `/invitation-waves/settings` | `notification.read_invitation_waves` |  |
+| InvitationWave | GET | `/invitation-waves/import-batches` | `notification.read_invitation_waves` |  |
+| InvitationWave | GET | `/invitation-waves/{id}` | `notification.read_invitation_waves` |  |
+| InvitationWave | GET | `/invitation-waves/{id}/recipients` | `notification.read_invitation_waves` |  |
+| InvitationWave | GET | `/invitation-waves/{id}/report.csv` | `notification.read_invitation_waves` |  |
+| InvitationWave | POST | `/invitation-waves/{id}/start` | `notification.send_invitation_wave` |  |
+| InvitationWave | POST | `/invitation-waves/{id}/pause` | `notification.manage_invitation_waves` |  |
+| InvitationWave | POST | `/invitation-waves/{id}/resume` | `notification.send_invitation_wave` |  |
+| InvitationWave | POST | `/invitation-waves/{id}/cancel` | `notification.send_invitation_wave` |  |
+| InvitationWave | POST | `/invitation-waves/{id}/retry-failed` | `notification.send_invitation_wave` |  |
 | CollectionReminderMetrics | GET | `/notification-metrics/collection-reminders` | `notification.read_collection_reminder_metrics` |  |
 
 ### Configuración institucional (17)
@@ -1205,7 +1205,7 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 
 | Controller | Método | Ruta | Permiso o regla | Ownership |
 |---|---|---|---|---|
-| SentryTunnel | POST | `/public/monitoring/tunnel?` | **sin protección explícita** (solo autenticado) | n/d |
+| SentryTunnel | POST | `/public/monitoring/tunnel` | pública |  |
 
 ## Mapeo categoría y módulo
 
@@ -1220,14 +1220,14 @@ Regla: permiso (`código`), rol (`@PreAuthorize` o SecurityConfig), autenticado 
 | Egreso | `graduation` | `graduation/controller` |
 | Documentos y constancias | `certificate`, `document` | `graduation/certificate`, `graduation/procedure` |
 | Personas y accesos | `identity` | `identity/controller` |
-| Notificaciones | `notification` | `notification/broadcast`, `notification/controller`, `notification/invitation` |
+| Notificaciones | `notification` | `notification/broadcast`, `notification/controller` |
 | Configuración institucional | `platform` | `platform/controller` |
 | Auditoría e importación | `audit`, `dataimport` |  |
 | Sin categoría clara |  | `shared/errortracking` |
 
 ## Chequeos por nombre de rol pendientes
 
-Los que la migración tiene que eliminar o convertir a permiso. Incluyen además las **479 anotaciones `@RequiresPermission`** que todavía llevan `legacyRoles` (y se borran cuando el módulo pase a ENFORCE). Se excluyen `shared/permission` y, listados aparte, `config/` y `shared/audit` (infraestructura que lee roles sin decidir negocio).
+Los que la migración tiene que eliminar o convertir a permiso. Incluyen además las **499 anotaciones `@RequiresPermission`** que todavía llevan `legacyRoles` (y se borran cuando el módulo pase a ENFORCE). Se excluyen `shared/permission` y, listados aparte, `config/` y `shared/audit` (infraestructura que lee roles sin decidir negocio).
 
 ### chequeo programático (61)
 
@@ -1376,66 +1376,45 @@ Los que la migración tiene que eliminar o convertir a permiso. Incluyen además
 
 ## Huecos
 
-### Endpoints sin protección explícita (56)
+### Endpoints sin protección explícita (35)
 
 Caen en `anyRequest().access(authenticatedExceptPlatformAdmin)` de SecurityConfig: cualquier usuario autenticado salvo PLATFORM_ADMIN. No incluye `/me/**` (autoservicio por identidad) ni los públicos.
 
-- `GET /courses` (`academicstructure/controller/CourseController.java:105`), ownership 
-- `GET /courses/{id}` (`academicstructure/controller/CourseController.java:119`), ownership 
-- `GET /courses/{id}/pricing` (`academicstructure/controller/CourseController.java:124`), ownership 
-- `GET /course-subjects/{id}/sections` (`academicstructure/controller/CourseSectionController.java:54`), ownership 
-- `GET /course-sections/{id}` (`academicstructure/controller/CourseSectionController.java:59`), ownership 
-- `GET /course-sections/{id}/instructors` (`academicstructure/controller/CourseSectionController.java:72`), ownership 
-- `GET /courses/{id}/subjects` (`academicstructure/controller/CourseSubjectController.java:44`), ownership 
-- `GET /course-subjects/{id}` (`academicstructure/controller/CourseSubjectController.java:49`), ownership 
-- `GET /programs/{id}/curriculum-plans` (`academicstructure/controller/CurriculumPlanController.java:60`), ownership 
-- `GET /curriculum-plans/{id}` (`academicstructure/controller/CurriculumPlanController.java:72`), ownership 
-- `GET /curriculum-plans/{id}/subjects` (`academicstructure/controller/CurriculumPlanController.java:95`), ownership 
-- `GET /elective-groups` (`academicstructure/controller/ElectiveGroupController.java:45`), ownership 
-- `GET /elective-groups/{id}` (`academicstructure/controller/ElectiveGroupController.java:50`), ownership 
-- `GET /programs/{id}/elective-groups` (`academicstructure/controller/ElectiveGroupController.java:55`), ownership 
-- `GET /holidays` (`academicstructure/controller/HolidayController.java:40`), ownership 
-- `GET /programs` (`academicstructure/controller/ProgramController.java:72`), ownership 
-- `GET /programs/{id}` (`academicstructure/controller/ProgramController.java:87`), ownership 
-- `GET /programs/{id}/pricing` (`academicstructure/controller/ProgramController.java:92`), ownership 
-- `GET /programs/{id}/subjects` (`academicstructure/controller/ProgramSubjectController.java:49`), ownership 
-- `GET /program-subjects/{id}` (`academicstructure/controller/ProgramSubjectController.java:54`), ownership 
-- `GET /program-subjects/{id}/prerequisites` (`academicstructure/controller/ProgramSubjectController.java:80`), ownership 
-- `GET /program-subjects/{id}/corequisites` (`academicstructure/controller/ProgramSubjectController.java:99`), ownership 
-- `GET /subjects` (`academicstructure/controller/SubjectController.java:79`), ownership 
-- `GET /subjects/{id}` (`academicstructure/controller/SubjectController.java:84`), ownership 
-- `GET /subjects/{id}/sections` (`academicstructure/controller/SubjectSectionController.java:54`), ownership 
-- `GET /program-sections/{id}` (`academicstructure/controller/SubjectSectionController.java:59`), ownership 
-- `GET /program-sections/{id}/instructors` (`academicstructure/controller/SubjectSectionController.java:72`), ownership 
-- `GET /terms` (`academicstructure/controller/TermController.java:90`), ownership 
-- `GET /terms/{id}` (`academicstructure/controller/TermController.java:95`), ownership 
-- `GET /annual-upfront-terms/current` (`billing/annualupfront/controller/AnnualUpfrontTermsController.java:33`), ownership 
-- `GET /annual-upfront-terms/versions/{versionNumber}` (`billing/annualupfront/controller/AnnualUpfrontTermsController.java:38`), ownership 
-- `GET /payment-config` (`billing/controller/PaymentGatewayConfigController.java:54`), ownership 
-- `GET /payment-config/qr-image` (`billing/controller/PaymentGatewayConfigController.java:73`), ownership 
-- `POST /informative-sessions` (`enrollment/controller/InformativeSessionController.java:38`), ownership 
-- `PUT /informative-sessions/{id}` (`enrollment/controller/InformativeSessionController.java:45`), ownership 
-- `POST /informative-sessions/{id}/cancel` (`enrollment/controller/InformativeSessionController.java:51`), ownership 
-- `GET /informative-sessions` (`enrollment/controller/MeInformativeSessionController.java:32`), ownership 
-- `POST /informative-sessions/{id}/register` (`enrollment/controller/MeInformativeSessionController.java:39`), ownership 
-- `GET /preceptor-assignments` (`identity/controller/PreceptorAssignmentController.java:56`), ownership 
-- `POST /preceptor-assignments` (`identity/controller/PreceptorAssignmentController.java:64`), ownership 
-- `DELETE /preceptor-assignments/{id}` (`identity/controller/PreceptorAssignmentController.java:72`), ownership 
-- `PUT /preceptor-assignments/subject-sections/{subjectSectionId}` (`identity/controller/PreceptorAssignmentController.java:79`), ownership 
-- `PUT /preceptor-assignments/course-sections/{courseSectionId}` (`identity/controller/PreceptorAssignmentController.java:88`), ownership 
-- `POST /invitation-waves` (`notification/invitation/controller/InvitationWaveController.java:102`), ownership 
-- `GET /invitation-waves` (`notification/invitation/controller/InvitationWaveController.java:109`), ownership 
-- `GET /invitation-waves/settings` (`notification/invitation/controller/InvitationWaveController.java:116`), ownership 
-- `GET /invitation-waves/import-batches` (`notification/invitation/controller/InvitationWaveController.java:122`), ownership 
-- `GET /invitation-waves/{id}` (`notification/invitation/controller/InvitationWaveController.java:128`), ownership 
-- `GET /invitation-waves/{id}/recipients` (`notification/invitation/controller/InvitationWaveController.java:134`), ownership 
-- `GET /invitation-waves/{id}/report.csv` (`notification/invitation/controller/InvitationWaveController.java:147`), ownership 
-- `POST /invitation-waves/{id}/start` (`notification/invitation/controller/InvitationWaveController.java:158`), ownership 
-- `POST /invitation-waves/{id}/pause` (`notification/invitation/controller/InvitationWaveController.java:164`), ownership 
-- `POST /invitation-waves/{id}/resume` (`notification/invitation/controller/InvitationWaveController.java:170`), ownership 
-- `POST /invitation-waves/{id}/cancel` (`notification/invitation/controller/InvitationWaveController.java:176`), ownership 
-- `POST /invitation-waves/{id}/retry-failed` (`notification/invitation/controller/InvitationWaveController.java:182`), ownership 
-- `POST /public/monitoring/tunnel?` (`shared/errortracking/SentryTunnelController.java:32`)
+- `GET /courses` (`academicstructure/controller/CourseController.java:105`)
+- `GET /courses/{id}` (`academicstructure/controller/CourseController.java:119`)
+- `GET /courses/{id}/pricing` (`academicstructure/controller/CourseController.java:124`)
+- `GET /course-subjects/{id}/sections` (`academicstructure/controller/CourseSectionController.java:54`)
+- `GET /course-sections/{id}` (`academicstructure/controller/CourseSectionController.java:59`)
+- `GET /course-sections/{id}/instructors` (`academicstructure/controller/CourseSectionController.java:72`)
+- `GET /courses/{id}/subjects` (`academicstructure/controller/CourseSubjectController.java:44`)
+- `GET /course-subjects/{id}` (`academicstructure/controller/CourseSubjectController.java:49`)
+- `GET /programs/{id}/curriculum-plans` (`academicstructure/controller/CurriculumPlanController.java:60`)
+- `GET /curriculum-plans/{id}` (`academicstructure/controller/CurriculumPlanController.java:72`)
+- `GET /curriculum-plans/{id}/subjects` (`academicstructure/controller/CurriculumPlanController.java:95`)
+- `GET /elective-groups` (`academicstructure/controller/ElectiveGroupController.java:45`)
+- `GET /elective-groups/{id}` (`academicstructure/controller/ElectiveGroupController.java:50`)
+- `GET /programs/{id}/elective-groups` (`academicstructure/controller/ElectiveGroupController.java:55`)
+- `GET /holidays` (`academicstructure/controller/HolidayController.java:40`)
+- `GET /programs` (`academicstructure/controller/ProgramController.java:72`)
+- `GET /programs/{id}` (`academicstructure/controller/ProgramController.java:87`)
+- `GET /programs/{id}/pricing` (`academicstructure/controller/ProgramController.java:92`)
+- `GET /programs/{id}/subjects` (`academicstructure/controller/ProgramSubjectController.java:49`)
+- `GET /program-subjects/{id}` (`academicstructure/controller/ProgramSubjectController.java:54`)
+- `GET /program-subjects/{id}/prerequisites` (`academicstructure/controller/ProgramSubjectController.java:80`)
+- `GET /program-subjects/{id}/corequisites` (`academicstructure/controller/ProgramSubjectController.java:99`)
+- `GET /subjects` (`academicstructure/controller/SubjectController.java:79`)
+- `GET /subjects/{id}` (`academicstructure/controller/SubjectController.java:84`)
+- `GET /subjects/{id}/sections` (`academicstructure/controller/SubjectSectionController.java:54`)
+- `GET /program-sections/{id}` (`academicstructure/controller/SubjectSectionController.java:59`)
+- `GET /program-sections/{id}/instructors` (`academicstructure/controller/SubjectSectionController.java:72`)
+- `GET /terms` (`academicstructure/controller/TermController.java:90`)
+- `GET /terms/{id}` (`academicstructure/controller/TermController.java:95`)
+- `GET /annual-upfront-terms/current` (`billing/annualupfront/controller/AnnualUpfrontTermsController.java:33`)
+- `GET /annual-upfront-terms/versions/{versionNumber}` (`billing/annualupfront/controller/AnnualUpfrontTermsController.java:38`)
+- `GET /payment-config` (`billing/controller/PaymentGatewayConfigController.java:54`)
+- `GET /payment-config/qr-image` (`billing/controller/PaymentGatewayConfigController.java:73`)
+- `GET /informative-sessions` (`enrollment/controller/MeInformativeSessionController.java:32`)
+- `POST /informative-sessions/{id}/register` (`enrollment/controller/MeInformativeSessionController.java:39`)
 
 ### Protegidos por rol y no por permiso (40)
 
@@ -1485,12 +1464,8 @@ Caen en `anyRequest().access(authenticatedExceptPlatformAdmin)` de SecurityConfi
 - `certificate.approve`: Aprobar constancias
 - `certificate.audit_view`: Consultar la auditoría de constancias
 
-### Códigos usados solo de forma programática (5)
+### Códigos usados solo de forma programática (1)
 
-- `notification.read_invitation_waves` en `notification/invitation/controller/InvitationWaveController.java`
-- `notification.manage_invitation_waves` en `notification/invitation/controller/InvitationWaveController.java`
-- `notification.send_invitation_wave` en `notification/invitation/controller/InvitationWaveController.java`
-- `informative_session.manage` en `enrollment/controller/InformativeSessionController.java`
 - `attendance.read_all_change_requests` en `attendance/specialist/AttendanceChangeRequestScopeResolver.java`
 
 ### Códigos usados por endpoints y ausentes del catálogo (0)
@@ -1506,70 +1481,13 @@ Al pasar a ENFORCE cambia quién entra. Se compara la unión de `legacyRoles` de
 
 ### Matriz CSV contra el código
 
-- Filas del CSV sin endpoint en el código: 1 → `POST /public/monitoring/tunnel`
-- Endpoints del código sin fila en el CSV: 2 → `GET /notification-deliveries/simulated`, `POST /public/monitoring/tunnel?`
+- Filas del CSV sin endpoint en el código: 0
+- Endpoints del código sin fila en el CSV: 1 → `GET /notification-deliveries/simulated`
 - Rutas duplicadas con la misma firma normalizada: 0
-- Filas donde los roles ALLOW del CSV no coinciden con el `legacyRoles`/`hasRole` de la anotación (con herencia, y aceptando DIRECTOR extra): **60**
-  - `GET /staff/{id}/assignments`: CSV ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación ADMINISTRATIVO,DIRECTOR,DOCENTE,SUBDIRECTOR (`academicstructure/controller/StaffAssignmentController.java:20`)
-  - `POST /subject-sections/{sectionId}/announcements`: CSV DIRECTOR contra anotación DOCENTE,DIRECTOR (`announcement/controller/AnnouncementController.java:83`)
-  - `POST /course-sections/{sectionId}/announcements`: CSV DIRECTOR contra anotación DOCENTE,DIRECTOR (`announcement/controller/AnnouncementController.java:91`)
-  - `GET /subject-sections/{sectionId}/announcements`: CSV DIRECTOR contra anotación DOCENTE,DIRECTOR (`announcement/controller/AnnouncementController.java:99`)
-  - `GET /course-sections/{sectionId}/announcements`: CSV DIRECTOR contra anotación DOCENTE,DIRECTOR (`announcement/controller/AnnouncementController.java:105`)
-  - `PUT /announcements/{id}`: CSV DIRECTOR contra anotación DOCENTE,DIRECTOR (`announcement/controller/AnnouncementController.java:153`)
-  - `GET /announcements/{id}/recipients`: CSV PRECEPTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,DIRECTOR (`announcement/controller/AnnouncementController.java:162`)
-  - `DELETE /announcements/{id}`: CSV DIRECTOR contra anotación DOCENTE,DIRECTOR (`announcement/controller/AnnouncementController.java:171`)
-  - `POST /attendance/{id}/change-requests`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceChangeRequestController.java:69`)
-  - `POST /course-sections/{id}/attendance`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:159`)
-  - `POST /attendance/{id}/justification-proof`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:177`)
-  - `GET /program-sections/{id}/roster`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:222`)
-  - `GET /course-sections/{id}/roster`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:229`)
-  - `GET /program-sections/{id}/class-sessions/{date}`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:236`)
-  - `GET /course-sections/{id}/class-sessions/{date}`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:244`)
-  - `POST /program-sections/{id}/class-sessions/{date}/cancel`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:252`)
-  - `POST /course-sections/{id}/class-sessions/{date}/cancel`: CSV  contra anotación DOCENTE (`attendance/controller/AttendanceController.java:259`)
-  - `GET /program-sections/{id}/attendance/history`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`attendance/controller/AttendanceController.java:266`)
-  - `GET /course-sections/{id}/attendance/history`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`attendance/controller/AttendanceController.java:273`)
-  - `GET /program-sections/{id}/attendance/absence-report`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`attendance/controller/AttendanceController.java:280`)
-  - `GET /course-sections/{id}/attendance/absence-report`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`attendance/controller/AttendanceController.java:288`)
-  - `GET /program-sections/{id}/attendance/export`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`attendance/controller/AttendanceController.java:296`)
-  - `GET /course-sections/{id}/attendance/export`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`attendance/controller/AttendanceController.java:305`)
-  - `POST /me/program-enrollments/{id}/advance-enrollment-fee`: CSV  contra anotación ALUMNO (`billing/advanceenrollmentfee/controller/AdvanceEnrollmentFeeController.java:23`)
-  - `POST /me/annual-upfront-requests/{id}/discard`: CSV  contra anotación ALUMNO (`billing/annualupfront/controller/AnnualUpfrontRequestController.java:34`)
-  - `POST /me/program-enrollments/{id}/annual-upfront-requests`: CSV  contra anotación ALUMNO (`billing/annualupfront/controller/AnnualUpfrontRequestController.java:41`)
-  - `GET /authorization-requests/{id}`: CSV SUBDIRECTOR,DIRECTOR contra anotación ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`billing/authorization/controller/AuthorizationRequestController.java:62`)
-  - `POST /authorization-requests/{id}/withdraw`: CSV SUBDIRECTOR,DIRECTOR contra anotación ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`billing/authorization/controller/AuthorizationRequestController.java:84`)
-  - `POST /course-enrollments/{id}/payment-plan`: CSV ADMINISTRATIVO,SUBDIRECTOR contra anotación ADMINISTRATIVO,ALUMNO (`billing/controller/PaymentPlanSelectionController.java:31`)
-  - `POST /program-enrollments/{id}/payment-plan`: CSV ADMINISTRATIVO,SUBDIRECTOR contra anotación ADMINISTRATIVO,ALUMNO (`billing/controller/PaymentPlanSelectionController.java:39`)
-  - `GET /year-billing-templates/{id}/cohorts`: CSV ALUMNO,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación ADMINISTRATIVO,DIRECTOR,ALUMNO (`billing/controller/ProgramYearBillingTemplateController.java:94`)
-  - `GET /program-sections/{id}/closure-sheet`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`evaluation/controller/CommissionClosureController.java:88`)
-  - `POST /program-sections/{id}/closure/confirm`: CSV  contra anotación DOCENTE (`evaluation/controller/CommissionClosureController.java:100`)
-  - `POST /course-sections/{id}/closure/confirm`: CSV  contra anotación DOCENTE (`evaluation/controller/CommissionClosureController.java:107`)
-  - `PUT /program-sections/{id}/closure/students/{enrollmentId}/observation`: CSV  contra anotación DOCENTE (`evaluation/controller/CommissionClosureController.java:114`)
-  - `PUT /course-sections/{id}/closure/students/{enrollmentId}/observation`: CSV  contra anotación DOCENTE (`evaluation/controller/CommissionClosureController.java:123`)
-  - `GET /exam-boards/{id}/acta`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación PRECEPTOR,ADMINISTRATIVO,DIRECTOR,DOCENTE,SUBDIRECTOR (`evaluation/controller/ExamBoardActaController.java:36`)
-  - `GET /exam-boards/{id}`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación PRECEPTOR,ADMINISTRATIVO,DIRECTOR,DOCENTE,SUBDIRECTOR (`evaluation/controller/ExamBoardController.java:68`)
-  - `GET /exam-boards/{id}/registrations`: CSV PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación PRECEPTOR,ADMINISTRATIVO,DIRECTOR,DOCENTE,SUBDIRECTOR (`evaluation/controller/ExamBoardController.java:89`)
-  - `PUT /exam-boards/{id}/final-grades`: CSV  contra anotación DOCENTE (`evaluation/controller/ExamBoardFinalGradesController.java:27`)
-  - `POST /grade-items/{id}/recovery`: CSV  contra anotación DOCENTE (`evaluation/controller/ExamRecoveryController.java:30`)
-  - `POST /section-enrollments/{id}/grade-items`: CSV  contra anotación DOCENTE (`evaluation/controller/GradeItemController.java:31`)
-  - `POST /course-section-enrollments/{id}/grade-items`: CSV  contra anotación DOCENTE (`evaluation/controller/GradeItemController.java:39`)
-  - `POST /program-sections/{id}/grade-items/publish`: CSV  contra anotación DOCENTE (`evaluation/controller/GradePublicationController.java:34`)
-  - `POST /course-sections/{id}/grade-items/publish`: CSV  contra anotación DOCENTE (`evaluation/controller/GradePublicationController.java:42`)
-  - `GET /me/section-evaluation-configs/{sectionId}`: CSV  contra anotación DOCENTE (`evaluation/controller/MeSectionEvaluationConfigController.java:58`)
-  - `PUT /me/section-evaluation-configs/{sectionId}`: CSV  contra anotación DOCENTE (`evaluation/controller/MeSectionEvaluationConfigController.java:65`)
-  - `POST /me/section-evaluation-configs/{sectionId}/submit`: CSV  contra anotación DOCENTE (`evaluation/controller/MeSectionEvaluationConfigController.java:74`)
-  - `GET /me/course-section-evaluation-configs/{courseSectionId}`: CSV  contra anotación DOCENTE (`evaluation/controller/MeSectionEvaluationConfigController.java:88`)
-  - `PUT /me/course-section-evaluation-configs/{courseSectionId}`: CSV  contra anotación DOCENTE (`evaluation/controller/MeSectionEvaluationConfigController.java:96`)
-  - `POST /me/course-section-evaluation-configs/{courseSectionId}/submit`: CSV  contra anotación DOCENTE (`evaluation/controller/MeSectionEvaluationConfigController.java:105`)
-  - `GET /program-sections/{id}/grade-grid`: CSV  contra anotación DOCENTE (`evaluation/controller/TeacherGradeGridController.java:28`)
-  - `GET /course-sections/{id}/grade-grid`: CSV  contra anotación DOCENTE (`evaluation/controller/TeacherGradeGridController.java:35`)
-  - `GET /exam-boards/{id}/exam-certificates/candidates`: CSV ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`graduation/certificate/exam/controller/ExamBoardCertificateController.java:34`)
-  - `POST /exam-boards/{id}/exam-certificates/batch`: CSV ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`graduation/certificate/exam/controller/ExamBoardCertificateController.java:41`)
-  - `GET /exam-certificates/{id}/pdf`: CSV ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación DOCENTE,ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`graduation/certificate/exam/controller/ExamCertificateController.java:36`)
-  - `GET /certificate-exceptions/{id}`: CSV SUBDIRECTOR,DIRECTOR contra anotación ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`graduation/certificate/regular/controller/CertificateExceptionController.java:90`)
-  - `POST /certificate-exceptions/{id}/withdraw`: CSV SUBDIRECTOR,DIRECTOR contra anotación ADMINISTRATIVO,DIRECTOR,SUBDIRECTOR (`graduation/certificate/regular/controller/CertificateExceptionController.java:108`)
-  - `GET /backups/status`: CSV DIRECTOR contra anotación DIRECTOR,PLATFORM_ADMIN (`platform/controller/BackupStatusController.java:21`)
-  - `GET /me/payment-methods`: CSV ALUMNO,DOCENTE,PRECEPTOR,ADMINISTRATIVO,SUBDIRECTOR,DIRECTOR contra anotación ALUMNO,DOCENTE,PRECEPTOR,ADMINISTRATIVO,DIRECTOR (`platform/controller/MyPaymentMethodsController.java:20`)
+- Comparación de roles ALLOW del CSV contra el `legacyRoles` o `hasRole` de la anotación (con herencia, aceptando DIRECTOR extra): 58 filas difieren.
+  - **El CSV permite un rol que la anotación no lista** (0):
+  - **El CSV niega un rol que la anotación lista** (58): 57 con ownership declarado (la fila prueba un actor sin vínculo, esperable) y 1 sin ownership. Los sin ownership:
+    - `GET /backups/status`: falta PLATFORM_ADMIN en el CSV (`platform/controller/BackupStatusController.java:21`)
 
 ## Cómo regenerarlo
 

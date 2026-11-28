@@ -144,11 +144,11 @@ eps.each do |e|
   expected = if e['kind'] == :perm
                base = e['legacy']; base = expand(base) unless e['rule'].include?('sin herencia'); base
              else
-               (e['sec'].find { |s| s['expr'] } || e['class_sec'].find { |s| s['expr'] })['expr'].scan(/'([A-Z_]+)'/).flatten
+               expand((e['sec'].find { |s| s['expr'] } || e['class_sec'].find { |s| s['expr'] })['expr'].scan(/'([A-Z_]+)'/).flatten)
              end
   next if e['kind'] == :role && e['rule'] =~ /#request|\band\b/
   next if (allowed.sort == expected.sort) || (e['kind'] == :perm && allowed.sort == (expected | ['DIRECTOR']).sort)
-  mismatch << [e, allowed, expected]
+  mismatch << [e, allowed, expected, (allowed - expected - ['DIRECTOR']), (expected - allowed)]
 end
 
 # --- render
@@ -238,7 +238,7 @@ end
 o << "## Huecos\n"
 o << "### Endpoints sin protección explícita (#{eps.count { |e| e['kind'] == :gap }})\n"
 o << "Caen en `anyRequest().access(authenticatedExceptPlatformAdmin)` de SecurityConfig: cualquier usuario autenticado salvo PLATFORM_ADMIN. No incluye `/me/**` (autoservicio por identidad) ni los públicos.\n"
-eps.select { |e| e['kind'] == :gap }.each { |e| o << "- `#{e['method']} #{e['path']}` (`#{e['controller']}:#{e['line']}`)#{e['own'] ? ", ownership #{e['own']}" : ''}" }
+eps.select { |e| e['kind'] == :gap }.each { |e| o << "- `#{e['method']} #{e['path']}` (`#{e['controller']}:#{e['line']}`)#{e['own'].to_s.empty? ? '' : ", ownership #{e['own']}"}" }
 o << ""
 o << "### Protegidos por rol y no por permiso (#{eps.count { |e| e['kind'] == :role }})\n"
 eps.select { |e| e['kind'] == :role }.sort_by { |e| [e['cat'], e['controller']] }.each { |e| o << "- `#{e['method']} #{e['path']}` #{e['rule']} (`#{e['controller']}:#{e['line']}`)" }
@@ -269,8 +269,14 @@ o << "### Matriz CSV contra el código\n"
 o << "- Filas del CSV sin endpoint en el código: #{csv_only.size}#{csv_only.empty? ? '' : ' → ' + csv_only.first(30).map { |k| "`#{k}`" }.join(', ')}"
 o << "- Endpoints del código sin fila en el CSV: #{code_only.size}#{code_only.empty? ? '' : ' → ' + code_only.first(30).map { |e| "`#{e['method']} #{e['path']}`" }.join(', ')}"
 o << "- Rutas duplicadas con la misma firma normalizada: #{dups.size}#{dups.empty? ? '' : ' → ' + dups.keys.first(15).map { |k| "`#{k}`" }.join(', ')}"
-o << "- Filas donde los roles ALLOW del CSV no coinciden con el `legacyRoles`/`hasRole` de la anotación (con herencia, y aceptando DIRECTOR extra): **#{mismatch.size}**"
-mismatch.first(60).each { |e, a, x| o << "  - `#{e['method']} #{e['path']}`: CSV #{a.join(',')} contra anotación #{x.join(',')} (`#{e['controller']}:#{e['line']}`)" }
+extra = mismatch.select { |m| !m[3].empty? }
+short = mismatch.select { |m| m[3].empty? }
+short_own = short.reject { |m| m[0]['own'].to_s.empty? }
+o << "- Comparación de roles ALLOW del CSV contra el `legacyRoles` o `hasRole` de la anotación (con herencia, aceptando DIRECTOR extra): #{mismatch.size} filas difieren."
+o << "  - **El CSV permite un rol que la anotación no lista** (#{extra.size}):"
+extra.each { |e, a, x, ex, _| o << "    - `#{e['method']} #{e['path']}`: sobra #{ex.join(',')} en el CSV (CSV #{a.join(',')} contra anotación #{x.join(',')}) (`#{e['controller']}:#{e['line']}`)" }
+o << "  - **El CSV niega un rol que la anotación lista** (#{short.size}): #{short_own.size} con ownership declarado (la fila prueba un actor sin vínculo, esperable) y #{short.size - short_own.size} sin ownership. Los sin ownership:"
+short.select { |m| m[0]['own'].to_s.empty? }.each { |e, a, x, _, fal| o << "    - `#{e['method']} #{e['path']}`: falta #{fal.join(',')} en el CSV (`#{e['controller']}:#{e['line']}`)" }
 o << ""
 o << "## Cómo regenerarlo\n"
 o << "Scripts en Ruby (el de macOS, 2.6) en `agustina-bermejo-vault/agustina-bermejo-app/_tools/permisos/`:\n"
