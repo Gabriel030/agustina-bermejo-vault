@@ -46,33 +46,31 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 - **Contrato:** `contract-break-approved` autorizado en #1743 (enum `enrollmentStatus` + `APPROVAL_PENDING`).
 - **E28-F:** P28-24 ya estaba hecho y S7 se descartó.
 - **E21 y E23:** Gabriel aprobó los PDF del certificado y de las constancias R1 y N1. El logo de la paloma azul es el logo por defecto y sigue editable (#1752).
-- **Release 33:** se abre después de que entre la rebanada 3 (#1755).
+- **Release 33:** sale de `c4bf330eb` (incluye la rebanada 3). Gabriel autorizó `contract-break-approved` para el release.
+- **Regla 17 anulada (#1758):** los releases no esperan a que el anterior esté desplegado. Se van a acumular varios hasta el primer deploy, que es manual y de Gabriel.
+- **E36:** las 5 decisiones están aprobadas: piso de 12 px, duraciones de 120/200/300 ms, sin hover con escala ni rebote, radios por tokens, GlassCard a Card.
 
-## En vuelo
+## En vuelo (28-nov, 18 h)
 
-- **#1755, rebanada 3 de E34-A** (término, aprobación automática y egreso; base develop). El autor aplica las correcciones de la revisión:
-  - MAYOR: la elegibilidad del egreso tiene que exigir el acta CLOSED de toda materia promocionada.
-  - MAYOR: falta un IT para la reaprobación de una materia aprobada por final.
-  - MENORES: la fecha de la nota, el invariante `GRADUATION_REQUEST_BEFORE_CLOSURE` comparando `created_at` contra `closed_at`, una aserción floja, los imports, el motivo de la excepción en la simulación.
-  - Después trae develop con merge.
-  - **Al terminar:** CI verde, merge y `vault.rb log`.
+- #1755 (rebanada 3) mergeado como `c4bf330eb`. Hubo que corregir un test de S0 que esperaba REGULAR donde ahora corresponde APPROVAL_PENDING.
+- **Release 33:** un agente corta `release/33-rc` en `c4bf330eb`, arma el dossier y el smoke de Flyway, abre el PR, pone la etiqueta y cierra y reabre. El merge y la verificación del backport los hace la sesión principal.
+- **#1758:** regla 17 (solo docs), para mergear cuando el CI esté en verde.
+- **E34-A rebanada 4, exposición:** un agente backend en la rama `feat/1638-approval-pending-exposure` hace el acta, la planilla, la notificación, `pendingRequirements` y `GradeGridCondition`. El front queda para después, con mockup si cambia una pantalla. Revisión Sonnet.
+- **P1108, #1185 y #1187:** un agente backend en `fix/1185-subdirector-role-inheritance` (herencia del SUBDIRECTOR y AuditTrail). Revisión Opus.
+- **Investigación y specs:** 5 agentes de solo lectura escriben `Brecha y rebanadas (28-nov).md` en la carpeta de cada épica: E2, E3, E5 / E12, E13, E19, E20 / E14, E15, E16 / E17, E29, E30, E32 / E25, E26, E27 (más las rebanadas de E36). Después: juntar las preguntas en un cuestionario para Gabriel, subir los totales a `epic-board.json` y publicar el vault.
+- La skill local `agustina-orquestacion` ya está escrita (`~/.claude/skills/agustina-orquestacion/SKILL.md`).
 
 ## Pendiente, en orden
 
-1. Mergear #1755 y **abrir el release 33** con la skill `cell-release`. Lleva las migraciones V511 y V512 y un contrato rompedor (pedirle a Gabriel `contract-break-approved` para el release). Después, verificar el backport.
-2. **E34-A rebanada 4**, exposición:
-   - texto del acta PDF, de la notificación y de la planilla («Promocionada, falta: …»);
-   - DTO con `pendingRequirements`;
-   - `GradeGridCondition` hoy muestra REGULAR y hay que cambiarlo;
-   - contrato y front, con mockup si cambia una pantalla.
-   - Revisión Sonnet.
+1. Mergear el release 33 y verificar el backport.
+2. Revisar y mergear la rebanada 4 y P1108, cada uno con su revisión.
 3. **E34-A rebanada 5**, vencimiento: configurable por instituto, 5 años por defecto; al vencer pasa a final. Lleva migración (configuración) y un job. Revisión Opus.
 4. **E35 manual:** bloques H (alumnos, notas y asistencia) e I (mesas, egreso y constancias), después de la rebanada 4; D (test de cobertura del manual); K (capturas, después del re-styling).
-5. **E36 re-styling:** faltan las 5 decisiones de Gabriel (piso tipográfico de 12 px, duraciones de 120/200/300 ms, sacar el hover con escala y el rebote, unificar radios, GlassCard a Card). Después: tokens, componentes base y pantallas.
-6. **P1108 permisos:** unos 10 hallazgos abiertos (#1185, #1187, #1216, #1217, #1228, #1246, #1247, #1254, #1166 hecho, #1167, #1169).
+5. **E36 re-styling:** las decisiones ya están aprobadas. Sigue con tokens, componentes base y pantallas, en el orden que proponga la nota de rebanadas (sale de la investigación de E25, E26 y E27).
+6. **P1108 permisos:** quedan #1216, #1217, #1228, #1246, #1247, #1254, #1167 y #1169. #1185 y #1187 están en vuelo.
 7. **Huecos de la app con Issue:** #1747 (Comunicaciones sin «Nuevo envío»), #1748 (versionado de planes sin pantalla), #1749 (nombre de «Roles y permisos»). Todos necesitan mockup.
 8. **Deuda:** #1745, unificar los conjuntos de `EnrollmentStatus`.
-9. **Skill del procedimiento:** escribir en una skill local el modo de trabajo de esta sesión, como acordamos con Gabriel después de iterar: coordinador Opus, agentes con brief acotado y modelo explícito, worktrees, tope de builds, regla 23, merge limpio y registro en el vault.
+9. **Specs de las épicas investigadas:** cuestionario a Gabriel con las preguntas de los agentes, totales a `epic-board.json` y primeras rebanadas tipo A a agentes.
 10. **Nightly:** confirmar con la corrida de esta noche que #1695 (por #1701), #1706, #1753 y #1754 quedaron en verde.
 
 ## Para cerrar con la palabra de Gabriel
@@ -82,5 +80,5 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 
 ## Preguntas abiertas a Gabriel
 
-- E36: las 5 decisiones del re-styling.
-- Release 33: `contract-break-approved` (V511/V512 y el enum nuevo).
+- Las que traigan los 5 agentes de investigación (se juntan en un solo cuestionario).
+- Si la rebanada 4 rompe el contrato (enum de `GradeGridCondition`): `contract-break-approved`.

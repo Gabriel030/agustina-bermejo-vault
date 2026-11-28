@@ -13,7 +13,7 @@ Cálculo: paquetes hechos sobre paquetes totales de cada épica, marcados solo c
 <!-- avance-github:start -->
 ## Avance automático (GitHub, Issue #1730)
 
-Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T20:03:23Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
+Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T20:15:15Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
 
 Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = avance parcial y último PR más viejo · ❔ sin PRs etiquetados `epic:*` · ⏳ en cola = sin avance. Mide actividad reciente, no trabajo en curso.
 
@@ -63,7 +63,7 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 
 ### Release
 
-- Último release: #1728 (2026-11-28). PRs a develop desde entonces: 20 de 15; **corresponde abrir el release**.
+- Último release: #1728 (2026-11-28). PRs a develop desde entonces: 23 de 15; **corresponde abrir el release**.
 - Migraciones en develop que no están en master: V511, V512.
 <!-- avance-github:end -->
 
