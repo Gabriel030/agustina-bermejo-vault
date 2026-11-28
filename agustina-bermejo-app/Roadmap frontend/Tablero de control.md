@@ -13,7 +13,7 @@ Cálculo: paquetes hechos sobre paquetes totales de cada épica, marcados solo c
 <!-- avance-github:start -->
 ## Avance automático (GitHub, Issue #1730)
 
-Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T18:35:19Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
+Lo genera `vault.rb board` a partir del tablero que recalcula GitHub en cada merge. No editar a mano. _Actualizado: 2026-11-28T20:03:23Z UTC · línea base: 2026-11-14 · paquetes del 2026-11-24 más PRs mergeados a develop desde 2026-11-24T21:00:00Z_
 
 Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = avance parcial y último PR más viejo · ❔ sin PRs etiquetados `epic:*` · ⏳ en cola = sin avance. Mide actividad reciente, no trabajo en curso.
 
@@ -37,7 +37,7 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 | E18 | 80.8 % | 91.3 % | 157/172 | [#1600](https://github.com/Gabriel030/agustina-bermejo-app/pull/1600), [#1604](https://github.com/Gabriel030/agustina-bermejo-app/pull/1604), [#1599](https://github.com/Gabriel030/agustina-bermejo-app/pull/1599) | — | ❔ sin PRs etiquetados |
 | E19 | 54.5 % | 63.6 % | 7/11 | — | — | ❔ sin PRs etiquetados |
 | E20 | 0 % | 0 % | 0/4 | — | — | ⏳ en cola |
-| E21 | 21.4 % | 92.9 % | 13/14 (est.) | — | — | ❔ sin PRs etiquetados |
+| E21 | 21.4 % | 100 % | 14/14 (est.) | [#1752](https://github.com/Gabriel030/agustina-bermejo-app/pull/1752) | — | ✅ completa |
 | E22 | 46.7 % | 100 % | 15/15 | [#1535](https://github.com/Gabriel030/agustina-bermejo-app/pull/1535), [#1525](https://github.com/Gabriel030/agustina-bermejo-app/pull/1525), [#1524](https://github.com/Gabriel030/agustina-bermejo-app/pull/1524) | — | ✅ completa |
 | E23 | 45.5 % | 100 % | 11/11 (est.) | [#1742](https://github.com/Gabriel030/agustina-bermejo-app/pull/1742), [#1567](https://github.com/Gabriel030/agustina-bermejo-app/pull/1567), [#1534](https://github.com/Gabriel030/agustina-bermejo-app/pull/1534) | — | ✅ completa |
 | E24 | 45.5 % | 100 % | 14/11 (est.) | [#1573](https://github.com/Gabriel030/agustina-bermejo-app/pull/1573), [#1587](https://github.com/Gabriel030/agustina-bermejo-app/pull/1587), [#1585](https://github.com/Gabriel030/agustina-bermejo-app/pull/1585) | — | ✅ completa |
@@ -50,7 +50,7 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 | E31 | 0 % | 100 % | 3/3 | [#1545](https://github.com/Gabriel030/agustina-bermejo-app/pull/1545), [#1533](https://github.com/Gabriel030/agustina-bermejo-app/pull/1533) | — | ✅ completa |
 | E32 | — | — | 2/? | [#1566](https://github.com/Gabriel030/agustina-bermejo-app/pull/1566), [#1562](https://github.com/Gabriel030/agustina-bermejo-app/pull/1562) | — | ⏳ en cola |
 | E33 | 0 % | 100 % | 7/6 | [#1548](https://github.com/Gabriel030/agustina-bermejo-app/pull/1548), [#1547](https://github.com/Gabriel030/agustina-bermejo-app/pull/1547) | — | ✅ completa |
-| E34-A E34-A integridad académica #1638 | — | 100 % | 13/12 | [#1739](https://github.com/Gabriel030/agustina-bermejo-app/pull/1739) | Cerrar el Issue #1638; billing en FULL queda como rebanada posterior | ✅ completa |
+| E34-A E34-A integridad académica #1638 | — | 100 % | 14/12 | [#1743](https://github.com/Gabriel030/agustina-bermejo-app/pull/1743), [#1739](https://github.com/Gabriel030/agustina-bermejo-app/pull/1739) | Cerrar el Issue #1638; billing en FULL queda como rebanada posterior | ✅ completa |
 | E34-B E34-B planes versionados #1643 | — | 100 % | 10/10 | — | Cerrar el Issue #1643 (P0 a P8 y aviso D7 en develop) | ✅ completa |
 | E34-C E34-C preceptor y checklist #1650 | — | 88.9 % | 8/9 (est.) | — | F2: terminar pantallas (cohorte y curso mergeadas) y cerrar el Issue #1650 | ❔ sin PRs etiquetados |
 | E19-A E19-A cohortes sin facturación #1606 | — | 100 % | 5/5 | [#1732](https://github.com/Gabriel030/agustina-bermejo-app/pull/1732) | S5: eventos, job de espera de pago y regla ArchUnit | ✅ completa |
@@ -63,8 +63,8 @@ Actividad: 🟢 activa = PR mergeado en los últimos 3 días · ⏸ pausada = av
 
 ### Release
 
-- Último release: #1728 (2026-11-28). PRs a develop desde entonces: 14 de 15; faltan 1 para la cadencia (o cerrar la jornada con al menos 5).
-- Migraciones en develop que no están en master: ninguna.
+- Último release: #1728 (2026-11-28). PRs a develop desde entonces: 20 de 15; **corresponde abrir el release**.
+- Migraciones en develop que no están en master: V511, V512.
 <!-- avance-github:end -->
 
 ## Épicas
