@@ -65,7 +65,12 @@ Nota para retomar el trabajo después de compactar o en una sesión nueva. Lo cr
 - **E25-S4 y E32:** sí a los dos. El nightly solo informa las primeras 2 semanas y después falla con regresiones de 10x. 32-D y 32-J diferidas.
 - **#1761:** `contract-break-approved` autorizado. Los totales del acta y de la notificación se separan: «Van a final» y «Promocionadas, falta correlativa».
 - **Segmento ADMINISTRATIVO de difusión:** no incluye al SUBDIRECTOR; son segmentos separados.
-- **Hosting:** abierto. Gabriel pregunta cómo hostear gratis en su propia PC.
+- **Hosting (decidido):**
+  - Producción en un **servidor Linux propio, todo autohosteado**, con un dominio gratis por ahora: DuckDNS o deSEC con Caddy y Let's Encrypt si el servidor tiene IP pública; Tailscale Funnel si está detrás de CGNAT.
+  - Las pruebas se hacen en otra Mac, no en la del banco.
+  - Sin GHCR ni VPS: las imágenes se construyen en el servidor.
+  - En E17, Uptime Kuma autohosteado reemplaza a healthchecks.io.
+  - Falta confirmar si el servidor tiene IP pública y si se aceptan las alertas por Telegram.
 
 ## En vuelo (28-nov, 18 h)
 
